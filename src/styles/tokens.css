@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Design tokens — extracted from the Figma file (frame width 1920px).
+   Change colours / type / radius here and the whole site follows.
+   Sizes use rem; 1rem == 16px at a 1920px-wide viewport (see base.css).
+   ========================================================================== */
+:root {
+  /* Colour */
+  --c-bg: #fcfcff;
+  --c-surface: #ffffff;
+  --c-ink: #1e2e44;          /* primary text */
+  --c-ink-muted: #768ba9;    /* secondary text */
+  --c-ink-faint: #b1bed0;    /* tertiary text, inactive nav */
+  --c-hero-text: #dbe6f2;    /* giant page titles */
+  --c-hero-text-home: rgba(16, 74, 131, 0.07);
+  --c-label: rgba(16, 74, 131, 0.25); /* skill group labels */
+  --c-link: #1c5996;
+  --c-accent: #1269c1;       /* fluency dots */
+  --c-accent-soft: #dde6ee;
+  --c-chip: #f2f6fa;
+  --c-chip-strong: #f0f3f7;  /* active nav pill */
+  --c-chip-neutral: #f5f5f5;
+  --c-line: #e3eaf3;
+  --c-glow: #f1f8ff;
+
+  /* Type — Figma uses -2.5% letter-spacing on almost every text style */
+  --tracking: -0.025em;
+  --f-display: 'Geist Variable', 'Geist', 'Pretendard Variable', system-ui, sans-serif;
+  --f-text: 'Pretendard Variable', 'Pretendard', 'Geist Variable', system-ui, sans-serif;
+
+  --fs-hero: 15.5rem;   /* 248 */
+  --fs-h1: 5.5rem;      /* 88  */
+  --fs-h2: 3rem;        /* 48  */
+  --fs-h3: 2.25rem;     /* 36  */
+  --fs-xl: 1.75rem;     /* 28  */
+  --fs-lg: 1.625rem;    /* 26  */
+  --fs-md: 1.5rem;      /* 24  */
+  --fs-base: 1.25rem;   /* 20  */
+  --fs-sm: 1.125rem;    /* 18  */
+  --fs-xs: 1rem;        /* 16  */
+
+  /* Layout */
+  --page-max: 100.5rem;          /* 1608px content width */
+  --page-gutter: 9.75rem;        /* 156px side margin @1920 */
+  --header-h: 7rem;
+
+  /* Shape */
+  --r-pill: 999px;
+  --r-xl: 3rem;     /* 48 */
+  --r-lg: 2rem;     /* 32 */
+  --r-md: 1.5rem;   /* 24 */
+  --r-sm: 1rem;
+
+  --shadow-nav: 0 0.25rem 0.5rem rgba(28, 28, 60, 0.1);
+  --shadow-card: 0 0.5rem 1rem rgba(30, 46, 68, 0.1);
+  --shadow-soft: 0 0.25rem 1rem rgba(30, 46, 68, 0.08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+}

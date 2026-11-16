@@ -1,0 +1,24 @@
+export default {
+  slug: 'break',
+  order: 5,
+  year: 2024,
+
+  title: 'Break',
+  subtitle: 'Burnout Solution for Desk Workers',
+
+  category: ['design'],
+  tags: ['Product', 'UX/UI'],
+  keywords: ['#Product Design', '#UX/UI Design', '#Red Dot Best of the Best'],
+
+  thumbnail: { src: 'images/projects/break/thumb.webp', position: '50% 50%' },
+
+  info: {
+    info: 'Cooperative Design Project with Samsung Life Insurance',
+    role: 'UX/UI Designer',
+    period: '2024.09 - 2024.12',
+    events: ['Red Dot Award 2025 — Best of the Best', 'Red Dot Museum, Featured Winners’ Exhibition', 'Lifenology Lab Pop-Up Store'],
+  },
+  links: {},
+  // Add detail-page content here (see _template.js → sections).
+  sections: [],
+};

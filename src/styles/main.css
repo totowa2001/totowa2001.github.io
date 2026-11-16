@@ -1,0 +1,8 @@
+/* Global stylesheet entry — imported once by src/lib/page.js.
+   Page-specific styles live in styles/pages/ and are imported by each page. */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components/header.css';
+@import './components/ui.css';
+@import './components/cards.css';

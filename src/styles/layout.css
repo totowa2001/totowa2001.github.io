@@ -1,0 +1,130 @@
+/* Page-level layout helpers shared by every page */
+
+.container {
+  width: min(var(--page-max), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.page-main {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 4rem;
+}
+
+.section {
+  position: relative;
+  padding-block: 7.5rem;
+}
+
+.section-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: var(--fs-h2);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.section-sublink {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-base);
+  line-height: 1.2;
+  color: var(--c-link);
+  transition: opacity var(--dur-fast);
+}
+.section-sublink:hover { opacity: 0.7; }
+
+/* Soft blurred blue panel that sits behind sections (Figma: blur 64 gradient). */
+.glow {
+  position: absolute;
+  inset: 4% 2%;
+  z-index: -1;
+  border-radius: 6rem;
+  background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-glow) 25%, var(--c-glow) 75%, var(--c-bg) 100%);
+  filter: blur(4rem);
+  pointer-events: none;
+}
+
+/* Dashed grid used behind the home hero. */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(118, 139, 169, 0.13) 0 1px, transparent 1px 4.5rem),
+    repeating-linear-gradient(0deg, rgba(118, 139, 169, 0.13) 0 1px, transparent 1px 4.5rem);
+  -webkit-mask-image:
+    repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 6px),
+    linear-gradient(180deg, #000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 6px),
+    linear-gradient(180deg, #000 60%, transparent);
+  mask-composite: intersect;
+}
+
+/* Hero used by Projects / Publications / Contact.
+   Figma: title box top at y=303, description top at y=625, content below starts at y=1043. */
+.page-hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 65.1875rem;              /* 1043 */
+  padding-top: 18.9375rem;         /* 303 */
+  text-align: center;
+  isolation: isolate;
+}
+.page-hero--short { height: 50rem; }
+.page-hero--full { height: max(67.5rem, 100vh); }
+.page-hero .glow {
+  inset: auto;
+  top: 12.3125rem;                 /* 197 */
+  left: 50%;
+  width: 105.25rem;
+  height: 49.0625rem;              /* 785 */
+  transform: translateX(-50%);
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 3.0625rem;
+  pointer-events: none;
+}
+.page-hero__inner a,
+.page-hero__inner button { pointer-events: auto; }
+
+.hero-title {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-hero-text);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hero-desc {
+  width: 63.875rem;
+  max-width: 100%;
+  font-family: var(--f-display);
+  font-size: 1.5625rem;
+  line-height: 1.1;
+  color: var(--c-ink-muted);
+}
+
+@media (max-width: 900px) {
+  .page-hero { height: auto; min-height: 34rem; padding: 10rem 0 4rem; }
+  .page-hero__inner { gap: 1.5rem; }
+  .hero-title { font-size: 17vw; }
+  .hero-desc { padding-inline: 1.5rem; font-size: 1.25rem; line-height: 1.35; }
+  .section { padding-block: 4.5rem; }
+}

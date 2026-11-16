@@ -1,0 +1,184 @@
+/* ----- Project card (Projects grid) ----- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 1.5rem;   /* row pitch 815px in Figma */
+}
+
+.project-card { display: grid; gap: 1rem; align-content: start; }
+.project-card__media {
+  position: relative;
+  aspect-ratio: 520 / 675;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-card);
+}
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+.project-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #ffffff, var(--c-glow));
+  color: var(--c-ink-faint);
+  font-family: var(--f-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+/* Hover state (Figma 258:11519): dark veil + 12px blur + "Enter →". Hidden at rest. */
+.project-card__enter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-family: var(--f-display);
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+.project-card:hover .project-card__enter,
+.project-card:focus-visible .project-card__enter { opacity: 1; }
+.project-card:hover .project-card__media img { transform: scale(1.03); }
+
+.project-card__body { padding-inline: 1.25rem; }
+.project-card__title { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; }
+.project-card__subtitle { margin-top: 0.375rem; font-size: 1.375rem; line-height: 1.2; color: var(--c-ink-muted); }
+@media (min-width: 1101px) { .project-card__subtitle { white-space: nowrap; } }
+
+/* ----- Publication card ----- */
+.pub-list { display: grid; gap: 1.5rem; }
+.pub-card {
+  display: grid;
+  grid-template-columns: 17.25rem 1fr;
+  gap: 2rem;
+  height: 18.75rem;                /* 300 */
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+  border-radius: var(--r-xl);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med);
+}
+a.pub-card:hover { transform: translateY(-3px); box-shadow: 0 0.75rem 1.75rem rgba(30, 46, 68, 0.13); }
+.pub-card__thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 2.25rem;
+  background: #f9f9f9;
+  overflow: hidden;
+}
+.pub-card__thumb img {
+  position: absolute;
+  left: 2.9%;
+  top: 8%;
+  width: 93.8%;
+  height: 84.8%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.pub-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.125rem 0 1.25rem;
+}
+.pub-card__title {
+  margin-top: 1.25rem;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.pub-card__meta { margin-top: auto; font-size: var(--fs-md); line-height: 1.2; color: var(--c-ink-muted); }
+
+/* ----- Accordion card (Home / Experiences) — Figma: radius 36, padding 36, list starts 112px from top ----- */
+.acc-card {
+  border-radius: 2.25rem;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-card);
+  padding: 0 2.25rem;
+}
+.acc-card__head {
+  width: 100%;
+  height: 7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 1.75rem;
+  text-align: left;
+}
+.acc-card__title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+.acc-card__chev { width: 2rem; height: 2rem; margin-top: 0.625rem; transition: transform var(--dur-med) var(--ease-out); }
+.acc-card__chev svg { width: 100%; height: 100%; }
+.acc-card[data-open='false'] .acc-card__chev { transform: rotate(180deg); }
+.acc-card__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-med) var(--ease-out);
+}
+.acc-card[data-open='false'] .acc-card__panel { grid-template-rows: 0fr; }
+.acc-card__panel > div { overflow: hidden; }
+.acc-card__list { display: grid; gap: 2.3125rem; padding-bottom: 3.25rem; }
+.acc-card--compact .acc-card__list { gap: 1.5rem; }
+
+.exp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  column-gap: 1.9375rem;
+  align-items: center;
+}
+.exp-item--nologo { grid-template-columns: 1fr; }
+/* the date sits on the first line only, so the lines below may run under it (as in Figma) */
+.exp-item__body > :first-child { padding-right: 5.5rem; }
+.exp-item__logo { display: grid; place-items: center; }
+.exp-item__logo img { max-width: none; object-fit: contain; }
+.exp-item__date {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: var(--fs-base);
+  line-height: 1.2;
+  color: var(--c-ink-faint);
+  text-align: right;
+  white-space: nowrap;
+}
+.acc-card--muted-dates .exp-item__date { color: var(--c-ink-muted); }
+.exp-item__eyebrow { font-size: var(--fs-base); font-weight: 500; line-height: 1.2; color: var(--c-ink-muted); }
+.exp-item__title { display: block; font-size: var(--fs-lg); font-weight: 500; line-height: 1.2; }
+.exp-item__lines { font-size: var(--fs-base); line-height: 1.2; color: var(--c-ink-muted); }
+a.exp-item__title:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .pub-card { grid-template-columns: 1fr; height: auto; padding: 0.75rem 0.75rem 1.75rem; border-radius: var(--r-lg); }
+  .pub-card__meta { margin-top: 1rem; }
+  .pub-card__thumb { aspect-ratio: 16 / 10; border-radius: var(--r-md); }
+  .pub-card__body { padding-inline: 0.75rem; }
+  .pub-card__title { font-size: 1.75rem; }
+  .pub-card__meta { font-size: 1.125rem; }
+  .acc-card { padding: 0 1.5rem; border-radius: var(--r-lg); }
+  .exp-item { column-gap: 1rem; }
+  .exp-item { grid-template-columns: 4rem 1fr; padding-top: 1.4rem; }
+  .exp-item--nologo { grid-template-columns: 1fr; }
+  .exp-item__body > :first-child { padding-right: 0; }
+  .exp-item__logo img { max-width: 100%; height: auto !important; }
+  .exp-item__date { left: 0; right: auto; font-size: 1rem; text-align: left; }
+  .acc-card__head { height: auto; padding-block: 1.75rem; }
+}
+
+.pub-card .chip-row { gap: 0.625rem; }

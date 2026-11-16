@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Home — values mirror Figma frame 257:5961 (1920px wide, 1rem = 16px).
+   Vertical rhythm: hero 0–1165 · Interests 1165–1689 · Milestone 1689–2231
+                    Experiences 2231–4424 · Skills 4424–5441 · footer
+   ========================================================================== */
+
+.home-section { position: relative; isolation: isolate; }
+.home-section .section-title { line-height: 1.2; }
+
+/* ----- Hero ----- */
+.home-hero {
+  position: relative;
+  height: 72.8125rem;              /* 1165 */
+  isolation: isolate;
+  overflow: hidden;
+}
+.home-hero > * { position: absolute; left: 50%; transform: translateX(-50%); }
+.home-hero .glow {
+  inset: auto;
+  top: 7.4375rem;                  /* 119 */
+  width: 105.25rem;                /* 1684 */
+  height: 57.25rem;                /* 916 */
+}
+
+/* Dotted grid (Figma "Union"): 1.5px dashed lines every 36px, fading out at the bottom */
+.hero-grid {
+  top: 0;
+  width: 100%;
+  height: 67.5rem;                 /* 1080 */
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+}
+.hero-grid::before,
+.hero-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+/* vertical lines, dashed vertically */
+.hero-grid::before {
+  background: linear-gradient(90deg, #e3eef8 0 1.5px, transparent 1.5px) calc(50% - 1.125rem) 0 / 2.25rem 100% repeat-x;
+  -webkit-mask: linear-gradient(180deg, #000 0 1.5px, transparent 1.5px) 0 0 / 100% 6px repeat;
+  mask: linear-gradient(180deg, #000 0 1.5px, transparent 1.5px) 0 0 / 100% 6px repeat;
+}
+/* horizontal lines, dashed horizontally */
+.hero-grid::after {
+  background: linear-gradient(180deg, #e3eef8 0 1.5px, transparent 1.5px) 0 0 / 100% 2.25rem repeat-y;
+  -webkit-mask: linear-gradient(90deg, #000 0 1.5px, transparent 1.5px) 0 0 / 6px 100% repeat;
+  mask: linear-gradient(90deg, #000 0 1.5px, transparent 1.5px) 0 0 / 6px 100% repeat;
+}
+
+.home-hero__bgword {
+  top: 18.9375rem;                 /* 303 */
+  z-index: -1;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+  color: var(--c-hero-text-home);
+  filter: blur(4px);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.home-hero__portrait {
+  top: 16.6875rem;                 /* 267 */
+  width: 21.25rem;                 /* 340 */
+  height: 21.25rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.home-hero__portrait img {
+  position: absolute;
+  left: -5.89%;
+  top: 2.1%;
+  width: 111.67%;
+  height: 138.61%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.home-hero__name {
+  top: 40.8125rem;                 /* 653 */
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.home-hero__name .ko { font-size: 2.75rem; font-weight: 600; }
+.home-hero__name .en { font-family: var(--f-display); font-size: var(--fs-h3); font-weight: 500; }
+
+.home-hero__intro {
+  top: 48.4375rem;                 /* centred on y=775 */
+  transform: translate(-50%, -50%);
+  width: 63.875rem;                /* 1022 */
+  font-family: var(--f-display);
+  font-size: 1.5625rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--c-ink-muted);
+}
+.home-hero__intro p { white-space: nowrap; }
+
+.home-hero__cv {
+  top: 52.9375rem;                 /* 847 */
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  color: var(--c-link);
+  white-space: nowrap;
+  transition: opacity var(--dur-fast);
+}
+.home-hero__cv:hover { opacity: 0.7; }
+
+/* ----- Link dock (fixed) — Figma 257:6824 ----- */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 3.5rem;
+  z-index: 40;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem;
+  border-radius: 1.125rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-nav);
+}
+.dock a {
+  display: block;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: var(--tile-pad, 0);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  background: var(--tile-bg, #fff);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.dock a:hover { transform: translateY(-4px); }
+.dock img {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--tile-fit, contain);
+  transform: scale(var(--tile-scale, 1));
+}
+
+/* ----- Interests ----- */
+.home-interests { padding: 3.125rem 0 16rem; }
+.home-interests .glow { inset: 0 2% auto; height: 22.5rem; }
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 32.75rem);   /* 524 */
+  justify-content: space-between;
+  margin-top: 2.25rem;
+}
+.interest-card {
+  height: 7.75rem;                               /* 124 */
+  padding-top: 1.5625rem;
+  border-radius: 2.25rem;
+  background: var(--c-surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  white-space: nowrap;
+}
+.interest-card h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; }
+.interest-card p { margin-top: 0.375rem; font-size: var(--fs-base); line-height: 1.2; color: var(--c-ink-muted); }
+
+/* ----- Milestone timeline ----- */
+.home-milestone { padding: 4.0625rem 0 16.5rem; }
+.home-milestone .glow { inset: 0 2% auto; height: 23.625rem; }
+.timeline {
+  position: relative;
+  height: 6.4375rem;
+  margin-top: 3.25rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.625rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(30, 46, 68, 0) 0%, #1e2e44 25%, #1e2e44 75%, rgba(30, 46, 68, 0) 100%);
+}
+.timeline__item {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pos) * 100%);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.timeline__year {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.timeline__dot {
+  position: absolute;
+  top: 2.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--c-ink);
+}
+.timeline__text {
+  margin-top: 1.625rem;
+  font-size: var(--fs-base);
+  line-height: 1.2;
+  color: var(--c-ink-muted);
+}
+
+/* ----- Experiences ----- */
+.home-experiences { padding: 4.0625rem 0 10.25rem; }
+.home-experiences .exp-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 4.125rem;
+  align-items: start;
+}
+.exp-col { display: grid; gap: 1.5rem; }
+
+/* ----- Skills ----- */
+.home-skills { padding: 7.0625rem 0 9.75rem; }
+.skills {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  margin-top: 4.625rem;
+}
+/* chips are centred (Figma: 20px right of centre); the #label hangs to the left */
+.skills__row {
+  position: relative;
+  transform: translateX(1.25rem);
+}
+.skills__label {
+  position: absolute;
+  right: calc(100% + 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--c-label);
+  white-space: nowrap;
+}
+.skills__items { display: flex; gap: 0.75rem; }
+.skill {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  padding-right: 1.25rem;
+  border-radius: 2.25rem;
+  background: var(--c-surface);
+  box-shadow: 0 0.5rem 1rem rgba(30, 46, 68, 0.05);
+  white-space: nowrap;
+}
+.skill--text { padding: 0 1.25rem; }
+.skill__icon { display: grid; place-items: center; width: 4rem; height: 4rem; flex: none; }
+.skill__icon img { width: 2.25rem; height: 2.25rem; object-fit: contain; border-radius: 0.5rem; transform: translateX(2px); }
+.skill__text { display: grid; min-width: 4.9375rem; padding: 0.25rem 0 0.4375rem; }
+.skill__name { font-size: var(--fs-lg); font-weight: 500; line-height: 1.2; }
+.skill__dots { display: flex; gap: 0.25rem; margin: 0.25rem 0 0 0.125rem; }
+.skill__dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c-accent-soft); }
+.skill__dots i.on { background: var(--c-accent); }
+
+/* footer spacing as in Figma (Move to Top at y=5855), clear of the fixed dock */
+body[data-page='home'] .site-footer { padding: 25.875rem 0 8.5rem; }
+
+/* ----- Narrow screens: switch from absolute Figma layout to flow ----- */
+@media (max-width: 1100px) {
+  .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .interest-card { white-space: normal; height: auto; padding: 1.5rem 1rem; }
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    height: auto;
+    min-height: 100svh;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1.25rem;
+    padding: 7rem 1rem 9rem;
+    text-align: center;
+  }
+  .home-hero > .home-hero__portrait,
+  .home-hero > .home-hero__name,
+  .home-hero > .home-hero__intro,
+  .home-hero > .home-hero__cv { position: relative; top: auto; left: auto; transform: none; }
+  .home-hero__bgword { top: 20%; font-size: 19vw; }
+  .home-hero__portrait { width: 13rem; height: 13rem; }
+  .home-hero__name { margin-top: 0.75rem; }
+  .home-hero__intro { width: auto; font-size: 1.2rem; line-height: 1.4; }
+  .home-hero__intro p { white-space: normal; }
+  .dock { gap: 0.45rem; padding: 0.5rem; bottom: 1.25rem; }
+  .dock a { width: 2.5rem; height: 2.5rem; }
+
+  .home-interests,
+  .home-milestone,
+  .home-experiences,
+  .home-skills { padding: 4rem 0; }
+  .interest-grid { grid-template-columns: 1fr; }
+
+  .timeline { height: auto; margin-top: 2.5rem; display: grid; gap: 1.75rem; padding-left: 1.5rem; }
+  .timeline::before { left: 0.3rem; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: #c6d1df; }
+  .timeline__item { position: relative; left: 0; transform: none; justify-items: start; text-align: left; }
+  .timeline__dot { left: -1.5rem; top: 0.55rem; }
+  .timeline__text { margin-top: 0.25rem; width: auto !important; white-space: normal !important; }
+
+  .home-experiences .exp-columns { grid-template-columns: 1fr; }
+
+  .skills { justify-items: stretch; gap: 1.75rem; }
+  .skills__row { transform: none; }
+  .skills__label { position: static; transform: none; margin-bottom: 0.75rem; }
+  .skills__items { flex-wrap: wrap; }
+  .skill { height: 3.5rem; }
+
+  body[data-page='home'] .site-footer { padding: 4rem 0 7rem; }
+}
