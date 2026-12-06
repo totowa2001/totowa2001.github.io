@@ -14,7 +14,7 @@ const slug = param('slug') || projects[0]?.slug;
 const project = getProject(slug);
 
 const linkDefs = [
-  { key: 'youtube', label: 'YouTube', icon: () => `<img src="${asset('images/social/youtube.svg')}" alt="" />` },
+  { key: 'youtube', label: 'YouTube', icon: () => `<img src="${asset('images/common/social/youtube.svg')}" alt="" />` },
   { key: 'github', label: 'GitHub', icon: () => icons.github },
   { key: 'website', label: 'Website', icon: () => icons.globe },
 ];

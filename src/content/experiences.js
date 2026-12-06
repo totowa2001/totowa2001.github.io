@@ -23,15 +23,15 @@ export default [
     dateTone: 'muted',
     items: [
       {
-        logo: 'images/logos/postech.png',
+        logo: 'images/about/logos/postech.png',
         logoSize: [72, 72],
         eyebrow: 'Master’s Degree',
         title: 'POSTECH',
-        lines: ['Computer Science & Engineering'],
+        lines: ['Computer Science & Engineering', 'Computer Vision Lab (Advised by Prof. Jeany Sohn)'],
         date: '2027.03 - Ongoing',
       },
       {
-        logo: 'images/logos/hongik.png',
+        logo: 'images/about/logos/hongik.png',
         logoSize: [72, 72],
         eyebrow: 'Bachelor’s Degree (Major)',
         title: 'Hongik University',
@@ -39,7 +39,7 @@ export default [
         date: '2020.03 - 2027.02',
       },
       {
-        logo: 'images/logos/hongik.png',
+        logo: 'images/about/logos/hongik.png',
         logoSize: [72, 72],
         eyebrow: 'Bachelor’s Degree (Double Major)',
         title: 'Hongik University',
@@ -54,7 +54,15 @@ export default [
     column: 'left',
     items: [
       {
-        logo: 'images/logos/hyundai.png',
+        logo: 'images/about/logos/lotte.png',
+        logoSize: [50, 59],
+        eyebrow: 'LOTTE Corporation',
+        title: 'Cooperative Project',
+        lines: ['AI/AX Designer', 'AI Internalized Design Process and Asset Management'],
+        date: '2026.09 - 2026.10',
+      },
+      {
+        logo: 'images/about/logos/hyundai.png',
         logoSize: [81, 32],
         eyebrow: 'HYUNDAI Motors',
         title: 'Cooperative Research',
@@ -62,7 +70,7 @@ export default [
         date: '2025.02 - 2025.12',
       },
       {
-        logo: 'images/logos/naver.png',
+        logo: 'images/about/logos/naver.png',
         logoSize: [81, 17],
         eyebrow: 'NAVER Inc.',
         title: 'Cooperative Design Project',
@@ -70,7 +78,7 @@ export default [
         date: '2024.09 - 2024.12',
       },
       {
-        logo: 'images/logos/samsung-life.png',
+        logo: 'images/about/logos/samsung-life.png',
         logoSize: [81, 24],
         eyebrow: 'Samsung Life Insurance',
         title: 'Cooperative Design Project',
@@ -78,7 +86,7 @@ export default [
         date: '2024.09 - 2024.12',
       },
       {
-        logo: 'images/logos/bkid.png',
+        logo: 'images/about/logos/bkid.png',
         logoSize: [80, 44],
         eyebrow: 'BKID',
         title: 'Cooperative Design Project',
@@ -86,7 +94,7 @@ export default [
         date: '2024.05 - 2024.10',
       },
       {
-        logo: 'images/logos/izeon.png',
+        logo: 'images/about/logos/izeon.png',
         logoSize: [42, 42],
         eyebrow: 'I-Zeon Partners',
         title: 'Technical Researcher',
@@ -94,7 +102,7 @@ export default [
         date: '2020.07 - 2020.08',
       },
       {
-        logo: 'images/logos/yongin-orchestra.png',
+        logo: 'images/about/logos/yongin-orchestra.png',
         logoSize: [40, 40],
         eyebrow: 'Yongin City Youth Orchestra',
         title: '1st Violinist',
@@ -110,16 +118,16 @@ export default [
     compact: true,
     items: [
       {
-        logo: 'images/logos/reddot.svg',
+        logo: 'images/about/logos/reddot.svg',
         logoSize: [81, 51],
         title: 'Red Dot Award 2025',
-        lines: ['Design Concept,  Best of the Best'],
+        lines: ['Design Concept, Best of the Best'],
         date: '2025.07',
       },
       {
-        logo: 'images/logos/seoul-design-2024.png',
+        logo: 'images/about/logos/seoul-design-2024.png',
         logoSize: [79, 39],
-        title: '서울디자인 2024',
+        title: 'Seoul Design 2024',
         lines: ['Young Designer + Corporation, 2nd Place'],
         date: '2024.10',
       },
@@ -135,18 +143,6 @@ export default [
         lines: ['Hyeongjun Won, Jonghyun Lee, Jaeyeop Kim', 'Design Convergence'],
         date: '2026.08',
         link: 'publications.html',
-      },
-    ],
-  },
-  {
-    id: 'seminars',
-    title: 'Seminars & Conferences',
-    column: 'right',
-    items: [
-      {
-        title: 'ComfyUI Workshop (cre8)',
-        lines: ['ComfyUI pipelines - focused on diffusion principles and extension modules', 'Seoul, South Korea'],
-        date: '2025.11',
       },
     ],
   },
@@ -198,6 +194,18 @@ export default [
           'Hongik University, Seoul, South Korea',
         ],
         date: '2023.09',
+      },
+    ],
+  },
+  {
+    id: 'seminars',
+    title: 'Seminars',
+    column: 'right',
+    items: [
+      {
+        title: 'ComfyUI Workshop (cre8)',
+        lines: ['ComfyUI pipelines - focused on diffusion principles and extension modules', 'Seoul, South Korea'],
+        date: '2025.11',
       },
     ],
   },

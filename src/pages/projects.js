@@ -15,25 +15,33 @@ const intro = {
   ko: ['컴퓨터공학, 산업디자인, UX/UI 디자인을 넘나들며 작업합니다.', '기술을 직접 다루고, 그 가능성을 사용자 경험으로 재정의합니다.'],
 };
 
+/** Years offered by the Date filter. */
+const years = [2026, 2025, 2024, 2023];
+/** Options that start switched off (Figma 368:153). */
+const OFF_BY_DEFAULT = ['Branding', '2023'];
+const on = (ids) => new Set(ids.map(String).filter((x) => !OFF_BY_DEFAULT.includes(x)));
+
 // Filter state survives language re-renders.
-const state = { category: 'all', tags: new Set(tags) };
+const initialState = () => ({ category: 'all', tags: on(tags), date: on(years) });
+const state = initialState();
 
 const rows = () => [
   { key: 'category', label: tr('filters.category'), type: 'single', allLabel: tr('common.all'), options: categories },
   { key: 'tags', label: tr('filters.tags'), type: 'multi', options: tags.map((x) => ({ id: x, label: x })) },
+  { key: 'date', label: tr('filters.date'), type: 'multi', options: years.map((y) => ({ id: String(y), label: String(y) })) },
 ];
 
 const filtered = () =>
   projects.filter(
     (p) =>
       (state.category === 'all' || (p.category || []).includes(state.category)) &&
-      matchesMulti(p.tags, state.tags),
+      matchesMulti(p.tags, state.tags) &&
+      matchesMulti([String(p.year)], state.date),
   );
 
 const gridHtml = () => {
   const list = filtered();
   return `
-    <p class="results-count">${esc(tr('common.results'))} (${list.length})</p>
     ${
       list.length
         ? `<div class="project-grid">${list.map(projectCard).join('')}</div>`
@@ -63,8 +71,7 @@ createPage({
     const update = () => {
       results.innerHTML = gridHtml();
       results.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
-        state.category = 'all';
-        state.tags = new Set(tags);
+        Object.assign(state, initialState());
         main.querySelector('[data-filters]').innerHTML = renderFilters(rows(), state);
         bindFilters(main.querySelector('[data-filters]'), rows(), state, update);
         update();

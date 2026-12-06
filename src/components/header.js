@@ -10,14 +10,18 @@ const langSwitch = () => `
     <button type="button" data-lang="ko" aria-pressed="${getLang() === 'ko'}">KR</button>
   </div>`;
 
+/** Wordmark, top-left on every page — links to the landing page. */
+const wordmark = (active) =>
+  `<a class="wordmark" href="${href('')}" ${active === 'landing' ? 'aria-current="page"' : ''}>Jonghyun Lee</a>`;
+
 /**
- * Main navigation.
- * @param {string} active  id of the current page (matches navItems[].id)
+ * Site header (Figma 374:2246): wordmark left · navigation pill centre · EN/KR right.
+ * @param {string} active  id of the current page (matches navItems[].id, or 'landing')
  */
 export const renderHeader = (active) => `
-  <header class="site-header">
+  <header class="site-header ${active === 'landing' ? 'site-header--landing' : ''}">
+    ${wordmark(active)}
     <nav class="nav" aria-label="Main">
-      <a class="nav__link nav__link--brand" href="${href('')}" ${active === 'home' ? 'aria-current="page"' : ''}>${esc(tr('nav.home'))}</a>
       ${navItems
         .map(
           (item) =>
@@ -37,6 +41,7 @@ export const renderHeader = (active) => `
  */
 export const renderSubHeader = ({ backHref, tabs }) => `
   <header class="site-header">
+    ${wordmark()}
     <nav class="subnav" aria-label="Sections">
       <a class="subnav__back" href="${backHref}" aria-label="${esc(tr('nav.back'))}">${icons.chevronLeft}</a>
       <div class="subnav__tabs">

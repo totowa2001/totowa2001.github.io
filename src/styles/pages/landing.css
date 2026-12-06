@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Landing — depth scroll (Figma 383:5747, 386:11856, 386:12473; 1920 × 1080)
+   The stage is fixed to the viewport; a tall spacer provides the scroll distance
+   (one viewport per step, plus a little extra after the last step for Move to Top).
+   ========================================================================== */
+
+body[data-page='landing'] .page-main { padding-bottom: 0; }
+
+.depth { position: relative; }
+
+.depth-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--c-bg);
+  user-select: none;
+}
+
+/* Soft blue band at the top (Figma: 1920 × 709, blur 100, top −289) */
+.depth-glow {
+  position: absolute;
+  left: 50%;
+  top: -18.0625rem;
+  width: min(120rem, 100%);
+  height: 44.3125rem;
+  transform: translateX(-50%);
+  border-radius: 37.5rem;
+  background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-glow) 35%, var(--c-glow) 65%, var(--c-bg) 100%);
+  filter: blur(6.25rem);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.depth-cards { position: absolute; inset: 0; }
+
+.depth-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  visibility: hidden;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--c-surface);
+  box-shadow: 0 6px 18px rgba(30, 46, 68, 0.12);
+  will-change: transform, filter, opacity;
+  cursor: pointer;
+  outline-offset: 4px;
+}
+.depth-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 600ms var(--ease-out);
+}
+.depth-card:hover img,
+.depth-card:focus-visible img { transform: scale(1.045); }
+
+/* Titles — centred, cross-faded by DepthScroll */
+.depth-titles {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.depth-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  padding-inline: 1.5rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+.depth-title:first-child { opacity: 1; }
+.depth-title__heading {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 5.75rem;              /* 92 */
+  line-height: 1;
+  letter-spacing: -0.035em;        /* −3.22px */
+  color: #022140;
+  text-wrap: balance;
+}
+.depth-title__desc {
+  margin-top: 1.25rem;
+  font-family: var(--f-display);
+  font-size: 1.5625rem;            /* 25 */
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink-muted);
+}
+
+/* steps × 100vh of scroll, plus a short run-out after the last step */
+.depth-spacer { height: calc(var(--steps) * 100vh + 25vh); }
+
+/* Move to Top sits above the fixed stage */
+body[data-page='landing'] .site-footer {
+  position: relative;
+  z-index: 60;
+  padding: 0 0 3.75rem;            /* Figma: button bottom 60px from the viewport edge */
+  margin-top: -6.8125rem;
+}
+
+@media (max-width: 900px) {
+  .depth-title__heading { font-size: clamp(2.5rem, 10vw, 4.5rem); }
+  .depth-title__desc { font-size: 1.05rem; }
+  .depth-title__desc br { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-card img { transition: none; }
+}

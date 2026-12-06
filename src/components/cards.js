@@ -26,9 +26,10 @@ export const publicationCard = (p) => {
   <${tag} class="pub-card" ${attrs}>
     <div class="pub-card__thumb">${when(p.thumbnail, `<img src="${asset(p.thumbnail)}" alt="" loading="lazy" />`)}</div>
     <div class="pub-card__body">
-      <div class="chip-row">${(p.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      ${when(p.year, `<p class="pub-card__year">${esc(p.year)}</p>`)}
       <h3 class="pub-card__title">${esc(t(p.title))}</h3>
-      <p class="pub-card__meta">${esc(p.authors)}<br />${esc(p.venue)}, ${esc(p.date)}</p>
+      <div class="chip-row">${(p.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+      <p class="pub-card__meta">${esc(p.authors)}<br />${esc(p.venue)}</p>
     </div>
   </${tag}>`;
 };

@@ -1,23 +1,30 @@
 import { createPage } from '../lib/page.js';
 import { esc } from '../lib/dom.js';
 import { t, tr } from '../lib/i18n.js';
-import { intro, journals, tagFilters, publications } from '../content/publications.js';
+import { intro, categories, keywordFilters, yearFilters, publications } from '../content/publications.js';
 import { publicationCard } from '../components/cards.js';
 import { renderFilters, bindFilters, matchesMulti } from '../components/filters.js';
 
-const state = { journal: 'all', tags: new Set(tagFilters) };
+/** Options that start switched off (Figma 383:5548). */
+const OFF_BY_DEFAULT = ['Branding', '2023'];
+const on = (ids) => new Set(ids.map(String).filter((x) => !OFF_BY_DEFAULT.includes(x)));
+const state = { category: 'all', keywords: on(keywordFilters), date: on(yearFilters) };
+const opts = (ids) => ids.map((x) => ({ id: String(x), label: String(x) }));
 
 const rows = () => [
-  { key: 'tags', label: tr('filters.tags'), type: 'multi', options: tagFilters.map((x) => ({ id: x, label: x })) },
-  { key: 'journal', label: tr('filters.journal'), type: 'single', allLabel: tr('common.all'), options: journals },
+  { key: 'category', label: tr('filters.category'), type: 'single', allLabel: tr('common.all'), options: categories },
+  { key: 'keywords', label: tr('filters.keywords'), type: 'multi', options: opts(keywordFilters) },
+  { key: 'date', label: tr('filters.date'), type: 'multi', options: opts(yearFilters) },
 ];
 
 const listHtml = () => {
   const list = publications.filter(
-    (p) => (state.journal === 'all' || p.journal === state.journal) && matchesMulti(p.tags, state.tags),
+    (p) =>
+      (state.category === 'all' || (p.category || []).includes(state.category)) &&
+      matchesMulti(p.keywords, state.keywords) &&
+      matchesMulti([String(p.year)], state.date),
   );
   return `
-    <p class="results-count">${esc(tr('common.results'))} (${list.length})</p>
     ${
       list.length
         ? `<div class="pub-list">${list.map(publicationCard).join('')}</div>`
@@ -36,7 +43,7 @@ createPage({
         <div class="hero-desc">${t(intro).map((l) => `<p>${esc(l)}</p>`).join('')}</div>
       </div>
     </section>
-    <section class="container">
+    <section class="container container--wide pubs-list">
       <div data-filters>${renderFilters(rows(), state, 'filters--pubs')}</div>
       <div data-results>${listHtml()}</div>
     </section>`,

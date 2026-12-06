@@ -1,22 +1,69 @@
-/* Figma 262:3057 — 68px icon slots, 48px apart, top at y=727 */
-.contact-links {
+/* Figma 389:12857 — four 332 × 68 pills, 8px apart, top at y=773 */
+.contact-pills {
   display: flex;
-  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2.6875rem;
 }
-.contact-links a {
+.contact-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 20.75rem;                 /* 332 */
+  height: 4.25rem;                 /* 68 */
+  padding: 0 1.1875rem;
+  border-radius: 2.25rem;
+  overflow: hidden;
+  background: var(--c-bg);
+  box-shadow: 0 0.5rem 1rem rgba(30, 46, 68, 0.1);
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.375rem;             /* 22 */
+  letter-spacing: -0.025em;
+  color: var(--c-ink-muted);
+  text-align: left;
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out), color var(--dur-fast);
+}
+.contact-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.875rem 1.75rem rgba(30, 46, 68, 0.14);
+  color: var(--c-ink);
+}
+.contact-pill__icon {
   display: grid;
   place-items: center;
-  width: 4.25rem;
-  height: 4.25rem;
-  transition: transform var(--dur-fast) var(--ease-out);
+  flex: none;
+  width: 2.75rem;                  /* 44 */
+  height: 2.75rem;
 }
-.contact-links a:hover { transform: translateY(-4px); }
-.contact-links img {
-  width: 3.477rem;                 /* 55.6px tile */
-  height: 3.477rem;
-  padding: 0.3rem;
-  border-radius: 0.86rem;
+.contact-pill__icon img {
+  width: 2.375rem;                 /* 38 tile */
+  height: 2.375rem;
+  padding: 0.25rem;
+  border-radius: 0.5625rem;
   background: #fff;
   object-fit: contain;
 }
-.contact-links a.is-brand img { width: 100%; height: 100%; padding: 0; background: none; }
+.contact-pill__icon.is-brand img { width: 100%; height: 100%; padding: 0; background: none; }
+.contact-pill__label { flex: 1 0 auto; line-height: 1.1; white-space: nowrap; }
+.contact-pill__end {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.625rem;                 /* 26 */
+  height: 1.625rem;
+  color: var(--c-ink-muted);
+  transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast);
+}
+.contact-pill__end svg { width: 100%; height: 100%; stroke-width: 2; }
+.contact-pill__end.is-arrow { margin-right: 0.125rem; }   /* arrow sits 24px from the edge */
+.contact-pill__end.is-arrow svg { width: 1rem; height: 1rem; }
+.contact-pill:hover .contact-pill__end { color: var(--c-ink); }
+.contact-pill:hover .contact-pill__end.is-arrow { transform: translate(2px, -2px); }
+.contact-pill.is-done { color: var(--c-link); }
+.contact-pill.is-done .contact-pill__end { color: var(--c-link); transform: scale(0.9); }
+
+@media (max-width: 700px) {
+  .contact-pills { flex-direction: column; align-items: center; }
+}

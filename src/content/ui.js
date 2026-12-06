@@ -2,6 +2,7 @@
 export default {
   nav: {
     home: { en: 'Jonghyun Lee', ko: '이종현' },
+    about: { en: 'About', ko: '소개' },
     news: { en: 'News', ko: '소식' },
     projects: { en: 'Projects', ko: '프로젝트' },
     publications: { en: 'Publications', ko: '논문' },
@@ -12,6 +13,7 @@ export default {
   },
   common: {
     moveToTop: { en: 'Move to Top', ko: '맨 위로' },
+    copied: { en: 'Copied to clipboard', ko: '클립보드에 복사했습니다' },
     enter: { en: 'Enter', ko: '보기' },
     results: { en: 'Results', ko: '결과' },
     all: { en: 'All', ko: '전체' },
@@ -23,6 +25,8 @@ export default {
     category: { en: 'Category', ko: '분류' },
     tags: { en: 'Tags', ko: '태그' },
     journal: { en: 'Journal', ko: '학술지' },
+    keywords: { en: 'Keywords', ko: '키워드' },
+    date: { en: 'Date', ko: '연도' },
   },
   project: {
     info: 'Info',

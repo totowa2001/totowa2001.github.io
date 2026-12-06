@@ -3,8 +3,9 @@
  *
  * rows: [
  *   { key: 'category', label: 'Category', type: 'single', options: [{id,label}], allLabel: 'All' },
- *   { key: 'tags',     label: 'Tags',     type: 'multi',  options: [{id,label}] },
+ *   { key: 'tags',     label: 'Tags',     type: 'multi',  options: [{id,label, disabled?}] },
  * ]
+ * A multi option with `disabled: true` (nothing to show for it) renders faded and can't be toggled.
  * state: { category: 'all', tags: Set(['...']) }
  */
 import { esc } from '../lib/dom.js';
@@ -26,9 +27,10 @@ export const renderFilters = (rows, state, className = '') => `
                 )
                 .join('')
             : row.options
-                .map(
-                  (o) =>
-                    `<button type="button" class="filter-opt filter-opt--tag" data-key="${row.key}" data-value="${esc(o.id)}" aria-pressed="${state[row.key].has(o.id)}">${esc(o.label)}${icons.close}</button>`,
+                .map((o) =>
+                  o.disabled
+                    ? `<span class="filter-opt filter-opt--tag" aria-disabled="true">${esc(o.label)}</span>`
+                    : `<button type="button" class="filter-opt filter-opt--tag" data-key="${row.key}" data-value="${esc(o.id)}" aria-pressed="${state[row.key].has(o.id)}">${esc(o.label)}${icons.close}</button>`,
                 )
                 .join('')
         }
@@ -39,7 +41,7 @@ export const renderFilters = (rows, state, className = '') => `
 
 /** Attach click handling; calls onChange(state) after each change. */
 export const bindFilters = (root, rows, state, onChange) => {
-  root.querySelectorAll('.filter-opt').forEach((btn) => {
+  root.querySelectorAll('button.filter-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       const { key, value } = btn.dataset;
       const row = rows.find((r) => r.key === key);
@@ -61,3 +63,4 @@ export const bindFilters = (root, rows, state, onChange) => {
 /** True when `item[field]` passes a multi filter (empty selection = pass). */
 export const matchesMulti = (values = [], selected) =>
   selected.size === 0 || values.some((v) => selected.has(v));
+

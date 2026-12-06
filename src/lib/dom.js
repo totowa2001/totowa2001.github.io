@@ -19,7 +19,7 @@ export const param = (name) => new URLSearchParams(location.search).get(name);
 
 /**
  * Resolve an asset path from content files.
- * Content stores paths relative to /public (e.g. "images/profile/portrait.webp")
+ * Content stores paths relative to /public (e.g. "images/about/profile/portrait.webp")
  * so they keep working if the site is deployed under a sub path (vite `base`).
  */
 export const asset = (path) => {

@@ -35,7 +35,7 @@ export default [
     title: 'Paper published in Design Convergence (KCI)',
     body: '3D Modeling Generation for Automotive Design : Multi View Image Input and Part-Level Variation.',
     link: 'publications.html',
-    image: 'images/publications/automotive-3d-generation.webp',
+    image: 'images/publications/thumbs/automotive-3d-generation.webp',
   },
   {
     date: '2025.07',

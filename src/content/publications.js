@@ -1,8 +1,10 @@
 /**
  * Publications. Newest first is recommended (rendered in this order).
  *
- * journal: id from `journals` below (used by the Journal filter)
- * tags:    free text; the Tags filter is built from `tagFilters`
+ * category: ids from `categories` (Category filter)
+ * keywords: values from `keywordFilters` (Keywords filter)
+ * year:     Date filter + the small year above the title
+ * chips:    free text shown on the card
  */
 export const intro = {
   en: [
@@ -15,12 +17,16 @@ export const intro = {
   ],
 };
 
-export const journals = [
-  { id: 'kci', label: 'KCI' },
-  { id: 'scie', label: 'SCIE' },
+export const categories = [
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'design', label: 'Design' },
 ];
 
-export const tagFilters = ['Computer Vision', 'Generative AI', 'Vision-Language', 'Mixed Reality', 'Automotive'];
+/** Keywords filter (options nobody uses are shown faded). */
+export const keywordFilters = ['Computer Vision', 'Generative AI', 'Mixed Reality', 'UX/UI', 'Product', 'Automotive', 'Branding'];
+
+/** Date filter. */
+export const yearFilters = [2026, 2025, 2024, 2023];
 
 export const publications = [
   {
@@ -28,11 +34,12 @@ export const publications = [
     title: '3D Modeling Generation for Automotive Design : Multi View Image Input and Part-Level Variation',
     authors: 'Hyeongjun Won, Jonghyun Lee, Jaeyeop Kim',
     venue: 'Design Convergence(KCI)',
+    year: 2026,
     date: '2026.08',
-    journal: 'kci',
+    category: ['engineering'],
     chips: ['Generative AI', 'Diffusion', 'LoRA', 'Automotive Design'], // shown on the card
-    tags: ['Generative AI', 'Automotive'], // used by the filter
-    thumbnail: 'images/publications/automotive-3d-generation.webp',
+    keywords: ['Generative AI', 'Automotive'], // used by the filter
+    thumbnail: 'images/publications/thumbs/automotive-3d-generation.webp',
     url: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003370435',
   },
 ];
