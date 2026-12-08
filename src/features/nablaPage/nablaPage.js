@@ -289,10 +289,11 @@ function bindThreeSteps(root) {
   const cards = [...root.querySelectorAll('.nb-st__card')];
   const DRIFT = [26, 52, 78]; // Figma px of travel across the viewport
   return () => {
-    const p = progress(cards[0], 0.92, 0.35);
+    // starts once the cards are well into view; the 3rd card lands when the row is about a third from the top
+    const p = progress(cards[0], 0.78, 0.12);
     const vh = window.innerHeight;
     cards.forEach((c, i) => {
-      c.classList.toggle('is-on', p > 0.05 + i * 0.18);
+      c.classList.toggle('is-on', p > 0.12 + i * 0.3);
       const r = c.getBoundingClientRect();
       const k = clamp((r.top + r.height / 2) / vh, -0.5, 1.5) - 0.5; // −1…1 around the viewport centre
       c.style.setProperty('--py', (k * DRIFT[i]).toFixed(1));
