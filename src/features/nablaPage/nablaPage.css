@@ -265,6 +265,30 @@
   65% { transform: translate3d(0, calc(-5 * var(--u)), 0) rotate(1.2deg); }
 }
 
+/* ---- scroll micro-interactions (Fine-Tuning diagram · Three Steps · Steps of Fine-tuning) ---- */
+.nb-ft__core img,
+.nb-st__card img { display: block; width: 100%; height: 100%; }
+.nb-ft__core img { animation: nb-breathe 5.5s ease-in-out infinite; }
+@keyframes nb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.nb-st__card { --py: 0; transform: translate3d(0, calc(var(--py) * var(--u)), 0); will-change: transform; }
+.nb-ft__dots { --draw: 1; clip-path: inset(0 0 calc((1 - var(--draw)) * 100%) 0); }
+.nb-fs__line { --draw: 1; clip-path: inset(0 calc((1 - var(--draw)) * 100%) 0 0); }
+
+.nb--motion .nb-pop { opacity: 0; transform: translateY(calc(26 * var(--u))) scale(0.94); transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out); }
+.nb--motion .nb-slide { opacity: 0; transform: translateX(calc(40 * var(--u))); transition: opacity 500ms var(--ease-out), transform 750ms var(--ease-out); }
+.nb--motion .nb-ft__pre.nb-slide { transform: translateX(calc(60 * var(--u))); }   /* emerges from the Fine-Tuning circle */
+.nb--motion .nb-st__card .nb-rise { opacity: 0; transform: translateY(calc(90 * var(--u))); transition: opacity 700ms var(--ease-out), transform 1000ms var(--ease-out); }
+.nb--motion .nb-fs__n.nb-rise { opacity: 0; transform: translateY(calc(18 * var(--u))); transition: opacity 450ms var(--ease-out), transform 600ms var(--ease-out); }
+.nb--motion .nb-fade { opacity: 0; transition: opacity 600ms var(--ease-out) 120ms; }
+.nb--motion .nb-ft__dots { --draw: 0; }
+.nb--motion .nb-fs__line { --draw: 0; }
+.nb--motion .is-on.nb-pop,
+.nb--motion .is-on.nb-slide,
+.nb--motion .is-on.nb-fade,
+.nb--motion .nb-fs__n.is-on,
+.nb--motion .nb-st__card.is-on .nb-rise { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nb-ft__core img { animation: none; } .nb-st__card { transform: none; } }
+
 /* ---- prev / next ---- */
 .nb-pn { display: flex; flex-direction: column; gap: calc(10 * var(--u)); font-family: var(--f-text); font-weight: 500; letter-spacing: -0.02em; }
 .nb-pn--next { align-items: flex-end; text-align: right; }

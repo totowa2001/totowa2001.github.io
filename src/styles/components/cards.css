@@ -9,7 +9,7 @@
 .project-card__media {
   position: relative;
   aspect-ratio: 520 / 606;
-  border-radius: 1rem;               /* 16 */
+  border-radius: 0.375rem;           /* 6 */
   overflow: hidden;
   background: var(--c-surface);
   box-shadow: var(--shadow-card);

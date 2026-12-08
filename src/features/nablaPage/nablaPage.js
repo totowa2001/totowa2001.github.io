@@ -16,6 +16,8 @@
  *   ✦ 408:27187 Set Parameters animation (3_sub_09_Nabla)
  *   ✦ 408:27236 gradient-descent render (UI_06) + progress card synced to the video
  *   ✦ 408:32704 floating 3D module
+ *   ✦ 371:16397 Fine-Tuning diagram, 408:19456… Three Steps cards, 408:27194 Steps of Fine-tuning —
+ *     scroll-linked reveals (layers in /page/motion, cut from the same render)
  */
 import { asset, href, prefersReducedMotion } from '../../lib/dom.js';
 import { onScrollFrame, progress } from '../../lib/motion.js';
@@ -57,6 +59,19 @@ const PRODUCTS = [
   ['19827', 1432.67, 91.93, 205.56, 291.84, [0, 24.53, 204.88, 223.34], [70.5, '$1,599']],
 ];
 const WAVE = 3; // the first three cards light up before Sleipnir
+
+/* Scroll micro-interactions — [key, x, y, w, h] in Figma px (crops in /page/motion) */
+const FT = {
+  cols: [[257, 7478], [807, 7478], [1355, 7478]].map(([x, y], i) => [`ft-col${i + 1}`, x, y, 400, 448]),
+  dots: ['ft-dots', 440, 7926, 1135, 76],
+  core: ['ft-core', 816, 7996, 384, 372],
+  pre: ['ft-pre', 395, 8015, 431, 330],
+  bullets: [['ft-b1', 1235, 8080, 310, 40], ['ft-b2', 1245, 8150, 294, 40], ['ft-b3', 1235, 8220, 295, 40]],
+};
+const STEPS3 = [['st-card1', 248, 11521, 516, 630], ['st-card2', 768, 11491, 516, 630], ['st-card3', 1286, 11461, 516, 630]];
+const FS_X = [340, 644, 947, 1251, 1555];
+const FS_W = [296, 295, 296, 296, 203];
+const FS_LINE = ['fs-line', 322, 17464, 1448, 7];
 
 const SECTIONS = [
   ['overview', 'Overview', 0],
@@ -127,6 +142,32 @@ const progressCard = () => `
     <span class="nb-prog__stat" style="--sx:525.2"><em>Best Checkpoint</em><span data-best>Epoch 27</span></span>
   </div>`;
 
+const mi = ([key, x, y, w, h], cls, extra = '') =>
+  `<img class="nb-abs ${cls}" style="${box(x, y, w, h)}" src="${asset(`${IMG}/motion/${key}.webp`)}" alt="" loading="lazy" decoding="async" ${extra} />`;
+
+const motionLayers = () => `
+  <div class="nb-ft" data-ft>
+    ${FT.cols.map((c, i) => mi(c, 'nb-ft__col nb-pop', `data-i="${i}"`)).join('')}
+    ${mi(FT.dots, 'nb-ft__dots', 'data-dots')}
+    ${mi(FT.pre, 'nb-ft__pre nb-slide', 'data-pre')}
+    <div class="nb-abs nb-ft__core nb-pop" style="${box(...FT.core.slice(1))}" data-core>
+      <img src="${asset(`${IMG}/motion/${FT.core[0]}.webp`)}" alt="" loading="lazy" decoding="async" />
+    </div>
+    ${FT.bullets.map((b, i) => mi(b, 'nb-ft__b nb-slide', `data-i="${i}"`)).join('')}
+  </div>
+  <div class="nb-st" data-st>
+    ${STEPS3.map(
+      ([key, x, y, w, h], i) => `
+      <div class="nb-abs nb-st__card" style="${box(x, y, w, h)}" data-i="${i}">
+        <img class="nb-rise" src="${asset(`${IMG}/motion/${key}.webp`)}" alt="" loading="lazy" decoding="async" />
+      </div>`,
+    ).join('')}
+  </div>
+  <div class="nb-fs" data-fs>
+    ${mi(FS_LINE, 'nb-fs__line', 'data-line')}
+    ${FS_X.map((x, i) => mi([`fs-n${i + 1}`, x, 17418, FS_W[i], 46], 'nb-fs__n nb-rise', `data-i="${i}"`) + mi([`fs-t${i + 1}`, x, 17478, FS_W[i], 84], 'nb-fs__t nb-fade', `data-i="${i}"`)).join('')}
+  </div>`;
+
 const toc = () => `
   <nav class="nb-toc" aria-label="Sections">
     <div class="nb-toc__inner">
@@ -152,6 +193,7 @@ export const renderNabla = () => `
 
       ${timeline()}
       ${community()}
+      ${motionLayers()}
 
       ${img(`${IMG}/platform/monitor-19405.webp`, 'nb-dim', [157, 8830, 845.5, 801.5], 'tabindex="0"', 'As is — command-line fine-tuning')}
       ${img(`${IMG}/platform/monitor-19403.webp`, 'nb-dim', [1038, 8830, 818, 801.5], 'tabindex="0"', 'To be — GUI-based desktop app')}
@@ -221,6 +263,58 @@ function bindProducts(root) {
     });
     main.style.setProperty('--a', clamp(h - (WAVE - 1)).toFixed(3));
     line.style.setProperty('--draw', clamp((p - 0.8) / 0.2).toFixed(3));
+  };
+}
+
+/* 371:16397 — limitations pop in one by one, the dotted lines run down into Fine-Tuning, then the rest follows. */
+function bindFineTuning(root) {
+  const wrap = root.querySelector('[data-ft]');
+  const cols = [...wrap.querySelectorAll('.nb-ft__col')];
+  const dots = wrap.querySelector('[data-dots]');
+  const core = wrap.querySelector('[data-core]');
+  const pre = wrap.querySelector('[data-pre]');
+  const bullets = [...wrap.querySelectorAll('.nb-ft__b')];
+  return () => {
+    const p = progress(cols[0], 0.85, 0.05);
+    cols.forEach((c, i) => c.classList.toggle('is-on', p > 0.04 + i * 0.1));
+    dots.style.setProperty('--draw', clamp((p - 0.32) / 0.2).toFixed(3));
+    core.classList.toggle('is-on', p > 0.5);
+    pre.classList.toggle('is-on', p > 0.6);
+    bullets.forEach((b, i) => b.classList.toggle('is-on', p > 0.66 + i * 0.08));
+  };
+}
+
+/* 408:19456 / 19427 / 19443 — cards rise in order, then drift at slightly different speeds (parallax). */
+function bindThreeSteps(root) {
+  const cards = [...root.querySelectorAll('.nb-st__card')];
+  const DRIFT = [26, 52, 78]; // Figma px of travel across the viewport
+  return () => {
+    const p = progress(cards[0], 0.92, 0.35);
+    const vh = window.innerHeight;
+    cards.forEach((c, i) => {
+      c.classList.toggle('is-on', p > 0.05 + i * 0.18);
+      const r = c.getBoundingClientRect();
+      const k = clamp((r.top + r.height / 2) / vh, -0.5, 1.5) - 0.5; // −1…1 around the viewport centre
+      c.style.setProperty('--py', (k * DRIFT[i]).toFixed(1));
+    });
+  };
+}
+
+/* 408:27194 — the timeline draws left → right and each step appears as the line reaches it. */
+function bindFtSteps(root) {
+  const wrap = root.querySelector('[data-fs]');
+  const line = wrap.querySelector('[data-line]');
+  const nums = [...wrap.querySelectorAll('.nb-fs__n')];
+  const texts = [...wrap.querySelectorAll('.nb-fs__t')];
+  const [, lx, , lw] = FS_LINE;
+  return () => {
+    const draw = clamp(progress(line, 0.85, 0.4));
+    line.style.setProperty('--draw', draw.toFixed(3));
+    FS_X.forEach((x, i) => {
+      const on = draw > (x - lx) / lw + 0.02;
+      nums[i].classList.toggle('is-on', on);
+      texts[i].classList.toggle('is-on', on);
+    });
   };
 }
 
@@ -323,7 +417,7 @@ export function mountNabla(main) {
     root.classList.add('nb--static');
   } else {
     root.classList.add('nb--motion');
-    const steps = [bindTimeline(root), bindCommunity(root), bindProducts(root)];
+    const steps = [bindTimeline(root), bindCommunity(root), bindProducts(root), bindFineTuning(root), bindThreeSteps(root), bindFtSteps(root)];
     offs.push(onScrollFrame(() => steps.forEach((f) => f())));
   }
   offs.push(onScrollFrame(bindToc(root)));
