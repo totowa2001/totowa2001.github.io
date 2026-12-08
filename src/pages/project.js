@@ -73,10 +73,55 @@ const nextProject = () => {
 };
 
 const custom = project?.layout === 'nabla';
+/** Projects without written sections use the "in progress" layout (Figma 421:33770). */
+const inProgress = !!project && !custom && !(project.sections || []).some((sec) => sec.blocks?.length);
+
+const roleLines = (role) =>
+  (Array.isArray(role) ? role : [role])
+    .map((line) =>
+      Array.isArray(line)
+        ? `<span class="psoon__role-line"><span>- ${esc(t(line[0]))}</span>${when(line[1], `<span>${esc(line[1])}</span>`)}</span>`
+        : `<span class="psoon__role-line"><span>${esc(t(line))}</span></span>`,
+    )
+    .join('');
+
+const renderInProgress = (p) => {
+  const i = p.info || {};
+  const rows = [
+    ['info', i.info && esc(t(i.info))],
+    ['role', i.role && roleLines(i.role)],
+    ['period', i.period && esc(t(i.period))],
+    ['events', i.events && (Array.isArray(i.events) ? i.events : [i.events]).map((e) => esc(t(e))).join('<br />')],
+  ].filter(([, v]) => v);
+  const nav = p.nav || { title: t(p.title), items: ['Overview'] };
+  const heroSrc = p.hero || p.thumbnail?.src || p.card;
+  return `
+    <article class="psoon">
+      <nav class="psoon__nav" aria-label="Sections">
+        <div class="psoon__nav-inner">
+          <p class="psoon__nav-title">${esc(t(nav.title))}</p>
+          <ul>${nav.items.map((it, n) => `<li${n === 0 ? ' aria-current="true"' : ''}>${esc(t(it))}</li>`).join('')}</ul>
+        </div>
+      </nav>
+      <div class="psoon__body">
+        <h1 class="psoon__title">${esc(t(p.title))}${when(p.year, ` <span>(${esc(p.year)})</span>`)}</h1>
+        ${when(heroSrc, `<img class="psoon__hero" src="${asset(heroSrc)}" alt="${esc(t(p.title))}" fetchpriority="high" />`)}
+        <div class="psoon__head">
+          <div>
+            ${when(p.intro, () => `<p class="psoon__intro">${esc(t(p.intro)).replace(/\n/g, '<br />')}</p>`)}
+            ${when(p.keywords?.length, () => `<ul class="psoon__tags">${p.keywords.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>`)}
+          </div>
+          <dl class="psoon__info">${rows.map(([k, v]) => `<dt>${esc(tr(`project.${k}`))}</dt><dd>${v}</dd>`).join('')}</dl>
+        </div>
+        <p class="psoon__progress">${esc(tr('project.inProgress'))}</p>
+      </div>
+    </article>`;
+};
 
 const render = () => {
   if (!project) return notFound();
   if (custom) return renderNabla();
+  if (inProgress) return renderInProgress(project);
   const p = project;
   const heroSrc = p.hero || p.thumbnail?.src;
   const links = linkDefs.filter((l) => p.links?.[l.key]);
@@ -135,8 +180,8 @@ const scrollSpy = (root) => {
 createPage({
   id: 'projects',
   title: () => (project ? t(project.title) : tr('project.notFound')),
-  // Nabla uses the main site header (as in Figma 368:4133); other projects keep the back/tabs header.
-  header: custom
+  // Nabla and in-progress pages use the main site header (as in Figma 368:4133); other projects keep the back/tabs header.
+  header: custom || inProgress
     ? undefined
     : () =>
         renderSubHeader({
@@ -144,5 +189,5 @@ createPage({
           tabs: (project?.sections || []).map((s) => ({ id: s.id, label: t(s.label), disabled: !s.blocks?.length })),
         }),
   render,
-  mount: custom ? mountNabla : scrollSpy,
+  mount: custom ? mountNabla : inProgress ? undefined : scrollSpy,
 });

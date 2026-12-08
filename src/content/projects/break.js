@@ -13,6 +13,9 @@ export default {
   thumbnail: { src: 'images/projects/break/thumb.webp', position: '50% 50%' },
   card: 'images/projects/break/card.webp', // list-page tile 520×606 (Figma 368:153)
 
+  hero: 'images/projects/break/hero.webp',
+  intro: 'Burnout solution for desk workers, with Samsung Life Insurance (Lifenology Lab).\nRed Dot Award 2025 — Design Concept, Best of the Best.',
+  nav: { title: 'Break', items: ['Overview', 'Background', 'Research', 'Product', 'App'] },
   info: {
     info: 'Cooperative Design Project with Samsung Life Insurance',
     role: 'UX/UI Designer',

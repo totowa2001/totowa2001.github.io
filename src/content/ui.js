@@ -39,6 +39,7 @@ export default {
       ko: '상세 페이지를 준비 중입니다.',
     },
     next: { en: 'Next project', ko: '다음 프로젝트' },
+    inProgress: { en: 'Detailed Description in Progress..', ko: '상세 설명을 준비하고 있어요..' },
   },
   search: {
     placeholder: { en: 'Search projects, publications…', ko: '프로젝트, 논문 검색…' },

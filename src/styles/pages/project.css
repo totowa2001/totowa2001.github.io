@@ -87,3 +87,105 @@
   .project__title { font-size: 3.5rem; }
   .project__links { margin-top: 2rem; }
 }
+
+/* ==========================================================================
+   In-progress project page — Figma 421:33770 (1920 × 2029)
+   Content column x=236…1856, sticky section index at x=72.
+   ========================================================================== */
+.psoon { position: relative; padding: 10.625rem 4rem 0 14.75rem; }   /* title top y=170 */
+.psoon__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-left: 0.625rem;                 /* x=246 */
+  font-family: var(--f-display);
+  font-size: 4.5rem;                      /* 72 */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+.psoon__title span { font-family: var(--f-text); font-size: 1.625rem; font-weight: 400; letter-spacing: -0.025em; }
+.psoon__hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1620 / 911;
+  margin-top: 0.5625rem;                  /* hero top y=258 */
+  object-fit: cover;
+}
+.psoon__head {
+  display: grid;
+  grid-template-columns: minmax(0, 50.375rem) auto;   /* intro 806 wide · info at x=1479 */
+  justify-content: space-between;
+  padding: 2.3125rem 3.5rem 0 0.625rem;   /* intro y=1206 · info right edge ≈1800 */
+}
+.psoon__intro {
+  font-size: var(--fs-md);                /* 24 */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.psoon__tags { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.3125rem; }   /* y=1305 */
+.psoon__tags li { font-size: 0.875rem; line-height: 1.1; letter-spacing: -0.025em; color: rgba(0, 0, 0, 0.5); }
+.psoon__info {
+  display: grid;
+  grid-template-columns: 3.875rem 16.25rem;   /* label x=1479 · value x=1541, 260 wide */
+  row-gap: 0.75rem;
+  align-content: start;
+  margin: 0;
+  font-size: var(--fs-xs);                /* 16 */
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.psoon__info dt { color: rgba(0, 0, 0, 0.35); }
+.psoon__info dd { margin: 0; font-weight: 300; color: rgba(0, 0, 0, 0.75); }
+.psoon__role-line { display: flex; justify-content: space-between; gap: 1rem; }
+.psoon__progress {
+  padding: 16.0625rem 0 23.75rem;         /* text y=1605 · page ends y=2029 */
+  text-align: center;
+  font-family: var(--f-display);
+  font-size: 2.5rem;                      /* 40 */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+
+/* sticky section index (Nav 421:33781) — held at the vertical centre */
+.psoon__nav { position: absolute; left: 4.5rem; top: 0; bottom: 0; z-index: 5; }
+.psoon__nav-inner {
+  position: sticky;
+  top: 50vh;
+  margin-top: 50vh;
+  max-width: 9.25rem;                     /* Nav frame is 148 wide */
+  transform: translateY(-50%);
+}
+.psoon__nav-title {
+  margin-bottom: 1.25rem;
+  font-family: var(--f-display);
+  font-size: var(--fs-md);                /* 24 */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+.psoon__nav ul { display: flex; flex-direction: column; gap: 1rem; }
+.psoon__nav li {
+  font-size: var(--fs-xs);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  color: var(--c-ink);
+  opacity: 0.3;
+}
+.psoon__nav li[aria-current='true'] { opacity: 1; }
+
+@media (max-width: 1100px) {
+  .psoon { padding: 8rem 1.5rem 0; }
+  .psoon__nav { display: none; }
+  .psoon__head { grid-template-columns: 1fr; gap: 2.5rem; padding-right: 0.625rem; }
+}
+@media (max-width: 900px) {
+  .psoon { padding-top: 6rem; }
+  .psoon__title { font-size: 3rem; flex-wrap: wrap; }
+  .psoon__progress { padding: 8rem 0 10rem; font-size: 1.75rem; }
+}
