@@ -44,13 +44,16 @@
 .nb-toc {
   position: absolute;
   left: calc(72 * var(--u));
-  top: calc(602 * var(--u));
+  top: 0;
   bottom: calc(400 * var(--u));
   z-index: 5;
 }
+/* held at the vertical centre of the viewport */
 .nb-toc__inner {
   position: sticky;
-  top: calc(var(--header-h) + 2.5rem);
+  top: 50vh;
+  margin-top: 50vh;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   gap: calc(20 * var(--u));
