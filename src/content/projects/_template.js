@@ -18,6 +18,7 @@ export default {
   keywords: ['#Keyword'], // chips on the detail page
 
   thumbnail: {
+  card: 'images/projects/my-project/card.webp', // optional list-page tile 520×606; falls back to thumbnail
     src: 'images/projects/my-project/thumb.webp',
     position: '50% 50%', // CSS object-position for the card crop
   },

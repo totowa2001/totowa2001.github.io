@@ -13,6 +13,10 @@ export default {
   keywords: ['#AI/AX Process', '#UX/UI Design', '#Physical AI', '#Industrial Design'],
 
   thumbnail: { src: `${dir}/thumb.webp`, position: '50% 50%' }, // pre-composed 520×676 crop (Figma 258:11515)
+  card: 'images/projects/nabla/card.webp', // list-page tile 520×606 (Figma 368:153)
+
+  /** Long-form page built from Figma 368:4133 — see src/features/nablaPage. */
+  layout: 'nabla',
 
   hero: `${dir}/hero.webp`,
   info: {
@@ -22,7 +26,7 @@ export default {
     events: ['HID Graduation Show 2026 ‘Coexist’', 'Seoul Design Festival 2026'],
   },
   links: {
-    youtube: '#', // TODO: video URL
+    youtube: 'https://www.youtube.com/watch?v=IeIf773SQT4',
     github: 'https://github.com/totowa2001/Nabla',
     website: '#', // TODO: project site URL
   },

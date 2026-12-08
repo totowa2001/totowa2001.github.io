@@ -35,8 +35,10 @@ Web_JonghyunLee/
 │     │  ├─ about/profile/      프로필 사진
 │     │  ├─ about/logos/        경력·마일스톤 로고
 │     │  ├─ about/skills/       스킬 아이콘
-│     │  ├─ projects/<slug>/    프로젝트별 썸네일·상세 이미지
+│     │  ├─ projects/<slug>/    프로젝트별 썸네일(thumb, 캐러셀용)·card(목록 타일 520×606)·상세 이미지
+│     │  ├─ projects/nabla/page/ Nabla 상세 — slices(Figma 렌더 조각)·timeline·community·platform 레이어
 │     │  └─ publications/thumbs/ 논문 썸네일
+│     ├─ videos/projects/<slug>/ 상세 페이지 영상 (GIF 대체 mp4 포함)
 │     └─ files/           ← cv.pdf 등 다운로드 파일
 ├─ src/
 │  ├─ content/            ★ 사이트 내용은 전부 여기 ★
@@ -55,6 +57,7 @@ Web_JonghyunLee/
 │  ├─ components/         header(네비·자동 숨김), search(인라인 검색), footer, cards, filters, icons
 │  ├─ features/carousel3d/  Projects 상단 3D 굴절 캐러셀 (Three.js + 셰이더)
 │  ├─ features/depthScroll/ 랜딩 깊이 스크롤 (원근 패럴랙스 + 공기원근법)
+│  ├─ features/nablaPage/  Nabla 상세 페이지 (Figma 368:4133 슬라이스 + 스크롤 인터랙션 레이어)
 │  ├─ lib/                page.js(공통 페이지 셸), i18n.js(EN/KR), dom.js(헬퍼), motion.js(스크롤 리빌)
 │  ├─ pages/              페이지별 렌더 로직
 │  └─ styles/
@@ -111,6 +114,7 @@ News 페이지는 레이아웃 재디자인 전까지 제거된 상태입니다.
 - **About 링크 dock**: 화면 하단에 고정
 - **Contact**: 이메일 버튼은 주소를 클립보드에 복사, 나머지는 새 탭으로 열기
 - **프로젝트 카드**: 호버 시에만 블러 + 어두운 반투명 + `Enter →`
+- **Nabla 상세** (`features/nablaPage/nablaPage.js`, nabla.js 의 `layout: 'nabla'`): 본문은 Figma 렌더 이미지 조각, 움직이는 요소만 Figma 좌표(px)로 위에 얹음. 타임라인 카드 좌→우 등장, 커뮤니티 카드 순차 등장, As is/To be 모니터 30%→호버 100%, 제품 카드 웨이브(Sleipnir 에서 멈춤) 후 선 그리기, 페르소나·Mix Data·Set Parameters 애니메이션, Gradient Descent 영상과 진행률 카드 동기화, 모듈 오브젝트 부유, 좌측 섹션 인덱스(sticky)
 - **3D 캐러셀** (`features/carousel3d/RefractionCarousel.js`):
   자동 회전, 드래그로 돌리기, 카드 클릭 시 상세 페이지 이동. 회전 속도·곡률·굴절 강도·블러·색수차 등은
   파일 상단 `DEFAULTS` 에서 조절. `prefers-reduced-motion` 사용자는 자동 회전 정지. WebGL 미지원 시 숨김.

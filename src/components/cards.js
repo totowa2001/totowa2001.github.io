@@ -7,14 +7,16 @@ export const projectCard = (p) => `
   <a class="project-card" href="${href('project.html', { slug: p.slug })}">
     <div class="project-card__media">
       ${
-        p.thumbnail
-          ? `<img src="${asset(p.thumbnail.src)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(p.thumbnail.position || '50% 50%')}" />`
-          : `<div class="project-card__placeholder">${esc(t(p.title))}</div>`
+        p.card
+          ? `<img src="${asset(p.card)}" alt="" loading="lazy" decoding="async" />`
+          : p.thumbnail
+            ? `<img src="${asset(p.thumbnail.src)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(p.thumbnail.position || '50% 50%')}" />`
+            : `<div class="project-card__placeholder">${esc(t(p.title))}</div>`
       }
       <div class="project-card__enter"><span>${esc(tr('common.enter'))} →</span></div>
     </div>
     <div class="project-card__body">
-      <h3 class="project-card__title">${esc(t(p.title))}</h3>
+      <h3 class="project-card__title">${esc(t(p.title))}${when(p.year, ` <span class="project-card__year">(${esc(p.year)})</span>`)}</h3>
       <p class="project-card__subtitle">${esc(t(p.subtitle))}</p>
     </div>
   </a>`;

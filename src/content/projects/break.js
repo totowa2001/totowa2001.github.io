@@ -11,6 +11,7 @@ export default {
   keywords: ['#Product Design', '#UX/UI Design', '#Red Dot Best of the Best'],
 
   thumbnail: { src: 'images/projects/break/thumb.webp', position: '50% 50%' },
+  card: 'images/projects/break/card.webp', // list-page tile 520×606 (Figma 368:153)
 
   info: {
     info: 'Cooperative Design Project with Samsung Life Insurance',

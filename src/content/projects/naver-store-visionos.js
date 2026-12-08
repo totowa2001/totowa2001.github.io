@@ -11,6 +11,7 @@ export default {
   keywords: ['#visionOS', '#UX/UI Design', '#Motion Graphic'],
 
   thumbnail: { src: 'images/projects/naver-store-visionos/thumb.webp', position: '40% 50%' },
+  card: 'images/projects/naver-store-visionos/card.webp', // list-page tile 520×606 (Figma 368:153)
 
   info: {
     info: 'Cooperative Design Project with NAVER Inc.',

@@ -9,6 +9,7 @@ import { getProject, projects } from '../content/projects/index.js';
 import { renderSubHeader } from '../components/header.js';
 import { icons } from '../components/icons.js';
 import '../styles/pages/project.css';
+import { renderNabla, mountNabla } from '../features/nablaPage/nablaPage.js';
 
 const slug = param('slug') || projects[0]?.slug;
 const project = getProject(slug);
@@ -71,8 +72,11 @@ const nextProject = () => {
     </a>`;
 };
 
+const custom = project?.layout === 'nabla';
+
 const render = () => {
   if (!project) return notFound();
+  if (custom) return renderNabla();
   const p = project;
   const heroSrc = p.hero || p.thumbnail?.src;
   const links = linkDefs.filter((l) => p.links?.[l.key]);
@@ -131,11 +135,14 @@ const scrollSpy = (root) => {
 createPage({
   id: 'projects',
   title: () => (project ? t(project.title) : tr('project.notFound')),
-  header: () =>
-    renderSubHeader({
-      backHref: href('projects.html'),
-      tabs: (project?.sections || []).map((s) => ({ id: s.id, label: t(s.label), disabled: !s.blocks?.length })),
-    }),
+  // Nabla uses the main site header (as in Figma 368:4133); other projects keep the back/tabs header.
+  header: custom
+    ? undefined
+    : () =>
+        renderSubHeader({
+          backHref: href('projects.html'),
+          tabs: (project?.sections || []).map((s) => ({ id: s.id, label: t(s.label), disabled: !s.blocks?.length })),
+        }),
   render,
-  mount: scrollSpy,
+  mount: custom ? mountNabla : scrollSpy,
 });

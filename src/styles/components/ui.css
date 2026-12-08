@@ -59,7 +59,7 @@
 .filters--pubs { grid-template-columns: 8.6875rem 1fr; padding-left: 1.875rem; }
 
 /* gap between the filter bar and the list (the old "Results (n)" line was removed) */
-[data-results] { margin-top: 7rem; }
+[data-results] { margin-top: 7.625rem; }   /* tiles start at y=1312 (Figma 368:153) */
 .pubs-list [data-results] { margin-top: 6.375rem; }
 
 .results-count {

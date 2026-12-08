@@ -1,4 +1,4 @@
-.projects-hero { height: 65.625rem; overflow: hidden; }   /* filters start at y=1050 */
+.projects-hero { height: 66.875rem; overflow: hidden; }   /* filters start at y=1070 (Figma 368:153) */
 .projects-hero .page-hero__inner { gap: 5.5625rem; }        /* description top at y=665 */
 
 /* WebGL ring sits behind the title */
@@ -22,9 +22,10 @@
   mix-blend-mode: multiply;
 }
 
-.projects-list { position: relative; z-index: 2; }
+.projects-list { position: relative; z-index: 2; padding-bottom: 45.3rem; }   /* "Move to Top" sits at y=3591 */
 
 @media (max-width: 900px) {
+  .projects-list { padding-bottom: 6rem; }
   .projects-hero { min-height: 36rem; }
   .carousel3d { height: 32rem; }
 }

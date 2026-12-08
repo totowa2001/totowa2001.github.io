@@ -11,6 +11,7 @@ export default {
   keywords: ['#Energy Harvesting', '#UX Design'],
 
   thumbnail: null, // TODO: add images/projects/fevertime/thumb.webp
+  card: 'images/projects/fevertime/card.webp', // list-page tile 520×606 (Figma 368:153)
 
   info: {
     info: 'Cooperative Design Project with BKID',
