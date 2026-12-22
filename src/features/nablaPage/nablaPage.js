@@ -30,6 +30,8 @@ const IMG = 'images/projects/nabla/page';
 const VID = 'videos/projects/nabla';
 const H = 29556;
 const SLICES = 14;
+/* bump when the exported images change: same file names, so browsers/CDN would keep the old ones */
+const V = '?v=20261222';
 
 /* ---------- geometry (Figma px) ---------- */
 const TL_CARDS = [{"id": "16310", "x": 229, "y": 4212.3}, {"id": "16317", "x": 367.1, "y": 4269.5}, {"id": "16324", "x": 506.3, "y": 4326.8}, {"id": "16345", "x": 506.3, "y": 4384.0}, {"id": "16331", "x": 644.4, "y": 4441.3}, {"id": "16352", "x": 644.4, "y": 4498.5}, {"id": "16338", "x": 783.5, "y": 4555.8}, {"id": "16380", "x": 921.7, "y": 4613.0}, {"id": "16359", "x": 783.6, "y": 4670.2}, {"id": "16366", "x": 921.7, "y": 4727.5}, {"id": "16373", "x": 922.0, "y": 4784.9}];
@@ -98,7 +100,7 @@ const ASTERISK = `<svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#495AE
 const slices = () =>
   Array.from({ length: SLICES }, (_, i) => {
     const n = String(i).padStart(2, '0');
-    return `<img class="nb-slice" src="${asset(`${IMG}/slices/slice-${n}.webp`)}" alt="" width="2129" height="${i === SLICES - 1 ? 1568 : 2400}" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`;
+    return `<img class="nb-slice" src="${asset(`${IMG}/slices/slice-${n}.webp`)}${V}" alt="" width="2129" height="${i === SLICES - 1 ? 1568 : 2400}" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`;
   }).join('');
 
 const timeline = () => `
@@ -111,7 +113,7 @@ const timeline = () => `
 
 const community = () => `
   <div class="nb-comm" data-comm>
-    ${COMMUNITY.map((b, i) => img(`${IMG}/community/comm-${i}.webp`, 'nb-comm__card', b, `data-i="${i}"`)).join('')}
+    ${COMMUNITY.map((b, i) => img(`${IMG}/community/comm-${i}.webp${V}`, 'nb-comm__card', b, `data-i="${i}"`)).join('')}
   </div>`;
 
 const products = () => `
@@ -146,7 +148,7 @@ const progressCard = () => `
   </div>`;
 
 const mi = ([key, x, y, w, h], cls, extra = '') =>
-  `<img class="nb-abs ${cls}" style="${box(x, y, w, h)}" src="${asset(`${IMG}/motion/${key}.webp`)}" alt="" loading="lazy" decoding="async" ${extra} />`;
+  `<img class="nb-abs ${cls}" style="${box(x, y, w, h)}" src="${asset(`${IMG}/motion/${key}.webp`)}${V}" alt="" loading="lazy" decoding="async" ${extra} />`;
 
 const motionLayers = () => `
   <div class="nb-ft" data-ft>
@@ -154,7 +156,7 @@ const motionLayers = () => `
     ${mi(FT.dots, 'nb-ft__dots', 'data-dots')}
     ${mi(FT.pre, 'nb-ft__pre nb-slide', 'data-pre')}
     <div class="nb-abs nb-ft__core nb-pop" style="${box(...FT.core.slice(1))}" data-core>
-      <img src="${asset(`${IMG}/motion/${FT.core[0]}.webp`)}" alt="" loading="lazy" decoding="async" />
+      <img src="${asset(`${IMG}/motion/${FT.core[0]}.webp`)}${V}" alt="" loading="lazy" decoding="async" />
     </div>
     ${FT.bullets.map((b, i) => mi(b, 'nb-ft__b nb-slide', `data-i="${i}"`)).join('')}
   </div>
@@ -162,7 +164,7 @@ const motionLayers = () => `
     ${STEPS3.map(
       ([key, x, y, w, h], i) => `
       <div class="nb-abs nb-st__card" style="${box(x, y, w, h)}" data-i="${i}">
-        <img class="nb-rise" src="${asset(`${IMG}/motion/${key}.webp`)}" alt="" loading="lazy" decoding="async" />
+        <img class="nb-rise" src="${asset(`${IMG}/motion/${key}.webp`)}${V}" alt="" loading="lazy" decoding="async" />
       </div>`,
     ).join('')}
   </div>
@@ -215,8 +217,8 @@ export const renderNabla = () => `
       ${community()}
       ${motionLayers()}
 
-      ${img(`${IMG}/platform/monitor-19405.webp`, 'nb-dim', [157, 8830, 845.5, 801.5], 'tabindex="0"', 'As is — command-line fine-tuning')}
-      ${img(`${IMG}/platform/monitor-19403.webp`, 'nb-dim', [1038, 8830, 818, 801.5], 'tabindex="0"', 'To be — GUI-based desktop app')}
+      ${img(`${IMG}/platform/monitor-19405.webp${V}`, 'nb-dim', [157, 8830, 845.5, 801.5], 'tabindex="0"', 'As is — command-line fine-tuning')}
+      ${img(`${IMG}/platform/monitor-19403.webp${V}`, 'nb-dim', [1038, 8830, 818, 801.5], 'tabindex="0"', 'To be — GUI-based desktop app')}
 
       ${products()}
 
