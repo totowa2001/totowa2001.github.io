@@ -1,31 +1,193 @@
-.projects-hero { height: 66.875rem; overflow: hidden; }   /* filters start at y=1070 (Figma 368:153) */
-.projects-hero .page-hero__inner { gap: 5.5625rem; }        /* description top at y=665 */
+/* ==========================================================================
+   Projects list — Figma "Website" 17:1334 (1920 wide, 1rem = 16px).
+   Column x150 → 1770 · title y148 · filters x972 (labels) / x1060 (options) ·
+   "All Projects" y265 · line y303 · grid y339, 3 × 533 (gap 11), rows 462 apart
+   ========================================================================== */
 
-/* WebGL ring sits behind the title */
-.carousel3d {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 56rem;
-  z-index: 1;
-  touch-action: pan-y;
+.plist {
+  --pl-line: #b1bed0;
+  --pl-muted: #5b7292;
+  --pl-faint: #96adcd;
+  position: relative;
+  width: min(101.25rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-top: 9.25rem;
 }
-.carousel3d__canvas {
+
+.plist__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+}
+.plist__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+
+/* ----- filters: label column 88 · options wrap within 710 ----- */
+.plist__filters {
+  display: grid;
+  gap: 0.4375rem;
+  width: 49.875rem;                            /* 972 → 1770 */
+  padding-top: 0.25rem;                        /* first row y152 */
+}
+.pfilter { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; }
+.pfilter__label {
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--pl-muted);
+}
+.pfilter__opts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.pfilter__opt {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--pl-faint);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+.pfilter__opt:hover { color: var(--pl-muted); }
+.pfilter__opt[aria-pressed='true'] { color: var(--c-ink); }
+.pfilter__opt.is-unused { opacity: 0.45; }
+.pfilter__opt:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 2px; }
+
+.plist [data-results] { margin-top: 0; }         /* override the old list-page offset (ui.css) */
+
+/* ----- section header ----- */
+.plist__head {
+  margin-top: 3.0625rem;                       /* 216 → 265 */
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pl-line);
+}
+.plist__label {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+.plist__count {
+  margin-left: 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  vertical-align: top;
+  position: relative;
+  top: -0.125rem;
+  color: var(--pl-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- grid ----- */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.75rem 0.6875rem;                      /* rows: tags end → next image 60 · cols 11 */
+  margin-top: 2.25rem;                         /* line 303 → images 339 */
+}
+.pcard { display: block; color: inherit; text-decoration: none; }
+.pcard__media {
+  position: relative;
+  aspect-ratio: 533 / 300;
+  overflow: hidden;
+  background: #e8edf3;
+}
+.pcard__media img {
+  display: block;
   width: 100%;
   height: 100%;
-  cursor: grab;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out), filter 0.5s var(--ease-out);
 }
-.carousel3d__canvas:active { cursor: grabbing; }
-.carousel3d.is-fallback { display: none; }
+.pcard__ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  color: var(--pl-faint);
+}
+.pcard__body { padding: 0.75rem 0.625rem 0; }  /* title 12 under the image, text x +10 */
+.pcard__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.625rem;                         /* 26 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+  transition: color var(--dur-fast);
+}
+.pcard__title.is-long { font-size: 1.375rem; line-height: 1.8rem; letter-spacing: -0.03em; }   /* keeps title + year on one line */
+.pcard__year {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--c-ink);
+}
+.pcard__sub {
+  margin: 0.375rem 0 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--pl-muted);
+}
+.pcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9375rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #21233a;
+  opacity: 0.55;
+}
+.pcard:hover .pcard__media img { transform: scale(1.035); }
+.pcard:hover .pcard__title { color: var(--c-link); }
+.pcard:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
 
-.projects-hero .hero-title {
-  color: rgba(219, 230, 242, 0.74);
-  mix-blend-mode: multiply;
+/* cards rise in (staggered) on first paint and after every filter change */
+.pgrid .pcard { animation: pcard-in 0.6s var(--ease-out) both; animation-delay: calc(min(var(--i), 8) * 0.05s); }
+@keyframes pcard-in { from { opacity: 0; transform: translateY(0.75rem); } }
+
+.plist__empty { padding: 5rem 0; text-align: center; color: var(--pl-muted); }
+.plist__empty .pill { margin-top: 1.5rem; }   /* shared pill button (components/ui.css) */
+
+body[data-page='projects'] .site-footer { padding-top: 10rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pgrid .pcard { animation: none; }
+  .pcard__media img { transition: none; }
 }
 
-.projects-list { position: relative; z-index: 2; padding-bottom: 45.3rem; }   /* "Move to Top" sits at y=3591 */
-
-@media (max-width: 900px) {
-  .projects-list { padding-bottom: 6rem; }
-  .projects-hero { min-height: 36rem; }
-  .carousel3d { height: 32rem; }
+@media (max-width: 1200px) {
+  .plist__top { flex-direction: column; gap: 2rem; }
+  .plist__filters { width: 100%; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .plist { padding-top: 7rem; }
+  .plist__title { font-size: 2.25rem; }
+  .pfilter { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .pfilter__opts { gap: 0.375rem 1rem; }
+  .pgrid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pcard__title, .pcard__title.is-long { font-size: 1.375rem; }
+  body[data-page='projects'] .site-footer { padding-top: 5rem; }
 }

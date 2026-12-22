@@ -10,6 +10,7 @@ import { renderSubHeader } from '../components/header.js';
 import { icons } from '../components/icons.js';
 import '../styles/pages/project.css';
 import { renderNabla, mountNabla } from '../features/nablaPage/nablaPage.js';
+import { projectPager } from '../components/projectPager.js';
 
 const slug = param('slug') || projects[0]?.slug;
 const project = getProject(slug);
@@ -73,7 +74,7 @@ const nextProject = () => {
 };
 
 const custom = project?.layout === 'nabla';
-/** Projects without written sections use the "in progress" layout (Figma 421:33770). */
+/** Projects without written sections use the default "in progress" format (Figma 24:5905). */
 const inProgress = !!project && !custom && !(project.sections || []).some((sec) => sec.blocks?.length);
 
 const roleLines = (role) =>
@@ -85,6 +86,12 @@ const roleLines = (role) =>
     )
     .join('');
 
+/** summary = first line of `intro` (or `summary`), description = the rest (or `description`) */
+const introParts = (p) => {
+  const lines = String(t(p.intro) || '').split('\n');
+  return { summary: p.summary ? t(p.summary) : lines[0], description: p.description ? t(p.description) : lines.slice(1).join(' ') };
+};
+
 const renderInProgress = (p) => {
   const i = p.info || {};
   const rows = [
@@ -95,8 +102,13 @@ const renderInProgress = (p) => {
   ].filter(([, v]) => v);
   const nav = p.nav || { title: t(p.title), items: ['Overview'] };
   const heroSrc = p.hero || p.thumbnail?.src || p.card;
+  const { summary, description } = introParts(p);
+  const links = linkDefs.filter((l) => p.links?.[l.key]);
+  const vt = `view-transition-name:proj-${esc(p.slug)};view-transition-class:proj`;
   return `
+    <div class="top-grad" aria-hidden="true"></div>
     <article class="psoon">
+      <div class="psoon__main">
       <nav class="psoon__nav" aria-label="Sections">
         <div class="psoon__nav-inner">
           <p class="psoon__nav-title">${esc(t(nav.title))}</p>
@@ -105,16 +117,32 @@ const renderInProgress = (p) => {
       </nav>
       <div class="psoon__body">
         <h1 class="psoon__title">${esc(t(p.title))}${when(p.year, ` <span>(${esc(p.year)})</span>`)}</h1>
-        ${when(heroSrc, `<img class="psoon__hero" src="${asset(heroSrc)}" alt="${esc(t(p.title))}" fetchpriority="high" />`)}
+        ${
+          heroSrc
+            ? `<img class="psoon__hero" src="${asset(heroSrc)}" alt="${esc(t(p.title))}" fetchpriority="high" style="${vt}" />`
+            : `<div class="psoon__hero is-empty" style="${vt}" aria-hidden="true"></div>`
+        }
         <div class="psoon__head">
-          <div>
-            ${when(p.intro, () => `<p class="psoon__intro">${esc(t(p.intro)).replace(/\n/g, '<br />')}</p>`)}
+          <div class="psoon__lead">
+            ${when(summary, () => `<p class="psoon__summary">${esc(summary)}</p>`)}
+            ${when(description, () => `<p class="psoon__desc">${esc(description)}</p>`)}
             ${when(p.keywords?.length, () => `<ul class="psoon__tags">${p.keywords.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>`)}
+            ${when(
+              links.length,
+              () => `<ul class="psoon__links">${links
+                .map((l) => `<li><a class="psoon__link psoon__link--${l.key}" href="${esc(p.links[l.key])}" target="_blank" rel="noopener" aria-label="${l.label}">${l.icon()}</a></li>`)
+                .join('')}</ul>`,
+            )}
           </div>
           <dl class="psoon__info">${rows.map(([k, v]) => `<dt>${esc(tr(`project.${k}`))}</dt><dd>${v}</dd>`).join('')}</dl>
         </div>
-        <p class="psoon__progress">${esc(tr('project.inProgress'))}</p>
+        <div class="psoon__progress">
+          <p>${esc(tr('project.inProgress'))}</p>
+          <p class="psoon__progress-sub">${esc(tr('project.inProgressSub'))}</p>
+        </div>
       </div>
+      </div>
+      ${projectPager(p, { cls: 'psoon__pager' })}
     </article>`;
 };
 
@@ -129,7 +157,7 @@ const render = () => {
   return `
     <article class="project">
       <div class="container">
-        ${when(heroSrc, `<img class="project__hero" src="${asset(heroSrc)}" alt="${esc(t(p.title))}" />`)}
+        ${when(heroSrc, `<img class="project__hero" src="${asset(heroSrc)}" alt="${esc(t(p.title))}" fetchpriority="high" style="view-transition-name:proj-${esc(p.slug)};view-transition-class:proj" />`)}
         <header class="project__head">
           <div class="project__titles">
             <h1 class="project__title">${esc(t(p.title))}</h1>

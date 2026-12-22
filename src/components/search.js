@@ -1,7 +1,7 @@
 /**
- * Inline site search (Figma 265:917).
- * Clicking the magnifier turns the nav pill into a search field; results
- * drop down under the pill. Projects and publications are indexed
+ * Inline site search (Figma "Website" 9:192 empty · 9:430 with results).
+ * Clicking the magnifier swaps the nav links for an underlined field
+ * (placeholder · line · search button · close); results drop down under the line. Projects and publications are indexed
  * automatically from /src/content.
  */
 import { projects } from '../content/projects/index.js';
@@ -21,9 +21,9 @@ const buildIndex = () => [
   ...publications.map((p) => ({
     group: 'publications',
     title: t(p.title),
-    sub: `${p.venue}, ${p.date}`,
+    sub: p.venue,
     url: href('publications.html'),
-    text: [t(p.title), p.authors, p.venue, ...(p.chips || [])].join(' '),
+    text: [t(p.title), p.titleKo, p.authors, p.venue, ...(p.keywords || []), ...(p.topics || [])].join(' '),
   })),
 ];
 
@@ -49,10 +49,12 @@ const resultsHtml = (query) => {
 /** Markup placed inside the nav pill (hidden until opened). */
 export const renderSearchField = () => `
   <form class="nav__search" role="search" data-search-form>
-    <input type="search" name="q" autocomplete="off" aria-label="${esc(tr('nav.search'))}" placeholder="${esc(tr('nav.search'))}" />
+    <input type="search" name="q" autocomplete="off" spellcheck="false" aria-label="${esc(tr('nav.search'))}" placeholder="${esc(tr('search.placeholder'))}" />
+    <span class="nav__search-line" aria-hidden="true"></span>
     <button type="submit" class="nav__search-icon" aria-label="${esc(tr('nav.search'))}">${icons.search}</button>
+    <button type="button" class="nav__search-close" data-search-close aria-label="${esc(tr('search.close'))}">${icons.close}</button>
   </form>
-  <div class="search__results" data-search-results hidden></div>`;
+  <div class="search__results" data-search-results data-lenis-prevent hidden></div>`;
 
 /** Wire open / close / live results for the nav in `root`. */
 export const bindSearch = (root) => {
@@ -80,6 +82,7 @@ export const bindSearch = (root) => {
   };
 
   openBtn.addEventListener('click', open);
+  form.querySelector('[data-search-close]')?.addEventListener('click', close);
   input.addEventListener('input', update);
   form.addEventListener('submit', (e) => {
     e.preventDefault();

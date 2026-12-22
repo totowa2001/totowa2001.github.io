@@ -1,198 +1,160 @@
+/**
+ * About page — Figma "Website" 2:1540 (1920 wide).
+ *
+ *   "About" title (x150)
+ *   left  : profile card (photo, name, affiliation, links) — sticks while the CV scrolls
+ *   right : CV rows — section label with chevron (x720) · items (x1029) · dates (x1577)
+ *           Interests · Education · Corporate Experiences · Awards · Publications ·
+ *           Exhibitions · Activities · Skills — every section folds open/closed.
+ *
+ * Content: content/about.js (interests, profile card) · content/experiences.js · content/skills.js
+ */
 import { createPage } from '../lib/page.js';
-import { asset, esc } from '../lib/dom.js';
+import { asset, esc, href, when } from '../lib/dom.js';
 import { t, tr } from '../lib/i18n.js';
-import { profile, socialLinks, homeDock } from '../content/site.js';
-import { interests, milestones } from '../content/about.js';
-import experiences from '../content/experiences.js';
+import { socialLinks } from '../content/site.js';
+import { interests, profileCard } from '../content/about.js';
+import experiences, { projectLinks } from '../content/experiences.js';
 import skills from '../content/skills.js';
-import { accordionCard, bindAccordions } from '../components/cards.js';
-import { reveal, onScrollFrame, progress } from '../lib/motion.js';
-import { prefersReducedMotion } from '../lib/dom.js';
+import { reveal } from '../lib/motion.js';
 import '../styles/pages/about.css';
+
+const CHEVRON = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.3 7 10 13l6.7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const linkHref = (l) => (l.asset ? asset(l.url) : l.url);
 const external = (url) => (/^https?:/.test(url) ? 'target="_blank" rel="noopener"' : '');
-const cvLink = (label, cls = 'section-sublink') =>
-  `<a class="${cls}" href="${asset(profile.cvUrl)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const linkUrl = (link) => (/^(https?:|mailto:)/.test(link) ? link : href(link));
 
-/* ---------- Hero (Figma 257:5961, 0–1165px) ---------- */
-const hero = () => `
-  <section class="home-hero">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="glow"></div>
-    <p class="home-hero__bgword" aria-hidden="true">${esc(profile.nameEn)}</p>
-    <div class="home-hero__portrait" data-reveal style="--i:0"><img src="${asset(profile.portrait)}" alt="${esc(profile.nameEn)}" /></div>
-    <h1 class="home-hero__name" data-reveal style="--i:1"><span class="ko">${esc(profile.nameKo)}</span><span class="en">${esc(profile.nameEn)}</span></h1>
-    <div class="home-hero__intro" data-reveal style="--i:2">${t(profile.intro).map((l) => `<p>${esc(l)}</p>`).join('')}</div>
-    ${cvLink('Curriculum Vitae >', 'home-hero__cv" data-reveal style="--i:3')}
-  </section>`;
+/** '<Break>' → link to the project page when it exists; other text is escaped as is. */
+const richLine = (line) =>
+  esc(t(line)).replace(/&lt;([^&]+?)&gt;/g, (m, name) => {
+    const slug = projectLinks[name.replace(/&amp;/g, '&')];
+    return slug ? `<a class="cv-tag" href="${href('project.html', { slug })}">&lt;${name}&gt;</a>` : m;
+  });
 
-/* ---------- Link dock — fixed to the viewport (Figma 257:6824) ---------- */
-const tileStyle = (tile = {}) =>
-  [
-    tile.bg && `--tile-bg:${tile.bg}`,
-    tile.pad && `--tile-pad:${tile.pad}`,
-    tile.fit && `--tile-fit:${tile.fit}`,
-    tile.scale && `--tile-scale:${tile.scale}`,
-  ]
-    .filter(Boolean)
-    .join(';');
-
-const dock = () => `
-  <nav class="dock" aria-label="Links">
-    ${homeDock
-      .map((k) => socialLinks[k])
-      .map(
-        (l) =>
-          `<a href="${esc(linkHref(l))}" ${external(l.url)} title="${esc(l.label)}" style="${tileStyle(l.tile)}"><img src="${asset(l.icon)}" alt="${esc(l.label)}" /></a>`,
-      )
-      .join('')}
-  </nav>`;
-
-/* ---------- Interests ---------- */
-const interestsSection = () => `
-  <section class="home-section home-interests">
-    <div class="glow"></div>
-    <div class="container">
-      <h2 class="section-title" data-reveal>Interests</h2>
-      <ul class="interest-grid">
-        ${interests
-          .map(
-            (it, i) =>
-              `<li class="interest-card" data-reveal style="--i:${i + 1}"><h3>${esc(t(it.title))}</h3><p>${esc(t(it.desc)).replace(/\n/g, '<br />')}</p></li>`,
-          )
+/* ---------- left: profile card ---------- */
+const profile = () => `
+  <aside class="about-profile">
+    <div class="about-profile__inner">
+      <img class="about-profile__photo" src="${asset(profileCard.photo)}" alt="${esc(profileCard.name)}" width="348" height="348" fetchpriority="high" />
+      <h2 class="about-profile__name">${esc(profileCard.name)}</h2>
+      <p class="about-profile__lines">${t(profileCard.lines).map(esc).join('<br />')}</p>
+      <nav class="about-profile__links" aria-label="Links">
+        ${profileCard.links
+          .map(({ key, icon }) => {
+            const l = socialLinks[key];
+            return `<a href="${esc(linkHref(l))}" ${external(l.url)} title="${esc(l.label)}"><img src="${asset(icon)}" alt="${esc(l.label)}" width="36" height="36" /></a>`;
+          })
           .join('')}
-      </ul>
+      </nav>
     </div>
+  </aside>`;
+
+/* ---------- right: CV sections ---------- */
+const section = (id, label, body, i) => `
+  <section class="cv-sec" id="about-${id}" data-open="true" data-reveal style="--i:${i}">
+    <button class="cv-sec__head" type="button" aria-expanded="true" aria-controls="about-${id}-body">
+      <span class="cv-sec__chev">${CHEVRON}</span>
+      <h2 class="cv-sec__label">${esc(t(label))}</h2>
+    </button>
+    <div class="cv-sec__panel" id="about-${id}-body"><div class="cv-sec__inner">${body}</div></div>
   </section>`;
 
-/* ---------- Milestone ---------- */
-const milestoneSection = () => {
-  const years = milestones.map((m) => m.year);
-  const min = Math.min(...years);
-  const span = Math.max(...years) - min || 1;
-  const even = (i) => (milestones.length > 1 ? i / (milestones.length - 1) : 0.5);
-  // explicit `pos` from content wins; otherwise half time-proportional, half evenly spaced
-  const position = (m, i) => m.pos ?? 0.5 * ((m.year - min) / span) + 0.5 * even(i);
-  const text = (m) => esc(t(m.text)).replace(/\n/g, '<br />');
-  return `
-  <section class="home-section home-milestone">
-    <div class="glow"></div>
-    <div class="container">
-      <h2 class="section-title" data-reveal>Milestone</h2>
-      <ol class="timeline" data-timeline>
-        ${milestones
-          .map(
-            (m, i) => `
-          <li class="timeline__item" style="--pos:${position(m, i).toFixed(4)}" data-pos="${position(m, i).toFixed(4)}">
-            <span class="timeline__year">${m.year}</span>
-            <span class="timeline__dot"></span>
-            <span class="timeline__text" style="${m.width ? `width:${m.width / 16}rem` : 'white-space:nowrap'}">${text(m)}</span>
-            ${m.logo ? `<img class="timeline__logo" src="${asset(m.logo)}" alt="" loading="lazy" />` : ''}
-          </li>`,
-          )
-          .join('')}
-      </ol>
-    </div>
-  </section>`;
-};
+const interestsBody = () => `
+  <ul class="cv-interests">
+    ${interests.map((it) => `<li><h3>${esc(t(it.title))}</h3><p>${esc(t(it.desc))}</p></li>`).join('')}
+  </ul>`;
 
-/* ---------- Experiences ---------- */
-const experienceSection = () => {
-  const col = (side) => experiences.filter((g) => g.column === side).map(accordionCard).join('');
+const authorsLine = ({ list, me }) => list.map((n) => (n === me ? `<strong>${esc(n)}</strong>` : esc(n))).join(', ');
+
+const item = (it, group) => {
+  const title = it.link
+    ? `<a class="cv-item__title" href="${esc(linkUrl(it.link))}">${esc(t(it.title))}</a>`
+    : `<p class="cv-item__title">${esc(t(it.title))}</p>`;
+  const lines = [...(it.authors ? [authorsLine(it.authors)] : []), ...(it.lines || []).map(richLine)];
   return `
-  <section class="home-section home-experiences" id="experiences">
-    <div class="glow"></div>
-    <div class="container">
-      <h2 class="section-title" data-reveal>Experiences</h2>
-      ${cvLink('Download CV >')}
-      <div class="exp-columns">
-        <div class="exp-col">${col('left')}</div>
-        <div class="exp-col">${col('right')}</div>
+  <li class="cv-item ${it.logo ? 'cv-item--logo' : ''}">
+    <div class="cv-item__main">
+      ${when(it.logo, () => {
+        const [w, h] = it.logoSize || [48, 48];
+        return `<span class="cv-item__logo"><img src="${asset(it.logo)}" alt="" loading="lazy" style="width:${w / 16}rem;height:${h / 16}rem" /></span>`;
+      })}
+      <div class="cv-item__body">
+        ${when(it.eyebrow, `<p class="cv-item__eyebrow ${group.eyebrow === 'small' ? 'is-small' : ''}">${esc(t(it.eyebrow))}</p>`)}
+        ${title}
+        ${when(lines.length, `<p class="cv-item__lines">${lines.join('<br />')}</p>`)}
       </div>
     </div>
-  </section>`;
+    <p class="cv-item__date">${esc(it.date || '')}</p>
+  </li>`;
 };
 
-/* ---------- Skills ---------- */
 const dots = (level) =>
   `<span class="skill__dots" aria-label="${level} / 5">${Array.from({ length: 5 }, (_, i) => `<i class="${i < level ? 'on' : ''}"></i>`).join('')}</span>`;
 
-const skillsSection = () => `
-  <section class="home-section home-skills">
-    <div class="glow"></div>
-    <div class="container">
-      <h2 class="section-title" data-reveal>Skills</h2>
-      ${cvLink('Download CV >')}
-      <div class="skills">
-        ${skills
+const skillsBody = () =>
+  skills
+    .map(
+      (g) => `
+    <div class="cv-skills__group">
+      <h3 class="cv-skills__label">${esc(t(g.group))}</h3>
+      <ul class="cv-skills__items">
+        ${g.items
           .map(
-            (g, gi) => `
-          <div class="skills__row" data-reveal style="--i:${gi}">
-            <p class="skills__label">${esc(t(g.group))}</p>
-            <ul class="skills__items">
-              ${g.items
-                .map(
-                  (s) => `
-                <li class="skill ${s.icon ? '' : 'skill--text'}">
-                  ${s.icon ? `<span class="skill__icon"><img src="${asset(s.icon)}" alt="" loading="lazy" /></span>` : ''}
-                  <span class="skill__text"><span class="skill__name">${esc(s.name)}</span>${dots(s.level)}</span>
-                </li>`,
-                )
-                .join('')}
-            </ul>
-          </div>`,
+            (s) => `
+          <li class="skill ${s.icon ? '' : 'skill--text'}">
+            ${when(s.icon, () => {
+              const [w, h] = s.size || [36, 36];
+              return `<span class="skill__icon"><img src="${asset(s.icon)}" alt="" loading="lazy" style="width:${w / 16}rem;height:${h / 16}rem" /></span>`;
+            })}
+            <span class="skill__text"><span class="skill__name">${esc(s.name)}</span>${dots(s.level)}</span>
+          </li>`,
           )
           .join('')}
-      </div>
-    </div>
-  </section>`;
+      </ul>
+    </div>`,
+    )
+    .join('');
 
-/* ---------- Interactions ---------- */
+const cv = () => {
+  let i = 0;
+  return [
+    section('interests', 'Interests', interestsBody(), i++),
+    ...experiences.map((g) => section(g.id, g.title, `<ul class="cv-list">${g.items.map((it) => item(it, g)).join('')}</ul>`, i++)),
+    section('skills', 'Skills', `<div class="cv-skills">${skillsBody()}</div>`, i++),
+  ].join('');
+};
 
-/** Milestone: the line fills left → right continuously with the scroll; each year's text and logo
- *  appear the moment the fill reaches its dot, and leave again when scrolling back up. */
-function bindTimeline(main) {
-  const tl = main.querySelector('[data-timeline]');
-  if (!tl) return null;
-  const items = [...tl.querySelectorAll('.timeline__item')];
-  tl.classList.add('is-live');
-  return onScrollFrame(() => {
-    const p = progress(tl, 0.95, 0.35); // linear with the scroll
-    tl.style.setProperty('--draw', p.toFixed(4));
-    items.forEach((el) => el.classList.toggle('is-on', p >= parseFloat(el.dataset.pos)));
-  });
-}
-
-/** Hero depth by scroll speed only: the background name is far, so it moves slower than the page;
- *  the portrait and text are near and scroll normally. No scaling — at rest it looks exactly like the design. */
-function bindHeroParallax(main) {
-  const word = main.querySelector('.home-hero__bgword');
-  return onScrollFrame(() => {
-    const y = Math.min(window.scrollY, 1400);
-    if (word) word.style.translate = `0 ${(y * 0.45).toFixed(1)}px`;
+/* ---------- behaviour ---------- */
+function bindSections(main) {
+  main.querySelectorAll('.cv-sec').forEach((sec) => {
+    const btn = sec.querySelector('.cv-sec__head');
+    btn.addEventListener('click', () => {
+      const open = sec.dataset.open !== 'true';
+      sec.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
   });
 }
 
 createPage({
   id: 'about',
   title: () => tr('nav.about'),
-  render: () =>
-    hero() + interestsSection() + milestoneSection() + experienceSection() + skillsSection() + dock(),
+  render: () => `
+    <div class="top-grad" aria-hidden="true"></div>
+    <article class="about">
+      <h1 class="about__title" data-reveal>${esc(tr('nav.about'))}</h1>
+      <div class="about__layout">
+        ${profile()}
+        <div class="about-cv">${cv()}</div>
+      </div>
+    </article>`,
   mount: (main) => {
-    bindAccordions(main);
-    // experience cards rise in column by column; their rows follow in a short stagger
-    main.querySelectorAll('.exp-col').forEach((col) =>
-      col.querySelectorAll('.acc-card').forEach((card, i) => {
-        card.setAttribute('data-reveal', '');
-        card.style.setProperty('--i', i);
-        card.querySelectorAll('.exp-item').forEach((it, j) => it.style.setProperty('--j', j));
-      }),
+    bindSections(main);
+    // the rows inside each section follow their section in a short stagger
+    main.querySelectorAll('.cv-sec').forEach((sec) =>
+      sec.querySelectorAll('.cv-item, .cv-interests li, .cv-skills__group').forEach((el, j) => el.style.setProperty('--j', j)),
     );
-    const stopReveal = reveal(main);
-    const cleanups = [stopReveal];
-    if (!prefersReducedMotion()) cleanups.push(bindHeroParallax(main), bindTimeline(main));
-    else main.querySelectorAll('.timeline__item').forEach((el) => el.classList.add('is-on'));
-    return () => cleanups.forEach((fn) => fn && fn());
+    return reveal(main);
   },
 });

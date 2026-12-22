@@ -14,7 +14,21 @@ const pages = Object.fromEntries(
     .map((f) => [f.replace(/\.html$/, ''), resolve(root, f)]),
 );
 
+/**
+ * Keep the page script render-blocking in the build, so a page's first frame already
+ * contains its content (needed for the cross-document page transitions in
+ * src/styles/transitions.css). Vite rewrites the entry <script> tag, so re-add it.
+ */
+const renderBlockingEntry = () => ({
+  name: 'render-blocking-entry',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) => html.replace(/<script type="module"(?![^>]*blocking=)/g, '<script type="module" blocking="render"'),
+  },
+});
+
 export default defineConfig({
+  plugins: [renderBlockingEntry()],
   // Deploy path. GitHub Actions sets BASE_PATH automatically (e.g. '/Web_JonghyunLee/');
   // locally it stays '/'.
   base: (process.env.BASE_PATH || '/').replace(/\/+$/, '/'),

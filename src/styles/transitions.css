@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Page transitions — cross-document View Transitions (Chrome / Edge 126+,
+   Safari 18.2+; other browsers simply navigate as before).
+
+   · every page change: the content softly cross-fades (old out, new rises in)
+   · the header stays put; only the ink pill glides from the old tab to the new one
+   · Projects → project page: the clicked card image grows into the project hero
+     (and shrinks back on Back) — matched by view-transition-name: proj-<slug>
+   ========================================================================== */
+
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+
+/* content */
+::view-transition-old(root) { animation: vt-out 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* header: no cross-fade flash; it sits above the pill so the tab labels stay readable */
+::view-transition-group(site-header) { z-index: 3; animation-duration: 0.45s; }
+::view-transition-old(site-header),
+::view-transition-new(site-header) { animation-duration: 0.3s; }
+
+/* pill: glides between tabs (appears / disappears with a quick fade from or to the landing page) */
+::view-transition-group(nav-pill) {
+  z-index: 2;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+::view-transition-old(nav-pill),
+::view-transition-new(nav-pill) { animation-duration: 0.2s; }
+
+/* project card → hero (names are set inline: proj-<slug>) */
+::view-transition-group(*) { animation-timing-function: cubic-bezier(0.25, 0.8, 0.2, 1); }
+::view-transition-group(.proj) { z-index: 1; animation-duration: 0.65s; }
+::view-transition-old(.proj),
+::view-transition-new(.proj) { animation-duration: 0.4s; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

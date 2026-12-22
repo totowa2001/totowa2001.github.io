@@ -15,7 +15,10 @@ const wordmark = (active) =>
   `<a class="wordmark" href="${href('')}" ${active === 'landing' ? 'aria-current="page"' : ''}>Jonghyun Lee</a>`;
 
 /**
- * Site header (Figma 374:2246): wordmark left · navigation pill centre · EN/KR right.
+ * Site header (Figma "Website" 2:230 / 2:1540): wordmark left · text navigation centre
+ * (current page in an ink pill) · EN/KR right. The pill is a real element with its own
+ * view-transition-name, so between pages it glides from the old tab to the new one
+ * (styles/transitions.css) while the header itself stays put.
  * @param {string} active  id of the current page (matches navItems[].id, or 'landing')
  */
 export const renderHeader = (active) => `
@@ -25,7 +28,9 @@ export const renderHeader = (active) => `
       ${navItems
         .map(
           (item) =>
-            `<a class="nav__link" href="${href(item.page)}" ${item.id === active ? 'aria-current="page"' : ''}>${esc(tr(item.label))}</a>`,
+            `<a class="nav__link" href="${href(item.page)}" ${item.id === active ? 'aria-current="page"' : ''}>${
+              item.id === active ? '<span class="nav__pill" aria-hidden="true"></span>' : ''
+            }${esc(tr(item.label))}</a>`,
         )
         .join('')}
       <button class="nav__icon-btn" type="button" data-action="search" aria-label="${esc(tr('nav.search'))}">${icons.search}</button>
@@ -90,6 +95,7 @@ function initAutoHide() {
     if (!header) return;
     const y = window.scrollY;
     const searching = header.querySelector('.nav.is-searching, .nav.is-open');
+    header.classList.toggle('is-scrolled', y > 8);
     if (y < 80 || searching) header.classList.remove('is-hidden');
     else if (y > lastY + THRESHOLD) header.classList.add('is-hidden');
     else if (y < lastY - THRESHOLD) header.classList.remove('is-hidden');

@@ -21,6 +21,7 @@
  */
 import { asset, href, prefersReducedMotion } from '../../lib/dom.js';
 import { onScrollFrame, progress } from '../../lib/motion.js';
+import { projectPager } from '../../components/projectPager.js';
 import './nablaPage.css';
 
 const IMG = 'images/projects/nabla/page';
@@ -184,6 +185,7 @@ export const renderNabla = () => `
       ${SECTIONS.map(([id, label, y]) => `<span class="nb-anchor" id="nb-${id}" style="--y:${Math.max(0, y - 40)}" aria-label="${label}"></span>`).join('')}
       ${toc()}
 
+      <img class="nb-abs nb-hero" style="${box(236, 258, 1620, 911)};view-transition-name:proj-nabla;view-transition-class:proj" src="${asset('images/projects/nabla/hero-detail.webp')}" alt="" fetchpriority="high" decoding="async" />
       <a class="nb-abs nb-link" style="${box(249, 1396, 38, 38)}" href="https://www.youtube.com/watch?v=IeIf773SQT4" target="_blank" rel="noopener" aria-label="YouTube"></a>
       <a class="nb-abs nb-link" style="${box(299, 1401, 28, 28)}" href="https://github.com/totowa2001/Nabla" target="_blank" rel="noopener" aria-label="GitHub"></a>
 
@@ -211,14 +213,7 @@ export const renderNabla = () => `
 
       ${img(`${IMG}/platform/flower.webp`, 'nb-float', [1084, 24190, 535, 455], '', 'Mixed Sleipnir module')}
 
-      <div class="nb-abs nb-pn nb-pn--prev" style="${box(74, 29375, 400, 70)}">
-        <span>Previous Project</span>
-        <a href="${href('project.html', { slug: 'fita' })}">FITA →</a>
-      </div>
-      <div class="nb-abs nb-pn nb-pn--next" style="${box(1446, 29375, 400, 70)}">
-        <span>Next Project</span>
-        <span class="nb-pn__empty">(Empty)</span>
-      </div>
+      ${projectPager({ slug: 'nabla' }, { cls: 'nb-abs nb-ppager', style: box(74, 29375, 1772, 60) })}
     </div>
   </article>`;
 

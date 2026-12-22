@@ -6,6 +6,7 @@
 /** Pages shown in the centre navigation pill (order = display order). The wordmark links to the landing page. */
 export const navItems = [
   { id: 'about', page: 'about.html', label: 'nav.about' },
+  { id: 'news', page: 'news.html', label: 'nav.news' },
   { id: 'projects', page: 'projects.html', label: 'nav.projects' },
   { id: 'publications', page: 'publications.html', label: 'nav.publications' },
   { id: 'contact', page: 'contact.html', label: 'nav.contact' },

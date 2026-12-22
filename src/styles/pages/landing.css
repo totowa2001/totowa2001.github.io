@@ -17,21 +17,6 @@ body[data-page='landing'] .page-main { padding-bottom: 0; }
   user-select: none;
 }
 
-/* Soft blue band at the top (Figma: 1920 × 709, blur 100, top −289) */
-.depth-glow {
-  position: absolute;
-  left: 50%;
-  top: -18.0625rem;
-  width: min(120rem, 100%);
-  height: 44.3125rem;
-  transform: translateX(-50%);
-  border-radius: 37.5rem;
-  background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-glow) 35%, var(--c-glow) 65%, var(--c-bg) 100%);
-  filter: blur(6.25rem);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
 .depth-cards { position: absolute; inset: 0; }
 
 .depth-card {
@@ -40,10 +25,11 @@ body[data-page='landing'] .page-main { padding-bottom: 0; }
   top: 0;
   display: block;
   visibility: hidden;
-  border-radius: 8px;
+  border-radius: 4px;               /* Figma Website 2:230 tiles */
   overflow: hidden;
   background: var(--c-surface);
   box-shadow: 0 6px 18px rgba(30, 46, 68, 0.12);
+  transform-origin: 0 0;           /* DepthScroll: translate + scale from the top-left */
   will-change: transform, filter, opacity;
   cursor: pointer;
   outline-offset: 4px;
@@ -80,38 +66,66 @@ body[data-page='landing'] .page-main { padding-bottom: 0; }
 .depth-title__heading {
   font-family: var(--f-display);
   font-weight: 600;
-  font-size: 5.75rem;              /* 92 */
+  font-size: 4.75rem;              /* 76 */
   line-height: 1;
-  letter-spacing: -0.035em;        /* −3.22px */
+  letter-spacing: -0.035em;
   color: #022140;
   text-wrap: balance;
 }
+/* fit heading: one line per span, stretched by fitLines() to the widest line */
+.depth-title__heading--fit .fit-line {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+  letter-spacing: calc(-0.035em + var(--fit-ls, 0em));
+}
 .depth-title__desc {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;              /* 24 */
   font-family: var(--f-display);
-  font-size: 1.5625rem;            /* 25 */
-  line-height: 1.1;
+  font-size: 1.375rem;             /* 22 */
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--c-ink-muted);
 }
 
-/* steps × 100vh of scroll, plus a short run-out after the last step */
-.depth-spacer { height: calc(var(--steps) * 100vh + 25vh); }
+/* ----- Warm-up (first visit of a session) -------------------------------------
+   Grid and glow fade up, the cards emerge from the depth (DepthScroll), the title lines
+   rise out of a soft blur one after another, then the description and the header. */
+.depth.is-intro .hero-grid { animation: intro-fade 1.4s var(--ease-out) both; }
+.depth.is-intro .top-grad { animation: intro-fade 1.8s var(--ease-out) 0.1s both; }
+.depth.is-intro .depth-title[data-step='0'] .fit-line,
+.depth.is-intro .depth-title[data-step='0'] .depth-title__desc {
+  animation: intro-rise 1.1s var(--ease-out) both;
+  animation-delay: calc(0.55s + var(--li, 0) * 0.14s);
+}
+.depth.is-intro .depth-title[data-step='0'] .depth-title__desc { --li: 3; }
+body.is-intro .site-header { animation: intro-fade 0.9s var(--ease-out) 1.25s both; }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); }
+}
+
+/* steps × 100vh of scroll, plus a run-out so the last step ("As a Designer") holds for ~0.7 screen before the footer */
+.depth-spacer { height: calc(var(--steps) * 100vh + 70vh); }
 
 /* Move to Top sits above the fixed stage */
 body[data-page='landing'] .site-footer {
   position: relative;
   z-index: 60;
   padding: 0 0 3.75rem;            /* Figma: button bottom 60px from the viewport edge */
-  margin-top: -6.8125rem;
+  margin-top: -5.0625rem;          /* button 21 + 60 */
 }
 
 @media (max-width: 900px) {
   .depth-title__heading { font-size: clamp(2.5rem, 10vw, 4.5rem); }
   .depth-title__desc { font-size: 1.05rem; }
   .depth-title__desc br { display: none; }
+  .depth-title__heading--fit .fit-line { display: inline; width: auto; white-space: normal; letter-spacing: -0.035em; }
+  .depth-title__heading--fit .fit-line + .fit-line::before { content: ' '; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .depth-card img { transition: none; }
+  .depth.is-intro *, body.is-intro .site-header { animation: none !important; }
 }

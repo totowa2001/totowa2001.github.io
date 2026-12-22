@@ -1,19 +1,27 @@
-/** About page content: interests, milestones. (Profile, dock links → site.js; experiences, skills → own files.) */
+/** About page content: interests, profile card, milestones (milestones are not shown in the current design). (Profile, dock links → site.js; experiences, skills → own files.) */
 
 export const interests = [
-  {
-    title: 'Vision-Language',
-    desc: 'Robust Vision Intelligence for\nReal-World Understanding.',
-  },
-  {
-    title: 'Generative Models',
-    desc: 'Generation of Image/Video/3D\nunder Reliability and Robustness.',
-  },
-  {
-    title: 'AX Design',
-    desc: 'AI Transformation of Design\nProcess and Decision-Making',
-  },
+  { title: 'Vision-Language', desc: 'Robust Vision Intelligence for Real-World Understanding.' },
+  { title: 'Generative Models', desc: 'Generation of Image/Video/3D under Reliability and Robustness.' },
+  { title: 'AI/AX Design', desc: 'AI Transformation of Design Process and Decision-Making' },
 ];
+
+/** Left profile card on the About page (Figma "Website" 2:1540). */
+export const profileCard = {
+  photo: 'images/about/profile/portrait-square.webp',
+  name: 'Jonghyun Lee',
+  lines: {
+    en: ['M.S. candidate student', 'Computer Vision Lab at POSTECH', 'Advised by Prof. Jeany Sohn'],
+    ko: ['석사과정 (POSTECH 컴퓨터공학과)', 'Computer Vision Lab', '지도교수: Prof. Jeany Sohn'],
+  },
+  // key of socialLinks in site.js (url, label) + the tile image drawn for this card
+  links: [
+    { key: 'github', icon: 'images/about/social/github.png' },
+    { key: 'linkedin', icon: 'images/about/social/linkedin.png' },
+    { key: 'instagram', icon: 'images/about/social/instagram.png' },
+    { key: 'email', icon: 'images/about/social/gmail.png' },
+  ],
+};
 
 /**
  * Timeline.

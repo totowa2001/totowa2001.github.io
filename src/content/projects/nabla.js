@@ -9,11 +9,12 @@ export default {
   subtitle: 'Fine-Tuning System for Personalized Physical AI',
 
   category: ['design'],
-  tags: ['UX/UI', 'Product', 'Generative AI'],
-  keywords: ['#AI/AX Process', '#UX/UI Design', '#Physical AI', '#Industrial Design'],
+  tags: ['AI/AX Design', 'UX/UI Design', 'Generative AI', 'Industrial Design', 'Prototyping'], // Topic filter on the Projects page (values from projects/index.js → tags)
+  keywords: ['#AI/AX Process', '#UX/UI Design', '#Physical AI'], // hashtags under the card and on the detail page
 
   thumbnail: { src: `${dir}/thumb.webp`, position: '50% 50%' }, // pre-composed 520×676 crop (Figma 258:11515)
   card: 'images/projects/nabla/card.webp', // list-page tile 520×606 (Figma 368:153)
+  grid: 'images/projects/nabla/grid.webp', // Projects grid image 533×300 (Figma 17:1334)
 
   /** Long-form page built from Figma 368:4133 — see src/features/nablaPage. */
   layout: 'nabla',

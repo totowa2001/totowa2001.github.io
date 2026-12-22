@@ -5,7 +5,7 @@
  * is picked up automatically. To add a project:
  *   1. copy `_template.js` → `my-project.js` and fill it in
  *   2. put its images in /public/assets/images/projects/my-project/
- * That's it — it appears in the grid, the 3D carousel, search and gets
+ * That's it — it appears in the grid, search and gets
  * its own page at /project.html?slug=my-project.
  */
 
@@ -15,14 +15,18 @@ export const categories = [
   { id: 'design', label: 'Design' },
 ];
 
+/** Topic filter (Figma 17:1334), in display order. */
 export const tags = [
   'Computer Vision',
   'Generative AI',
   'Mixed Reality',
-  'UX/UI',
-  'Product',
+  'AI/AX Design',
+  'UX/UI Design',
+  'Industrial Design',
+  'User Test',
+  'Speculative',
+  'Prototyping',
   'Automotive',
-  'Branding',
 ];
 
 const modules = import.meta.glob(['./*.js', '!./index.js', '!./_*.js'], { eager: true });
@@ -35,5 +39,5 @@ export const projects = Object.values(modules)
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 
-/** Projects shown in the Projects-page 3D carousel. */
+/** Projects with a thumbnail (3D carousel module, landing tiles). */
 export const carouselProjects = () => projects.filter((p) => p.thumbnail && p.carousel !== false);

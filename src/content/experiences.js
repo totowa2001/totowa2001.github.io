@@ -1,47 +1,53 @@
 /**
- * Home › Experiences. Each group renders as one collapsible card.
- * `column`: 'left' | 'right' (desktop two-column layout).
+ * About › CV sections (Figma "Website" 2:1540). Each group is one collapsible row:
+ * section label on the left (with chevron), items on the right.
  *
  * Item fields (all optional except title):
- *   logo     – image path under /public/assets
- *   eyebrow  – small text above the title (organisation, degree…)
+ *   logo     – image path under /public/assets (centred in a 48 × 48 box)
+ *   logoSize – [w, h] in px as drawn in Figma (default 48 × 48)
+ *   eyebrow  – small text above the title (degree, organisation…)
  *   title    – main line
- *   lines    – array of small lines under the title
+ *   lines    – small lines under the title. A line of the form '<Project>' links to that project
+ *              when the name is listed in `projectLinks` below.
+ *   authors  – publications only: author line; `me` is highlighted
  *   date     – right-aligned date text
  *   link     – makes the title clickable (internal page or external URL)
- *   logoSize – [width, height] in px at the 1920px design size (default 72 × 72)
  *
  * Group options:
- *   dateTone – 'muted' (darker date text, used by Education) | default light
- *   compact  – tighter spacing between items (used by Awards)
+ *   eyebrow  – 'small' (14px, Education) | default 16px
  */
+
+/** '<Name>' in a line → project page. */
+export const projectLinks = {
+  Nabla: 'nabla',
+  FITA: 'fita',
+  Break: 'break',
+  'FEVERT!ME': 'fevertime',
+};
+
 export default [
   {
     id: 'education',
     title: 'Education',
-    column: 'left',
-    dateTone: 'muted',
+    eyebrow: 'small',
     items: [
       {
         logo: 'images/about/logos/postech.png',
-        logoSize: [72, 72],
-        eyebrow: 'Master’s Degree',
+        eyebrow: 'M.S. Candidate',
         title: 'POSTECH',
-        lines: ['Computer Science & Engineering', 'Computer Vision Lab (Advised by Prof. Jeany Sohn)'],
+        lines: ['Computer Science & Engineering', 'CV Lab (Advised by Prof. Jeany Sohn)'],
         date: '2027.03 - Ongoing',
       },
       {
         logo: 'images/about/logos/hongik.png',
-        logoSize: [72, 72],
-        eyebrow: 'Bachelor’s Degree (Major)',
+        eyebrow: 'B.F.A',
         title: 'Hongik University',
         lines: ['Industrial Design, College of Fine Arts'],
         date: '2020.03 - 2027.02',
       },
       {
         logo: 'images/about/logos/hongik.png',
-        logoSize: [72, 72],
-        eyebrow: 'Bachelor’s Degree (Double Major)',
+        eyebrow: 'B.S',
         title: 'Hongik University',
         lines: ['Computer Engineering, College of Engineering'],
         date: '2020.03 - 2027.02',
@@ -51,11 +57,9 @@ export default [
   {
     id: 'corporate',
     title: 'Corporate Experiences',
-    column: 'left',
     items: [
       {
         logo: 'images/about/logos/lotte.png',
-        logoSize: [50, 59],
         eyebrow: 'LOTTE Corporation',
         title: 'Cooperative Project',
         lines: ['AI/AX Designer', 'AI Internalized Design Process and Asset Management'],
@@ -63,23 +67,23 @@ export default [
       },
       {
         logo: 'images/about/logos/hyundai.png',
-        logoSize: [81, 32],
+        logoSize: [48, 24],
         eyebrow: 'HYUNDAI Motors',
         title: 'Cooperative Research',
-        lines: ['Undergraduate Researcher', 'Generative AI for Automotive Design Process'],
+        lines: ['Undergraduate Researcher (IID Lab, Advised by Prof. Jaeyeop Kim)', 'Generative AI for Automotive Design Process'],
         date: '2025.02 - 2025.12',
       },
       {
         logo: 'images/about/logos/naver.png',
-        logoSize: [81, 17],
-        eyebrow: 'NAVER Inc.',
+        logoSize: [48, 10],
+        eyebrow: 'NAVER Incorporation',
         title: 'Cooperative Design Project',
         lines: ['UX/UI Designer, Motion Graphic Designer', 'NAVER Store for Vision OS'],
         date: '2024.09 - 2024.12',
       },
       {
         logo: 'images/about/logos/samsung-life.png',
-        logoSize: [81, 24],
+        logoSize: [48, 14],
         eyebrow: 'Samsung Life Insurance',
         title: 'Cooperative Design Project',
         lines: ['UX/UI Designer', 'Break: Burnout Solution for Desk Workers'],
@@ -87,7 +91,6 @@ export default [
       },
       {
         logo: 'images/about/logos/bkid.png',
-        logoSize: [80, 44],
         eyebrow: 'BKID',
         title: 'Cooperative Design Project',
         lines: ['UX Designer', 'FEVERT!ME: Energy Harvesting for Festival Culture'],
@@ -95,7 +98,6 @@ export default [
       },
       {
         logo: 'images/about/logos/izeon.png',
-        logoSize: [42, 42],
         eyebrow: 'I-Zeon Partners',
         title: 'Technical Researcher',
         lines: ['Intern(Temporary work)', 'Patent Research & Analysis, User Interview'],
@@ -103,10 +105,9 @@ export default [
       },
       {
         logo: 'images/about/logos/yongin-orchestra.png',
-        logoSize: [40, 40],
         eyebrow: 'Yongin City Youth Orchestra',
         title: '1st Violinist',
-        lines: ['Regular Member, Concertmaster(2016.08-)', 'LA KYCC Benefit Concert(2016.07, LA)'],
+        lines: ['Concertmaster(2016-2018), Regular Member(2013-2016)', 'LA KYCC Benefit Concert(2016.07, LA)'],
         date: '2013.03 - 2018.02',
       },
     ],
@@ -114,21 +115,19 @@ export default [
   {
     id: 'awards',
     title: 'Awards',
-    column: 'left',
-    compact: true,
     items: [
       {
         logo: 'images/about/logos/reddot.svg',
-        logoSize: [81, 51],
+        logoSize: [48, 30],
         title: 'Red Dot Award 2025',
-        lines: ['Design Concept, Best of the Best'],
+        lines: ['Design Concept, Best of the Best', '<Break>'],
         date: '2025.07',
       },
       {
         logo: 'images/about/logos/seoul-design-2024.png',
-        logoSize: [79, 39],
+        logoSize: [48, 24],
         title: 'Seoul Design 2024',
-        lines: ['Young Designer + Corporation, 2nd Place'],
+        lines: ['Young Designer + Corporation, 2nd Place', '<FEVERT!ME>'],
         date: '2024.10',
       },
     ],
@@ -136,11 +135,11 @@ export default [
   {
     id: 'publications',
     title: 'Publications',
-    column: 'right',
     items: [
       {
         title: '3D Modeling Generation for Automotive Design : Multi-View Image Input and Part-Level Variation',
-        lines: ['Hyeongjun Won, Jonghyun Lee, Jaeyeop Kim', 'Design Convergence'],
+        authors: { list: ['Hyeongjun Won', 'Jonghyun Lee', 'Jaeyeop Kim'], me: 'Jonghyun Lee' },
+        lines: ['Design Convergence'],
         date: '2026.08',
         link: 'publications.html',
       },
@@ -149,63 +148,35 @@ export default [
   {
     id: 'exhibitions',
     title: 'Exhibitions',
-    column: 'right',
     items: [
-      {
-        title: 'Seoul Design Festival 2026',
-        lines: ['Nabla: Fine-Tuning System for Personalized Physical AI', 'COEX, Seoul, South Korea'],
-        date: '2026.11',
-      },
-      {
-        title: 'Hongik Industrial Design Graduation Show',
-        lines: ['Nabla: Fine-Tuning System for Personalized Physical AI', 'Hongik University, Seoul, South Korea'],
-        date: '2026.10',
-      },
-      {
-        title: 'Hongik Computer Engineering Graduation Exhibition',
-        lines: ['FITA: Fire Drill on Mixed Reality', 'Hongik University, Seoul, South Korea'],
-        date: '2026.05',
-      },
-      {
-        title: 'Red Dot Museum, Featured Winners’ Exhibition',
-        lines: ['Break: Burnout Solution for Desk Workers', 'Red Dot Museum, Singapore, Singapore'],
-        date: '2025.10 - 2026.10',
-      },
-      {
-        title: 'Lifenology Lab Pop-Up Store',
-        lines: ['Break: Burnout Solution for Desk Workers', 'LECT Seongsu, Seoul, South Korea'],
-        date: '2025.03',
-      },
-      {
-        title: 'Young Designer + Corporation, Seoul Design 2024',
-        lines: ['FEVERT!ME: Energy Harvesting for Festival Culture', 'DDP, Seoul, South Korea'],
-        date: '2024.10',
-      },
-      {
-        title: '7 Whispers of Tomorrow',
-        lines: ['Extracted Reality: Speculative Design for Extract/Injecting Sensory Memory', 'BKID, Seoul, South Korea'],
-        date: '2024.07',
-      },
-      {
-        title: 'Hope Sapiens',
-        lines: [
-          'ADE: Robotics supporting the lifestyle of active seniors',
-          'Scribo: A stylus device recreating the analog experience of a dip pen',
-          'Hongik University, Seoul, South Korea',
-        ],
-        date: '2023.09',
-      },
+      { title: 'Seoul Design Festival 2026', lines: ['COEX, Seoul, South Korea', '<Nabla>'], date: '2026.11' },
+      { title: 'Graduation Show - Hongik Industrial Design', lines: ['Hongik University, Seoul, South Korea', '<Nabla>'], date: '2026.10' },
+      { title: 'Graduation Exhibition - Hongik Computer Engineering', lines: ['Hongik University, Seoul, South Korea', '<FITA>'], date: '2026.05' },
+      { title: 'Red Dot Museum, Featured Winners’ Exhibition', lines: ['Red Dot Museum, Singapore, Singapore', '<Break>'], date: '2025.10 - 2026.10' },
+      { title: 'Lifenology Lab Pop-Up Store', lines: ['LECT Seongsu, Seoul, South Korea', '<Break>'], date: '2025.03' },
+      { title: 'Young Designer + Corporation, Seoul Design 2024', lines: ['DDP, Seoul, South Korea', '<FEVERT!ME>'], date: '2024.10' },
+      { title: '7 Whispers of Tomorrow', lines: ['BKID, Seoul, South Korea', '<Extracted Reality>'], date: '2024.07' },
+      { title: 'Hope Sapiens', lines: ['Hongik University, Seoul, South Korea', '<Scribo>, <ADE>'], date: '2023.09' },
     ],
   },
   {
-    id: 'seminars',
-    title: 'Seminars',
-    column: 'right',
+    id: 'activities',
+    title: 'Activities',
     items: [
       {
-        title: 'ComfyUI Workshop (cre8)',
-        lines: ['ComfyUI pipelines - focused on diffusion principles and extension modules', 'Seoul, South Korea'],
+        title: 'Participant - International exchange program',
+        lines: ['Development of musical instrument with Arduino & Sensors', 'Osaka Electro-Communication University(OECU), Osaka, Japan'],
+        date: '2027.01',
+      },
+      {
+        title: 'Facilitator/Lecturer - ComfyUI Workshop',
+        lines: ['ComfyUI pipelines - focused on diffusion principles and extension modules', 'Hongik University, Seoul, South Korea'],
         date: '2025.11',
+      },
+      {
+        title: 'cre8 (1st Cohort Member)',
+        lines: ['Student society of Generative AI', 'Hongik University, Seoul, South Korea'],
+        date: '2025.06 - 2027.02',
       },
     ],
   },

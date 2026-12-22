@@ -6,3 +6,5 @@
 @import './components/header.css';
 @import './components/ui.css';
 @import './components/cards.css';
+@import './components/cursor.css';
+@import './transitions.css';

@@ -1,45 +1,28 @@
 /**
- * Publications. Newest first is recommended (rendered in this order).
+ * Publications (publications.html) — Figma "Website" 17:4458.
+ * Rendered newest first (sorted by `date`).
  *
- * category: ids from `categories` (Category filter)
- * keywords: values from `keywordFilters` (Keywords filter)
- * year:     Date filter + the small year above the title
- * chips:    free text shown on the card
+ * date:     'YYYY.MM' — the Year filter is built from these
+ * title:    English title · titleKo: original (Korean) title, optional
+ * authors:  as printed · venue: journal, year, vol., no.
+ * keywords: the paper's own keywords (shown as "Keywords: …", searchable)
+ * topics:   values from `topics` below (Topic filter)
+ * images:   up to 2 page images under /public/assets (315 × 394 tiles)
+ * url:      optional — the title links to it
  */
-export const intro = {
-  en: [
-    'Recently I focus on Vision-Language, 3D reconstruction and its robustness.',
-    'Previously, I researched about Generative Models and their applications.',
-  ],
-  ko: [
-    '최근에는 Vision-Language, 3D reconstruction과 그 강건성에 집중하고 있습니다.',
-    '이전에는 생성 모델과 그 응용을 연구했습니다.',
-  ],
-};
-
-export const categories = [
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'design', label: 'Design' },
-];
-
-/** Keywords filter (options nobody uses are shown faded). */
-export const keywordFilters = ['Computer Vision', 'Generative AI', 'Mixed Reality', 'UX/UI', 'Product', 'Automotive', 'Branding'];
-
-/** Date filter. */
-export const yearFilters = [2026, 2025, 2024, 2023];
+export const topics = ['Computer Vision', 'Generative AI', 'AI/AX Design', 'Diffusion Model'];
 
 export const publications = [
   {
     id: 'automotive-3d-generation',
-    title: '3D Modeling Generation for Automotive Design : Multi View Image Input and Part-Level Variation',
-    authors: 'Hyeongjun Won, Jonghyun Lee, Jaeyeop Kim',
-    venue: 'Design Convergence(KCI)',
-    year: 2026,
     date: '2026.08',
-    category: ['engineering'],
-    chips: ['Generative AI', 'Diffusion', 'LoRA', 'Automotive Design'], // shown on the card
-    keywords: ['Generative AI', 'Automotive'], // used by the filter
-    thumbnail: 'images/publications/thumbs/automotive-3d-generation.webp',
+    title: '3D Modeling Generation for Automotive Design : Multi View Image Input and Part-Level Variation',
+    titleKo: '오토모티브 디자인을 위한 3D 모델링 생성 방법 연구 : 멀티뷰 이미지 입력 및 파츠 단위 변형을 중심으로',
+    authors: 'Hyeongjun Won, Jonghyun Lee, Jaeyeop Kim',
+    venue: 'Design Convergence, 2026, vol.25, no.4',
+    keywords: ['Automotive Design', 'Generative AI', 'Image-to-3D', 'LoRA', 'Multi-view', 'Part-level Variation'],
+    topics: ['Generative AI', 'Diffusion Model'],
+    images: ['images/publications/automotive-3d-generation-1.webp', 'images/publications/automotive-3d-generation-2.webp'],
     url: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003370435',
   },
 ];

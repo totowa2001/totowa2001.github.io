@@ -50,8 +50,8 @@
   pointer-events: none;
 }
 
-/* Dotted grid shared by the landing and About heroes. */
-/* Figma "Union": 1.5px dashed lines every 36px, fading out at the bottom */
+/* Background grid of the landing page — Figma "Grid" (Website 2:1210):
+   1px dashed lines (3px dash · 4px gap) every 24px, #e3eef8, fading out at the bottom. */
 .hero-grid {
   position: absolute;
   left: 0;
@@ -60,9 +60,8 @@
   height: 67.5rem;                 /* 1080 */
   z-index: -1;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
 }
 .hero-grid::before,
 .hero-grid::after {
@@ -70,19 +69,35 @@
   position: absolute;
   inset: 0;
 }
-/* vertical lines, dashed vertically */
+/* vertical lines (x = 24, 48, …), dashed vertically */
 .hero-grid::before {
-  background: linear-gradient(90deg, #e3eef8 0 1.5px, transparent 1.5px) calc(50% - 1.125rem) 0 / 2.25rem 100% repeat-x;
-  -webkit-mask: linear-gradient(180deg, #000 0 1.5px, transparent 1.5px) 0 0 / 100% 6px repeat;
-  mask: linear-gradient(180deg, #000 0 1.5px, transparent 1.5px) 0 0 / 100% 6px repeat;
+  background: linear-gradient(90deg, #e3eef8 0 1px, transparent 1px) 1.5rem 0 / 1.5rem 100% repeat-x;
+  -webkit-mask: linear-gradient(180deg, #000 0 3px, transparent 3px) 0 0 / 100% 7px repeat;
+  mask: linear-gradient(180deg, #000 0 3px, transparent 3px) 0 0 / 100% 7px repeat;
 }
-/* horizontal lines, dashed horizontally */
+/* horizontal lines (y = 23, 47, …), dashed horizontally */
 .hero-grid::after {
-  background: linear-gradient(180deg, #e3eef8 0 1.5px, transparent 1.5px) 0 0 / 100% 2.25rem repeat-y;
-  -webkit-mask: linear-gradient(90deg, #000 0 1.5px, transparent 1.5px) 0 0 / 6px 100% repeat;
-  mask: linear-gradient(90deg, #000 0 1.5px, transparent 1.5px) 0 0 / 6px 100% repeat;
+  background: linear-gradient(180deg, #e3eef8 0 1px, transparent 1px) 0 1.4375rem / 100% 1.5rem repeat-y;
+  -webkit-mask: linear-gradient(90deg, #000 0 3px, transparent 3px) 0 0 / 7px 100% repeat;
+  mask: linear-gradient(90deg, #000 0 3px, transparent 3px) 0 0 / 7px 100% repeat;
 }
 
+/* Soft blue band at the top of the landing and About pages — Figma "Top Grad".
+   Strongest at the very top (#e5f0ff), gone by ~290px, a little weaker towards the side edges.
+   multiply keeps the grid lines visible through it. */
+.top-grad {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 18.125rem;               /* 290 */
+  z-index: -1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: linear-gradient(180deg, #e8f3ff 0%, #eaf4ff 22%, #f0f7ff 45%, #f9fbff 72%, #fff 100%); /* multiplied onto #fcfcff → #e5f0ff at the top */
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 14%, #000 88%, rgba(0, 0, 0, 0.45) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 14%, #000 88%, rgba(0, 0, 0, 0.45) 100%);
+}
 
 /* Dashed grid used behind the home hero. */
 .grid-bg {

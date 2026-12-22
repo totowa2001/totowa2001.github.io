@@ -8,7 +8,7 @@ export const icons = {
   chevronLeft: svg('<path d="m15 6-6 6 6 6"/>'),
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   arrowRight: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', '0 0 24 24'),
-  arrowUp: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+  arrowUp: svg('<path d="M7.25 13.75V.75M.75 7.25 7.25.75l6.5 6.5"/>', '-0.5 -0.5 15 15'),
   /* Contact pills (Figma 383:5727 / 383:5675) */
   copy: svg('<rect x="9" y="8" width="13" height="15" rx="2"/><path d="M17 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/>', '0 0 26 26'),
   arrowUpRight: svg('<path d="M1 1h16v16M17 1 1 17"/>', '0 0 18 18'),

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   News — Figma "Website" 9:473 (1920 wide, 1rem = 16px).
+   Column x150 → 1770 (1620) · title y148 · Latest y265 · Recent y967 · Previous y2937
+   Photos: drop shadow 0 4 12 rgba(30,46,68,.15) on a #d9d9d9 placeholder.
+   ========================================================================== */
+
+.news {
+  --news-line: #b1bed0;
+  --news-muted: #5b7292;
+  --news-faint: #96adcd;
+  --news-ph: #d9d9d9;
+  --news-shadow: 0 0.25rem 0.75rem rgba(30, 46, 68, 0.15);
+  position: relative;
+  width: min(101.25rem, 100% - 2.5rem);        /* 1620 */
+  margin-inline: auto;
+  padding-top: 9.25rem;                        /* title top 148 */
+}
+.news__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 3rem;                             /* 48 Medium, lh 110% */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+
+/* ----- sections: label 24 · 12 · line · 32 · content ----- */
+.news-sec { margin-top: 8.25rem; }             /* 132 between sections */
+.news-sec--latest { margin-top: 4rem; }        /* 201 → 265 */
+.news-sec__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--news-line);
+}
+.news-sec__label {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+
+/* ----- photos ----- */
+.news-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--news-ph);
+  box-shadow: var(--news-shadow);
+}
+.news-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ----- text: date top, copy anchored to the bottom (grows upwards) ----- */
+.news-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.news-date {
+  font-family: var(--f-display);
+  font-size: 1.25rem;                          /* 20 Regular, lh 120% */
+  line-height: 1.2;
+  color: var(--news-muted);
+}
+.news-copy { display: grid; gap: 0.75rem; }    /* title → sub 12 */
+.news-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.625rem;                         /* 26 Medium, lh 120% */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+.news-sub {
+  margin: 0;
+  font-size: 1rem;                             /* 16 Regular, lh 120% */
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--news-muted);
+}
+
+/* ----- Latest: 2 × 400 × 500 (gap 12) · 88 · text 720, inset 38 ----- */
+.news-latest { display: flex; gap: 5.5rem; }
+.news-latest__media { display: flex; gap: 0.75rem; flex: none; }
+.news-latest__media .news-img { width: 25rem; height: 31.25rem; }
+.news-latest .news-text { width: 45rem; padding-block: 2.375rem; }
+
+/* ----- Recent: 315 × 394 · 97 · text, inset 16; rows split by a line, 32 either side ----- */
+.news-rows { display: grid; }
+.news-row { display: flex; gap: 6.0625rem; }
+.news-row + .news-row { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--news-line); }
+.news-row .news-img { flex: none; width: 19.6875rem; height: 24.625rem; }
+.news-row .news-text { flex: 1; padding-block: 1rem; }
+
+/* ----- Previous: year filter (header right) · 5 × 315 × 394 cards, gap 11 ----- */
+.news-years { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.75rem; }
+.news-year {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 1.25rem;                          /* 20 Regular */
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--news-faint);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+.news-year:hover { color: var(--news-muted); }
+.news-year[aria-pressed='true'] { color: var(--c-ink); }
+.news-year:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 2px; }
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6875rem;
+}
+.news-grid__cell.is-extra { display: none; }
+.news-grid.is-open .news-grid__cell.is-extra { display: block; animation: news-in 0.45s var(--ease-out) both; }
+@keyframes news-in { from { opacity: 0; transform: translateY(0.75rem); } }
+
+.news-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  aspect-ratio: 315 / 394;
+  padding: 1rem 1.1875rem 1.5rem 1rem;         /* text 16 in, 280 wide, 24 above the bottom */
+  overflow: hidden;
+  background: var(--news-ph);
+  box-shadow: var(--news-shadow);
+}
+.news-card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+/* white veil: 90 % → 65 % → 0 over the top 20 %, clear, then 0 → 65 % → 90 % over the bottom 40 %.
+   In Figma the 2 px background blur only shows where the veil is opaque, so the blur layer is
+   masked with the same alpha ramp: no blur in the clear middle, full blur at the edges. */
+.news-card {
+  --veil: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.65) 10%,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.65) 75%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+}
+.news-card__veil { position: absolute; inset: 0; z-index: -1; background: var(--veil); }
+.news-card__blur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  /* same ramp, normalised so the strongest stop gets the full 2 px */
+  --veil-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 10%, transparent 20%, transparent 60%, rgba(0, 0, 0, 0.72) 75%, #000 100%);
+  -webkit-mask-image: var(--veil-mask);
+  mask-image: var(--veil-mask);
+}
+.news-card.is-empty .news-card__blur,
+.news-card.is-empty .news-card__veil { display: none; }
+.news-card__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 1.25rem;                          /* 20 Medium, lh 110% */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--c-ink);
+}
+
+.news-more { display: flex; justify-content: center; margin-top: 2rem; }      /* 32 under the cards */
+.news-more.fit5 { display: none; }                /* everything already fits in the first row */
+.news-more__btn {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 1.25rem;                          /* 20 Medium */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--news-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+.news-more__btn:hover { color: var(--c-ink); }
+.news-more__btn .c3, .news-more__btn .c2 { display: none; }
+.news-more__btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 4px; }
+
+body[data-page='news'] .site-footer { padding-top: 10rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .news-grid.is-open .news-grid__cell.is-extra { animation: none; }
+}
+
+/* ----- narrower screens ----- */
+@media (max-width: 1100px) {
+  .news-latest { flex-direction: column; gap: 2rem; }
+  .news-latest__media { width: 100%; }
+  .news-latest__media .news-img { width: auto; flex: 1; height: auto; aspect-ratio: 4 / 5; }
+  .news-latest .news-text { width: auto; padding-block: 0; }
+  .news-row { gap: 2.5rem; }
+  .news-row .news-img { width: 30%; height: auto; aspect-ratio: 315 / 394; }
+  .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .news-grid__cell.is-extra { display: block; }
+  .news-grid:not(.is-open) .news-grid__cell:nth-child(n + 4) { display: none; }
+  .news-more.fit5 { display: flex; }
+  .news-more.fit3 { display: none; }
+  .news-more__btn .c5 { display: none; }
+  .news-more__btn .c3 { display: inline; }
+}
+
+@media (max-width: 700px) {
+  .news { padding-top: 7rem; }
+  .news__title { font-size: 2.25rem; }
+  .news-sec { margin-top: 4.5rem; }
+  .news-sec--latest { margin-top: 2.5rem; }
+  .news-sec__head { flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+  .news-sec__label { font-size: 1.25rem; }
+  .news-title { font-size: 1.375rem; }
+  .news-sub, .news-date { font-size: 1rem; }
+  .news-title br, .news-sub br, .news-card__title br { display: none; }
+  .news-row { gap: 1rem; }
+  .news-row .news-img { width: 34%; }
+  .news-row .news-text { padding-block: 0; gap: 0.75rem; }
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news-grid:not(.is-open) .news-grid__cell:nth-child(n + 3) { display: none; }
+  .news-more.fit3 { display: flex; }
+  .news-more.fit2 { display: none; }
+  .news-more__btn .c3 { display: none; }
+  .news-more__btn .c2 { display: inline; }
+  .news-card__title { font-size: 1.0625rem; }
+  .news-card { padding: 0.75rem 0.75rem 1rem; }
+  body[data-page='news'] .site-footer { padding-top: 5rem; }
+}

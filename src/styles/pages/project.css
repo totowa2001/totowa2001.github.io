@@ -89,8 +89,8 @@
 }
 
 /* ==========================================================================
-   In-progress project page — Figma 421:33770 (1920 × 2029)
-   Content column x=236…1856, sticky section index at x=72.
+   Default project format (no written sections yet) — Figma 24:5905 (1920 × 2340)
+   Content column x=236…1856 (text inset 10 → x=246), sticky section index at x=72.
    ========================================================================== */
 .psoon { position: relative; padding: 10.625rem 4rem 0 14.75rem; }   /* title top y=170 */
 .psoon__title {
@@ -99,41 +99,49 @@
   gap: 0.5rem;
   padding-left: 0.625rem;                 /* x=246 */
   font-family: var(--f-display);
-  font-size: 4.5rem;                      /* 72 */
+  font-size: 4.5rem;                      /* 72 Medium, lh 110% */
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--c-ink);
+  letter-spacing: -0.05em;
+  color: #1e2e44;
 }
-.psoon__title span { font-family: var(--f-text); font-size: 1.625rem; font-weight: 400; letter-spacing: -0.025em; }
+.psoon__title span { font-size: 1.625rem; font-weight: 400; letter-spacing: -0.025em; }   /* (Year) 26 */
 .psoon__hero {
   display: block;
   width: 100%;
-  aspect-ratio: 1620 / 911;
-  margin-top: 0.5625rem;                  /* hero top y=258 */
+  aspect-ratio: 16 / 9;                   /* 1620 × 911 (export 2400 × 1350) */
+  margin-top: 1.8125rem;                  /* hero top y=278 */
   object-fit: cover;
+  background: #d9d9d9;
 }
 .psoon__head {
   display: grid;
-  grid-template-columns: minmax(0, 50.375rem) auto;   /* intro 806 wide · info at x=1479 */
+  grid-template-columns: minmax(0, 56.25rem) 23.5625rem;   /* text 900 wide · info column x=1479…1856 */
   justify-content: space-between;
-  padding: 2.3125rem 3.5rem 0 0.625rem;   /* intro y=1206 · info right edge ≈1800 */
+  gap: 2.5rem;
+  padding: 2.3125rem 0 0 0.625rem;        /* summary y=1226 */
 }
-.psoon__intro {
-  font-size: var(--fs-md);                /* 24 */
+.psoon__summary, .psoon__desc {
+  font-size: 1.125rem;                    /* 18 Regular, lh 110% */
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #000;
 }
-.psoon__tags { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.3125rem; }   /* y=1305 */
-.psoon__tags li { font-size: 0.875rem; line-height: 1.1; letter-spacing: -0.025em; color: rgba(0, 0, 0, 0.5); }
+.psoon__desc { margin-top: 0.5rem; }      /* y=1254 */
+.psoon__tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9375rem; margin-top: 2.5rem; }   /* y=1334 */
+.psoon__tags li { font-size: 0.875rem; line-height: 1.25; letter-spacing: -0.025em; color: rgba(33, 35, 58, 0.45); }
+.psoon__links { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.125rem; }   /* icons y=1370 */
+.psoon__link { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; color: var(--c-ink); transition: opacity var(--dur-fast); }
+.psoon__link:hover { opacity: 0.6; }
+.psoon__link img, .psoon__link svg { width: 1.75rem; height: 1.75rem; object-fit: contain; }
 .psoon__info {
   display: grid;
-  grid-template-columns: 3.875rem 16.25rem;   /* label x=1479 · value x=1541, 260 wide */
-  row-gap: 0.75rem;
+  grid-template-columns: 3.875rem minmax(0, 1fr);   /* label x=1479 · value x=1541 */
+  row-gap: 0.75rem;                       /* rows every 30 */
   align-content: start;
   margin: 0;
-  font-size: var(--fs-xs);                /* 16 */
+  padding-right: 1rem;
+  font-size: 1rem;                        /* 16, lh 110% */
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
@@ -141,40 +149,54 @@
 .psoon__info dd { margin: 0; font-weight: 300; color: rgba(0, 0, 0, 0.75); }
 .psoon__role-line { display: flex; justify-content: space-between; gap: 1rem; }
 .psoon__progress {
-  padding: 16.0625rem 0 23.75rem;         /* text y=1605 · page ends y=2029 */
-  text-align: center;
-  font-family: var(--f-display);
-  font-size: 2.5rem;                      /* 40 */
-  font-weight: 500;
+  margin-top: 4rem;
+  padding: 18.6875rem 0.625rem 0;         /* divider y=1472 · text y=1771 */
+  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  font-size: 1.25rem;                     /* 20 Regular, lh 110% */
   line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--c-ink);
+  letter-spacing: -0.02em;
+  color: #000;
 }
+.psoon__progress-sub { margin-top: 0.5rem; color: rgba(0, 0, 0, 0.5); }   /* y=1801 */
 
-/* sticky section index (Nav 421:33781) — held at the vertical centre */
-.psoon__nav { position: absolute; left: 4.5rem; top: 0; bottom: 0; z-index: 5; }
+/* previous / next project — y=2159, 74 from the page edges (markup: components/projectPager.js) */
+.psoon__main { position: relative; }       /* the sticky index lives in here, so it stops before the pager */
+.psoon__pager { margin: 21rem 0.625rem 0 -10.125rem; padding-bottom: 7rem; }
+
+.ppager { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.ppager__link { display: grid; gap: 0.25rem; font-family: var(--f-text); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.ppager__link span { font-size: 1rem; color: rgba(0, 0, 0, 0.35); }          /* 16 Medium */
+.ppager__link strong { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 1.25rem; font-weight: 500; color: rgba(0, 0, 0, 0.75); transition: color var(--dur-fast); }   /* 20 Medium */
+.ppager__link strong svg { width: 1.25rem; height: 1.25rem; stroke-width: 2; transition: transform var(--dur-fast) var(--ease-out); }
+.ppager__link--next { text-align: right; justify-items: end; }
+.ppager__link:hover strong { color: #000; }
+.ppager__link:hover strong svg { transform: translateX(0.25rem); }
+.ppager__link:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; border-radius: 4px; }
+
+/* sticky section index (Nav 24:8372) — held at the vertical centre */
+.psoon__nav { position: absolute; left: -10.25rem;   /* x=72 (psoon__main starts at 236) */  top: 0; bottom: 0; z-index: 5; }
 .psoon__nav-inner {
   position: sticky;
   top: 50vh;
   margin-top: 50vh;
-  max-width: 9.25rem;                     /* Nav frame is 148 wide */
+  max-width: 9.25rem;
   transform: translateY(-50%);
 }
 .psoon__nav-title {
   margin-bottom: 1.25rem;
   font-family: var(--f-display);
-  font-size: var(--fs-md);                /* 24 */
+  font-size: 1.6875rem;                   /* 27 Medium */
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--c-ink);
+  letter-spacing: -0.05em;
+  color: #1e2e44;
 }
-.psoon__nav ul { display: flex; flex-direction: column; gap: 1rem; }
+.psoon__nav ul { display: flex; flex-direction: column; gap: 1rem; }   /* items every 34 */
 .psoon__nav li {
-  font-size: var(--fs-xs);
+  font-size: 1rem;
   line-height: 1.1;
   letter-spacing: -0.05em;
-  color: var(--c-ink);
+  color: #1e2e44;
   opacity: 0.3;
 }
 .psoon__nav li[aria-current='true'] { opacity: 1; }
@@ -182,10 +204,13 @@
 @media (max-width: 1100px) {
   .psoon { padding: 8rem 1.5rem 0; }
   .psoon__nav { display: none; }
-  .psoon__head { grid-template-columns: 1fr; gap: 2.5rem; padding-right: 0.625rem; }
+  .psoon__head { grid-template-columns: 1fr; padding-right: 0.625rem; }
+  .psoon__pager { margin: 10rem 0 0; padding-bottom: 5rem; }
 }
 @media (max-width: 900px) {
   .psoon { padding-top: 6rem; }
   .psoon__title { font-size: 3rem; flex-wrap: wrap; }
-  .psoon__progress { padding: 8rem 0 10rem; font-size: 1.75rem; }
+  .psoon__progress { padding-top: 6rem; margin-top: 3.5rem; }
+  .ppager__link span { font-size: 0.875rem; }
+  .ppager__link strong { font-size: 1.0625rem; }
 }

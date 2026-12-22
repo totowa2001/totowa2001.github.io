@@ -1,0 +1,90 @@
+/* Site cursor (components/cursor.js) — white + difference: dark on the light pages,
+   inverted over images. The native cursor is hidden only when the custom one runs. */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.has-cursor input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html.has-cursor textarea,
+html.has-cursor [contenteditable='true'] { cursor: text !important; }
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.cursor.is-visible { opacity: 1; }
+.cursor.is-text { opacity: 0; }
+
+.cursor__dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  will-change: transform;
+}
+
+.cursor__box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+  will-change: transform, width, height;
+}
+.cursor.is-active .cursor__box { opacity: 1; }
+.cursor__box i {
+  position: absolute;
+  width: 8px;                       /* bracket length */
+  height: 8px;
+  border: 0 solid #fff;
+}
+.cursor__box i:nth-child(1) { left: 0; top: 0; border-left-width: 1.35px; border-top-width: 1.35px; }
+.cursor__box i:nth-child(2) { right: 0; top: 0; border-right-width: 1.35px; border-top-width: 1.35px; }
+.cursor__box i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1.35px; border-bottom-width: 1.35px; }
+.cursor__box i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1.35px; border-bottom-width: 1.35px; }
+.cursor.is-down .cursor__box i { width: 6px; height: 6px; }
+
+/* YOLO-style class label (data-detect) — Figma 2:230: ink chip, Geist Mono 13 / 110 % / −2 %,
+   white tokens 4px apart, padding 2 6 3 4, 4px above the top-left bracket. Drawn outside the
+   blended cursor layer, above everything, so it never mixes with the image under it. */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../vendor/geist-mono/geist-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.cursor-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10001;
+  display: flex;
+  gap: 4px;
+  padding: 2px 6px 3px 4px;
+  background: #1e2e44;
+  color: #fff;
+  font-family: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  will-change: transform;
+}
+.cursor-tag.is-on {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.28s var(--ease-out) 0.08s, opacity 0.12s 0.08s;
+}
+.cursor-tag.is-hidden { opacity: 0; }

@@ -1,69 +1,71 @@
-/* Figma 389:12857 — four 332 × 68 pills, 8px apart, top at y=773 */
-.contact-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 2.6875rem;
+/* ==========================================================================
+   Contact — Figma "Website" 30:11639 (1920 × 1080).
+   Title x150 y148 · message y249 (ink / 50 %) · pills y369, left-aligned, 32 apart ·
+   details row y892 (e-mail · affiliation · languages · local time), 4 × 384 columns, 24 apart
+   ========================================================================== */
+.contact {
+  position: relative;
+  width: min(101.25rem, 100% - 2.5rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-top: 9.25rem;
 }
-.contact-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  width: 20.75rem;                 /* 332 */
-  height: 4.25rem;                 /* 68 */
-  padding: 0 1.1875rem;
-  border-radius: 2.25rem;
-  overflow: hidden;
-  background: var(--c-bg);
-  box-shadow: 0 0.5rem 1rem rgba(30, 46, 68, 0.1);
+.contact__title {
+  margin: 0;
   font-family: var(--f-display);
+  font-size: 3rem;                 /* 48 Medium */
   font-weight: 500;
-  font-size: 1.375rem;             /* 22 */
+  line-height: 1.1;
   letter-spacing: -0.025em;
-  color: var(--c-ink-muted);
-  text-align: left;
-  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out), color var(--dur-fast);
-}
-.contact-pill:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0.875rem 1.75rem rgba(30, 46, 68, 0.14);
   color: var(--c-ink);
 }
-.contact-pill__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.75rem;                  /* 44 */
-  height: 2.75rem;
+.contact__msg {
+  margin-top: 3rem;                /* y249 */
+  font-size: 1.25rem;              /* 20 Regular */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #000;
 }
-.contact-pill__icon img {
-  width: 2.375rem;                 /* 38 tile */
-  height: 2.375rem;
-  padding: 0.25rem;
-  border-radius: 0.5625rem;
-  background: #fff;
-  object-fit: contain;
-}
-.contact-pill__icon.is-brand img { width: 100%; height: 100%; padding: 0; background: none; }
-.contact-pill__label { flex: 1 0 auto; line-height: 1.1; white-space: nowrap; }
-.contact-pill__end {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.625rem;                 /* 26 */
-  height: 1.625rem;
-  color: var(--c-ink-muted);
-  transition: transform var(--dur-med) var(--ease-out), color var(--dur-fast);
-}
-.contact-pill__end svg { width: 100%; height: 100%; stroke-width: 2; }
-.contact-pill__end.is-arrow { margin-right: 0.125rem; }   /* arrow sits 24px from the edge */
-.contact-pill__end.is-arrow svg { width: 1rem; height: 1rem; }
-.contact-pill:hover .contact-pill__end { color: var(--c-ink); }
-.contact-pill:hover .contact-pill__end.is-arrow { transform: translate(2px, -2px); }
-.contact-pill.is-done { color: var(--c-link); }
-.contact-pill.is-done .contact-pill__end { color: var(--c-link); transform: scale(0.9); }
+.contact__msg p + p { margin-top: 0.5rem; color: rgba(0, 0, 0, 0.5); }
 
+/* links sit right under the message, on the same left edge (x150) */
+.contact-pills { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 4.25rem; }   /* y369 */
+.contact-pill { justify-content: flex-start; width: 14.5rem; padding: 0 1.5rem 0 0.9375rem; text-align: left; }   /* 232 · icon 15 in · end icon 24 from the edge */
+.contact-pill__icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; }   /* 32 */
+.contact-pill__icon img { width: 1.75rem; height: 1.75rem; border-radius: 0.4rem; object-fit: contain; }   /* 28 tile */
+.contact-pill__icon.is-brand img { width: 100%; height: 100%; border-radius: 0; }
+.contact-pill__label { flex: 1 0 auto; }
+.contact-pill .pill__end.is-arrow svg { width: 0.75rem; height: 0.75rem; stroke-width: 1.5; }   /* 12 arrow */
+.contact-pill:hover .pill__end.is-arrow { transform: translate(2px, -2px); }
+.contact-pill.is-done { color: var(--c-link); }
+.contact-pill.is-done .pill__end { transform: scale(0.9); }
+
+/* details row, anchored to the bottom of the first screen — same label/value pairing as the filters */
+.contact__details {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9.25rem;                 /* labels at y892 on a 1080 screen */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 24rem));   /* 384 · x150 / 558 / 966 / 1374 */
+  gap: 1.5rem;
+  margin: 0;
+  font-size: 1rem;                 /* 16 Regular, lh 110% */
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.contact__details dt { color: #5b7292; }
+.contact__details dd { margin: 0.25rem 0 0; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1100px) {
+  .contact { padding-bottom: 4rem; }
+  .contact__details { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 6rem; row-gap: 1.5rem; }
+}
 @media (max-width: 700px) {
-  .contact-pills { flex-direction: column; align-items: center; }
+  .contact { padding-top: 7rem; min-height: 0; }
+  .contact__title { font-size: 2.25rem; }
+  .contact__msg { font-size: 1.0625rem; margin-top: 1.5rem; }
+  .contact-pills { flex-direction: column; margin-top: 2rem; }
+  .contact-pill { width: 100%; max-width: 20rem; }
+  .contact__details { grid-template-columns: 1fr; margin-top: 4rem; }
 }

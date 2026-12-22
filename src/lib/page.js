@@ -18,6 +18,8 @@ import '../styles/main.css';
 import { renderHeader, bindHeader } from '../components/header.js';
 import { renderFooter, bindFooter } from '../components/footer.js';
 import { onLangChange } from './i18n.js';
+import { initCursor } from '../components/cursor.js';
+import { initSmoothScroll, scrollToY } from './smoothScroll.js';
 
 const SITE_NAME = 'Jonghyun Lee';
 
@@ -41,9 +43,11 @@ export function createPage({ id, title, header, render, mount, footer = true }) 
   };
 
   draw();
+  initCursor();
+  initSmoothScroll();
   onLangChange(() => {
     const y = window.scrollY;
     draw();
-    window.scrollTo(0, y);
+    scrollToY(y, { immediate: true });
   });
 }

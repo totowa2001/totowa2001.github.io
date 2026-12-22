@@ -289,14 +289,8 @@
 .nb--motion .nb-st__card.is-on .nb-rise { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .nb-ft__core img { animation: none; } .nb-st__card { transform: none; } }
 
-/* ---- prev / next ---- */
-.nb-pn { display: flex; flex-direction: column; gap: calc(10 * var(--u)); font-family: var(--f-text); font-weight: 500; letter-spacing: -0.02em; }
-.nb-pn--next { align-items: flex-end; text-align: right; }
-.nb-pn > span:first-child { font-size: calc(24 * var(--u)); color: rgba(0, 0, 0, 0.35); line-height: 1.08; }
-.nb-pn a,
-.nb-pn__empty { font-size: calc(28 * var(--u)); color: rgba(0, 0, 0, 0.75); line-height: 1.1; }
-.nb-pn a { transition: opacity var(--dur-fast); }
-.nb-pn a:hover { opacity: 0.55; }
+/* ---- prev / next: shared .ppager (project.css), placed at Figma y=29375 ---- */
+.nb-ppager { height: auto; }
 
 @media (max-width: 1100px) {
   .nb-toc { display: none; }

@@ -1,19 +1,20 @@
 export default {
   slug: 'break',
   order: 5,
-  year: 2024,
+  year: 2025,
 
   title: 'Break',
-  subtitle: 'Burnout Solution for Desk Workers',
+  subtitle: 'Concept of Device & Application Solution for Desk Workers’ Burnout.',
 
   category: ['design'],
-  tags: ['Product', 'UX/UI'],
-  keywords: ['#Product Design', '#UX/UI Design', '#Red Dot Best of the Best'],
+  tags: ['UX/UI Design', 'Industrial Design', 'Prototyping', 'User Test'], // Topic filter on the Projects page (values from projects/index.js → tags)
+  keywords: ['#UX/UI Design', '#Prototyping'], // hashtags under the card and on the detail page
 
   thumbnail: { src: 'images/projects/break/thumb.webp', position: '50% 50%' },
   card: 'images/projects/break/card.webp', // list-page tile 520×606 (Figma 368:153)
+  grid: 'images/projects/break/grid.webp', // Projects grid image 533×300 (Figma 17:1334)
 
-  hero: 'images/projects/break/hero.webp',
+  hero: 'images/projects/break/grid.webp', // TODO: replace with the 2400 × 1350 hero (Figma 24:5905)
   intro: 'Burnout solution for desk workers, with Samsung Life Insurance (Lifenology Lab).\nRed Dot Award 2025 — Design Concept, Best of the Best.',
   nav: { title: 'Break', items: ['Overview', 'Background', 'Research', 'Product', 'App'] },
   info: {
