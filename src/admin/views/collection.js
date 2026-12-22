@@ -154,6 +154,7 @@ export const collection = (schema) => {
 
       if (at >= 0) list[at] = item;
       else list.unshift(item);
+      schema.beforeSave?.(fresh, item);
       files.unshift({ path: schema.path, text: toJsonText(fresh) });
 
       const title = firstLine(schema.titleOf(item)).slice(0, 60);

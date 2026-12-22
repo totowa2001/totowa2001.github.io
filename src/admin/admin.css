@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; margin: 0; 
 .ad-field__label { font-weight: 600; font-size: 13px; }
 .ad-field__label i { color: #c0392b; font-style: normal; }
 .ad-field__label em { font-style: normal; font-weight: 400; color: var(--c-ink-muted); margin-left: 6px; }
-.ad-field input, .ad-field textarea {
+.ad-field input:not([type]), .ad-field textarea {
   width: 100%; padding: 9px 12px; border: 1px solid var(--c-line); border-radius: 10px; background: #fff; resize: vertical;
 }
 .ad-field input:focus, .ad-field textarea:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px rgba(18, 105, 193, 0.12); }

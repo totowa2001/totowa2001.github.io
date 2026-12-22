@@ -82,6 +82,10 @@ export const publications = collection({
   titleOf: (it) => (typeof it.title === 'object' ? it.title.en : it.title),
   metaOf: (it) => `${it.date} · ${it.venue || ''}`,
   same: (a, b) => a.id === b.id,
+  // new topics typed in the form join the site's Topic filter list
+  beforeSave: (fresh, item) => {
+    (item.topics || []).forEach((t) => !fresh.topics.includes(t) && fresh.topics.push(t));
+  },
   blank: () => ({ id: '', date: today(false), title: '', authors: 'Jonghyun Lee', venue: '', keywords: [], topics: [] }),
   imageBase: (it) => it.id,
   form: (it, data) => `
@@ -96,6 +100,8 @@ export const publications = collection({
       <div class="ad-chips">${data.topics
         .map((t) => `<label class="ad-chip"><input type="checkbox" name="topic:${esc(t)}" ${(it.topics || []).includes(t) ? 'checked' : ''} /> ${esc(t)}</label>`)
         .join('')}</div>
+      <input name="newTopics" placeholder="새 토픽 추가 (쉼표로 구분, 예: 3D Vision, HCI)" autocomplete="off" />
+      <span class="ad-field__meta"><span class="ad-field__hint">새 토픽은 저장할 때 Publications 페이지의 Topic 필터에도 추가돼요</span></span>
     </fieldset>`,
   read: (v, prev, data) => {
     const errors = [];
@@ -108,6 +114,14 @@ export const publications = collection({
       .filter(Boolean);
     const long = keywords.filter((k) => k.length > LIMITS.pubKeyword.max);
     if (long.length) errors.push(`키워드가 너무 길어요: ${long.join(', ')}`);
+    const newTopics = [...new Set((v.newTopics || '').split(',').map((t) => t.trim()).filter(Boolean))];
+    const longTopic = newTopics.filter((t) => t.length > 30);
+    if (longTopic.length) errors.push(`토픽 이름은 30자 이내로: ${longTopic.join(', ')}`);
+    // an existing topic typed again (any case) is just ticked
+    newTopics.forEach((t) => {
+      const hit = data.topics.find((x) => x.toLowerCase() === t.toLowerCase());
+      if (hit) v[`topic:${hit}`] = true;
+    });
     const id = prev.id || slug(v.title);
     if (!prev.id && data.items.some((x) => x.id === id)) errors.push('같은 제목으로 시작하는 논문이 이미 있어요 (id 중복)');
     const item = {
@@ -119,7 +133,10 @@ export const publications = collection({
       authors: v.authors,
       venue: v.venue,
       keywords,
-      topics: data.topics.filter((t) => v[`topic:${t}`]),
+      topics: [
+        ...data.topics.filter((t) => v[`topic:${t}`]),
+        ...newTopics.filter((t) => !data.topics.some((x) => x.toLowerCase() === t.toLowerCase())),
+      ],
       url: v.url,
     };
     ['titleKo', 'url'].forEach((k) => !item[k] && delete item[k]);

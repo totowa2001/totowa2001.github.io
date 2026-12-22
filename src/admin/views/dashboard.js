@@ -5,10 +5,15 @@ import { token } from '../auth.js';
 import { latestRun, recentCommits } from '../github.js';
 
 const stats = async (path, days) => {
+  // GoatCounter wants RFC 3339 date-times; "오늘" = since local midnight
   const end = new Date();
-  const start = new Date(end.getTime() - days * 864e5);
-  const q = new URLSearchParams({ start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10), limit: '10' });
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - (days - 1));
+  const q = new URLSearchParams({ start: start.toISOString(), end: end.toISOString() });
+  if (path !== 'total') q.set('limit', '10');
   const r = await fetch(`${API}/stats/${path}?${q}`, { headers: { authorization: `Bearer ${await token()}` } });
+  if (r.status === 404) return {}; // no data yet for this breakdown
   if (!r.ok) throw new Error(`stats ${r.status}`);
   return r.json();
 };
