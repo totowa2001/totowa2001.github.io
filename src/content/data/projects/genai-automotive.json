@@ -1,0 +1,45 @@
+{
+  "slug": "genai-automotive",
+  "order": 3,
+  "year": 2025,
+  "title": "Generative AI Pipeline for Automotive Design",
+  "subtitle": "Research of Diffusion/3D Generative model for Automotive Design process.",
+  "category": [
+    "engineering"
+  ],
+  "tags": [
+    "Generative AI",
+    "AI/AX Design",
+    "Automotive"
+  ],
+  "keywords": [
+    "#Generative AI",
+    "#AI/AX Design",
+    "#Automotive"
+  ],
+  "thumbnail": {
+    "src": "images/projects/genai-automotive/thumb.webp",
+    "position": "50% 50%"
+  },
+  "card": "images/projects/genai-automotive/card.webp",
+  "grid": "images/projects/genai-automotive/grid.webp",
+  "hero": "images/projects/genai-automotive/grid.webp",
+  "intro": "AI research that brings generative models into the automotive design process.\nDiffusion control pipelines, in-house LoRA training and LLM-based CAD model generation.",
+  "nav": {
+    "title": "GenAI Research",
+    "items": [
+      "Overview",
+      "Background",
+      "Diffusion Pipeline",
+      "LoRA",
+      "3D Generation"
+    ]
+  },
+  "info": {
+    "info": "Cooperative Research with HYUNDAI Motors",
+    "role": "Undergraduate Researcher",
+    "period": "2025.02 - 2025.12"
+  },
+  "links": {},
+  "sections": []
+}

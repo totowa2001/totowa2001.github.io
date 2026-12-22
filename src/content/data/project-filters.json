@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "id": "engineering",
+      "label": "Engineering"
+    },
+    {
+      "id": "design",
+      "label": "Design"
+    }
+  ],
+  "tags": [
+    "Computer Vision",
+    "Generative AI",
+    "Mixed Reality",
+    "AI/AX Design",
+    "UX/UI Design",
+    "Industrial Design",
+    "User Test",
+    "Speculative",
+    "Prototyping",
+    "Automotive"
+  ]
+}

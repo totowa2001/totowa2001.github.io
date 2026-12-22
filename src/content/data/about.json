@@ -1,0 +1,78 @@
+{
+  "interests": [
+    {
+      "title": "Vision-Language",
+      "desc": "Robust Vision Intelligence for Real-World Understanding."
+    },
+    {
+      "title": "Generative Models",
+      "desc": "Generation of Image/Video/3D under Reliability and Robustness."
+    },
+    {
+      "title": "AI/AX Design",
+      "desc": "AI Transformation of Design Process and Decision-Making"
+    }
+  ],
+  "profileCard": {
+    "photo": "images/about/profile/portrait-square.webp",
+    "name": "Jonghyun Lee",
+    "lines": {
+      "en": [
+        "M.S. candidate student",
+        "Computer Vision Lab at POSTECH",
+        "Advised by Prof. Jeany Sohn"
+      ],
+      "ko": [
+        "석사과정 (POSTECH 컴퓨터공학과)",
+        "Computer Vision Lab",
+        "지도교수: Prof. Jeany Sohn"
+      ]
+    },
+    "links": [
+      {
+        "key": "github",
+        "icon": "images/about/social/github.png"
+      },
+      {
+        "key": "linkedin",
+        "icon": "images/about/social/linkedin.png"
+      },
+      {
+        "key": "instagram",
+        "icon": "images/about/social/instagram.png"
+      },
+      {
+        "key": "email",
+        "icon": "images/about/social/gmail.png"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "year": 2013,
+      "pos": 0.11567164179104478,
+      "width": 258,
+      "text": "Entered Yongin City Youth Orchestra as 1st Violinist",
+      "logo": "images/about/milestone/yongin-orchestra.png"
+    },
+    {
+      "year": 2020,
+      "pos": 0.373134328358209,
+      "text": "Entered Hongik University,\nDepartment of Design",
+      "logo": "images/about/milestone/hongik.png"
+    },
+    {
+      "year": 2024,
+      "pos": 0.6169154228855721,
+      "width": 360,
+      "text": "Started double major of Computer Engineering in Hongik University",
+      "logo": "images/about/milestone/hongik.png"
+    },
+    {
+      "year": 2027,
+      "pos": 0.8799751243781094,
+      "text": "Entered POSTECH CSE,\nJoined Computer Vision Lab",
+      "logo": "images/about/milestone/postech.png"
+    }
+  ]
+}

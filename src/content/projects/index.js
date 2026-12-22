@@ -1,35 +1,23 @@
 /**
- * Project registry.
+ * Project registry → data/projects/<slug>.json (one file per project) + data/project-filters.json
  *
- * Every file in this folder (except index.js and files starting with "_")
- * is picked up automatically. To add a project:
- *   1. copy `_template.js` → `my-project.js` and fill it in
- *   2. put its images in /public/assets/images/projects/my-project/
- * That's it — it appears in the grid, search and gets
- * its own page at /project.html?slug=my-project.
+ * Every JSON file in data/projects (except names starting with "_") is picked up automatically:
+ * it appears in the Projects grid, the search and gets its own page at /project.html?slug=<slug>.
+ * Images live in /public/assets/images/projects/<slug>/. data/projects/_template.json lists every field.
+ *
+ * Project fields: slug · order (ascending) · year · title · subtitle · category (filter ids) · tags (Topic filter)
+ *   · keywords (hashtags) · grid (Projects grid image, 533×300) · hero (detail hero, 16:9) · info { info, role, period, events }
+ *   · intro (summary '\n' description) · links { youtube, github, website … } · layout ('nabla' = custom long-form page) · hidden
  */
+import filters from '../data/project-filters.json';
 
 /** Filter options shown on the Projects page (order = display order). */
-export const categories = [
-  { id: 'engineering', label: 'Engineering' },
-  { id: 'design', label: 'Design' },
-];
+export const categories = filters.categories;
 
 /** Topic filter (Figma 17:1334), in display order. */
-export const tags = [
-  'Computer Vision',
-  'Generative AI',
-  'Mixed Reality',
-  'AI/AX Design',
-  'UX/UI Design',
-  'Industrial Design',
-  'User Test',
-  'Speculative',
-  'Prototyping',
-  'Automotive',
-];
+export const tags = filters.tags;
 
-const modules = import.meta.glob(['./*.js', '!./index.js', '!./_*.js'], { eager: true });
+const modules = import.meta.glob(['../data/projects/*.json', '!../data/projects/_*.json'], { eager: true });
 
 /** All projects, sorted by `order` (ascending), then newest `year`. */
 export const projects = Object.values(modules)

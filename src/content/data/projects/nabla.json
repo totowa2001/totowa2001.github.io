@@ -1,0 +1,99 @@
+{
+  "slug": "nabla",
+  "order": 1,
+  "year": 2026,
+  "title": "Nabla",
+  "subtitle": "Fine-Tuning System for Personalized Physical AI",
+  "category": [
+    "design"
+  ],
+  "tags": [
+    "AI/AX Design",
+    "UX/UI Design",
+    "Generative AI",
+    "Industrial Design",
+    "Prototyping"
+  ],
+  "keywords": [
+    "#AI/AX Process",
+    "#UX/UI Design",
+    "#Physical AI"
+  ],
+  "thumbnail": {
+    "src": "images/projects/nabla/thumb.webp",
+    "position": "50% 50%"
+  },
+  "card": "images/projects/nabla/card.webp",
+  "grid": "images/projects/nabla/grid.webp",
+  "layout": "nabla",
+  "hero": "images/projects/nabla/hero.webp",
+  "info": {
+    "info": "Graduation Project of Industrial Design",
+    "role": "Solo",
+    "period": "2026.05 - 2026.10",
+    "events": [
+      "HID Graduation Show 2026 ‘Coexist’",
+      "Seoul Design Festival 2026"
+    ]
+  },
+  "links": {
+    "youtube": "https://www.youtube.com/watch?v=IeIf773SQT4",
+    "github": "https://github.com/totowa2001/Nabla",
+    "website": "#"
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "images/projects/nabla/section-01.webp",
+          "alt": "Nabla robots lined up"
+        },
+        {
+          "type": "image",
+          "src": "images/projects/nabla/section-02.webp",
+          "alt": "Nabla desktop app and 01 Background"
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "label": "Process",
+      "blocks": []
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "images/projects/nabla/section-03.webp",
+          "alt": "Uncanniness of factory-default actions"
+        },
+        {
+          "type": "image",
+          "src": "images/projects/nabla/section-04.webp",
+          "alt": "Fine-tuning as taming"
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "label": "Application",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "images/projects/nabla/section-05.webp",
+          "alt": "02 Scenario — robotics sports"
+        }
+      ]
+    },
+    {
+      "id": "appendix",
+      "label": "Appendix",
+      "blocks": []
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "my-project",
+  "order": 99,
+  "year": 2026,
+  "hidden": false,
+  "title": "My Project",
+  "subtitle": "One-line description shown under the card",
+  "category": [
+    "design"
+  ],
+  "tags": [
+    "UX/UI"
+  ],
+  "keywords": [
+    "#Keyword"
+  ],
+  "thumbnail": {
+    "src": "images/projects/my-project/thumb.webp",
+    "position": "50% 50%"
+  },
+  "card": "images/projects/my-project/card.webp",
+  "carousel": true,
+  "hero": "images/projects/my-project/hero.webp",
+  "intro": "Two-line summary under the hero.\nUse \\n for a line break.",
+  "nav": {
+    "title": "My Project",
+    "items": [
+      "Overview",
+      "Background",
+      "Process"
+    ]
+  },
+  "info": {
+    "info": "Course / client / context",
+    "role": "Solo",
+    "period": "2026.01 - 2026.06",
+    "events": [
+      "Exhibition name"
+    ]
+  },
+  "links": {
+    "youtube": "",
+    "github": "",
+    "website": ""
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "images/projects/my-project/section-01.webp",
+          "alt": ""
+        },
+        {
+          "type": "text",
+          "title": "Optional heading",
+          "body": "Optional paragraph."
+        },
+        {
+          "type": "video",
+          "youtube": "VIDEO_ID"
+        }
+      ]
+    }
+  ]
+}

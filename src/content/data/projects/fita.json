@@ -1,0 +1,63 @@
+{
+  "slug": "fita",
+  "order": 2,
+  "year": 2026,
+  "title": "FITA",
+  "subtitle": "Fire Drill in Mixed Reality.",
+  "category": [
+    "engineering"
+  ],
+  "tags": [
+    "Computer Vision",
+    "Mixed Reality",
+    "User Test",
+    "Prototyping"
+  ],
+  "keywords": [
+    "#User Test",
+    "#Mixed Reality",
+    "#Computer Vision"
+  ],
+  "thumbnail": {
+    "src": "images/projects/fita/thumb.webp",
+    "position": "50% 50%"
+  },
+  "card": "images/projects/fita/card.webp",
+  "grid": "images/projects/fita/grid.webp",
+  "hero": "images/projects/fita/grid.webp",
+  "intro": "Fire Immersive Training AR — a fire drill in Mixed Reality.\nReal fire equipment, recognized by real-time object detection, becomes the entry point of the training.",
+  "nav": {
+    "title": "FITA",
+    "items": [
+      "Overview",
+      "Background",
+      "System",
+      "Spatial UI",
+      "User Test"
+    ]
+  },
+  "info": {
+    "info": "Graduation Project of Computer Engineering",
+    "role": [
+      "Team Project",
+      [
+        "Machine Learning (Object Detection, Visual Relocalization)",
+        ""
+      ],
+      [
+        "Front-end Development",
+        ""
+      ],
+      [
+        "UX/UI Design",
+        ""
+      ]
+    ],
+    "period": "2025.09 - 2026.06",
+    "events": [
+      "Hongik Computer Engineering Graduation Exhibition 2026"
+    ]
+  },
+  "links": {},
+  "sections": []
+}

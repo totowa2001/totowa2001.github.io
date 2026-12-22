@@ -1,0 +1,7 @@
+{
+  "_comment": "Public site settings (no secrets). siteUrl: change when the site moves to its own domain. adminApi: Cloudflare Worker URL (no trailing slash).",
+  "siteUrl": "https://totowa2001.github.io",
+  "goatcounter": "totowa2001",
+  "repo": "totowa2001/totowa2001.github.io",
+  "adminApi": "https://jonghyunlee-admin.totowa2001.workers.dev"
+}
