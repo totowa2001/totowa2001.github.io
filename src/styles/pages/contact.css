@@ -1,7 +1,7 @@
 /* ==========================================================================
    Contact — Figma "Website" 30:11639 (1920 × 1080).
    Title x150 y148 · message y249 (ink / 50 %) · pills y369, left-aligned, 32 apart ·
-   details row y892 (e-mail · affiliation · languages · local time), 4 × 384 columns, 24 apart
+   line y924 (#b1bed0) · details row y940 (e-mail · affiliation · languages · local time), 4 × 384 columns, 24 apart
    ========================================================================== */
 .contact {
   position: relative;
@@ -45,11 +45,13 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 9.25rem;                 /* labels at y892 on a 1080 screen */
+  bottom: 6.25rem;                 /* line y924 · labels y940 · values end y980 on a 1080 screen */
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 24rem));   /* 384 · x150 / 558 / 966 / 1374 */
   gap: 1.5rem;
   margin: 0;
+  padding-top: 1rem;               /* 16 under the line */
+  border-top: 1px solid #b1bed0;   /* Line 4 */
   font-size: 1rem;                 /* 16 Regular, lh 110% */
   line-height: 1.1;
   letter-spacing: -0.025em;

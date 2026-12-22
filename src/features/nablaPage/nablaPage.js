@@ -1,10 +1,11 @@
 /**
- * Nabla project detail page — Figma 368:4133 (1920 × 29556).
+ * Nabla project detail page — Figma "Website" 24:8765 (1920 × 29556).
  *
- * The long-form layout is shipped as image slices of the Figma frame
- * (/assets/images/projects/nabla/page/slices). Everything that moves sits on
- * top as absolutely positioned layers, placed in Figma pixels and scaled with
- * the page width through the --u unit (1 Figma px = 100cqw / 1920).
+ * Graphics (photos, diagrams, UI renders) are image slices of the Figma frame exported
+ * with the copy hidden (/assets/images/projects/nabla/page/slices). All headings and
+ * descriptions are live text on top (nablaText.js, generated from the Figma text layers).
+ * Everything that moves sits on top as absolutely positioned layers, placed in Figma pixels
+ * and scaled with the page width through the --u unit (1 Figma px = 100cqw / 1920).
  *
  *   ✦ 371:858   YouTube embed
  *   ✦ 376:2340  timeline cards slide in from the left one by one while scrolling
@@ -22,6 +23,7 @@
 import { asset, href, prefersReducedMotion } from '../../lib/dom.js';
 import { onScrollFrame, progress } from '../../lib/motion.js';
 import { projectPager } from '../../components/projectPager.js';
+import { TEXT } from './nablaText.js';
 import './nablaPage.css';
 
 const IMG = 'images/projects/nabla/page';
@@ -96,7 +98,7 @@ const ASTERISK = `<svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#495AE
 const slices = () =>
   Array.from({ length: SLICES }, (_, i) => {
     const n = String(i).padStart(2, '0');
-    return `<img class="nb-slice" src="${asset(`${IMG}/slices/slice-${n}.webp`)}" alt="" width="2129" height="${i === SLICES - 1 ? 1289 : 2400}" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`;
+    return `<img class="nb-slice" src="${asset(`${IMG}/slices/slice-${n}.webp`)}" alt="" width="2129" height="${i === SLICES - 1 ? 1568 : 2400}" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />`;
   }).join('');
 
 const timeline = () => `
@@ -169,6 +171,22 @@ const motionLayers = () => `
     ${FS_X.map((x, i) => mi([`fs-n${i + 1}`, x, 17418, FS_W[i], 46], 'nb-fs__n nb-rise', `data-i="${i}"`) + mi([`fs-t${i + 1}`, x, 17478, FS_W[i], 84], 'nb-fs__t nb-fade', `data-i="${i}"`)).join('')}
   </div>`;
 
+/* ---------- live text (nablaText.js) ---------- */
+const FAM = { G: 'var(--f-display)', P: 'var(--f-text)', B: "'Bricolage Grotesque', var(--f-display)" };
+const escText = (v) => String(v).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const font = ([, fam, wt, size, lh, ls, col, ul]) =>
+  `font-family:${FAM[fam]};font-weight:${wt};font-size:calc(${size} * var(--u));line-height:${lh || 'normal'};letter-spacing:${ls}em;color:${col}${ul ? ';text-decoration:underline' : ''}`;
+const textLayer = () =>
+  TEXT.map(([x, y, w, h, [al, ar, va], tag, segs, grad, op]) => {
+    const wrap = ar === 'H';
+    const box = ar === 'N'; // fixed box: width & height from Figma, text pinned by its vertical alignment
+    const left = wrap || box || al === 'L' ? x : al === 'C' ? x + w / 2 : x + w;
+    const cls = `nb-t nb-t--${al}${wrap ? ' nb-t--wrap' : ''}${box ? ` nb-t--box nb-t--v${va}` : ''}${grad ? ' nb-t--grad' : ''}`;
+    const g = grad ? `;--g:linear-gradient(90deg, ${grad.map(([c, p]) => `${c} ${p}%`).join(', ')})` : '';
+    const body = segs.length === 1 ? escText(segs[0][0]) : segs.map((sg) => `<span style="${font(sg)}">${escText(sg[0])}</span>`).join('');
+    return `<${tag} class="${cls}" style="--x:${left};--y:${y};--w:${w};--h:${h};${font(segs[0])}${g}${op ? `;opacity:${op}` : ''}">${body}</${tag}>`;
+  }).join('');
+
 const toc = () => `
   <nav class="nb-toc" aria-label="Sections">
     <div class="nb-toc__inner">
@@ -179,15 +197,15 @@ const toc = () => `
 
 export const renderNabla = () => `
   <article class="nb" aria-label="Nabla — Fine-Tuning System for Personalized Physical AI">
-    <h1 class="sr-only">Nabla — Fine-Tuning System for Personalized Physical AI (2026)</h1>
     <div class="nb-canvas">
       <div class="nb-slices">${slices()}</div>
+      <div class="nb-text">${textLayer()}</div>
       ${SECTIONS.map(([id, label, y]) => `<span class="nb-anchor" id="nb-${id}" style="--y:${Math.max(0, y - 40)}" aria-label="${label}"></span>`).join('')}
       ${toc()}
 
-      <img class="nb-abs nb-hero" style="${box(236, 258, 1620, 911)};view-transition-name:proj-nabla;view-transition-class:proj" src="${asset('images/projects/nabla/hero-detail.webp')}" alt="" fetchpriority="high" decoding="async" />
-      <a class="nb-abs nb-link" style="${box(249, 1396, 38, 38)}" href="https://www.youtube.com/watch?v=IeIf773SQT4" target="_blank" rel="noopener" aria-label="YouTube"></a>
-      <a class="nb-abs nb-link" style="${box(299, 1401, 28, 28)}" href="https://github.com/totowa2001/Nabla" target="_blank" rel="noopener" aria-label="GitHub"></a>
+      <img class="nb-abs nb-hero" style="${box(236, 278, 1620, 911)};view-transition-name:proj-nabla;view-transition-class:proj" src="${asset('images/projects/nabla/hero-detail.webp')}" alt="" fetchpriority="high" decoding="async" />
+      <a class="nb-abs nb-link" style="${box(249, 1370, 38, 38)}" href="https://www.youtube.com/watch?v=IeIf773SQT4" target="_blank" rel="noopener" aria-label="YouTube"></a>
+      <a class="nb-abs nb-link" style="${box(299, 1375, 28, 28)}" href="https://github.com/totowa2001/Nabla" target="_blank" rel="noopener" aria-label="GitHub"></a>
 
       <div class="nb-abs nb-yt" style="${box(236, 1552, 1620, 911.25)}">
         <iframe src="https://www.youtube-nocookie.com/embed/IeIf773SQT4?rel=0" title="Nabla — project film" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>

@@ -17,7 +17,7 @@ export const RECENT_MONTHS = 6;
 export default [
   {
     date: '2026.11.25',
-    title: 'My design project <Nabla> was presented at\nSeoul Design Festival 2026.',
+    title: 'My design project <Nabla> was presented at \nSeoul Design Festival 2026.',
     sub: 'I took part in Seoul Design Festival at COEX as part of Hongik University\nIndustrial Design, exhibiting a mockup, project film, and app UI.',
     images: ['images/news/sdf-1.webp', 'images/news/sdf-2.webp'],
   },

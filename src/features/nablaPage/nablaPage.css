@@ -32,6 +32,36 @@
   scroll-margin-top: 0;
 }
 
+/* ---- live text layer (nablaText.js) — Figma px, scaled with --u ---- */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../../vendor/bricolage/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+}
+.nb-text { position: absolute; inset: 0; pointer-events: none; }
+.nb-t {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  margin: 0;
+  white-space: pre;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+.nb-t--C { transform: translateX(-50%); text-align: center; }
+.nb-t--R { transform: translateX(-100%); text-align: right; }
+.nb-t--wrap { width: calc(var(--w) * var(--u) * 1.002); white-space: pre-wrap; transform: none; }
+.nb-t--wrap.nb-t--C { margin-left: calc(var(--w) * var(--u) * -0.001); }
+.nb-t--box { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); display: flex; flex-direction: column; transform: none; }
+.nb-t--vC { justify-content: center; }
+.nb-t--vB { justify-content: flex-end; }
+.nb-t--grad { padding: 0.2em 0; margin-top: -0.2em; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.nb-t--grad span { color: transparent !important; }
+.nb-t::selection, .nb-t *::selection { background: rgba(73, 90, 238, 0.2); }
+
 /* ---- links over the baked icons ---- */
 .nb-link { border-radius: 50%; transition: background-color var(--dur-fast); }
 .nb-link:hover { background: rgba(30, 46, 68, 0.06); }
@@ -67,6 +97,8 @@
   color: #1e2e44;
 }
 .nb-toc ul { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.nb-toc li { line-height: 1.12; }   /* items every 34 Figma px (Nav 24:11214) */
+.nb-toc li a { display: block; }
 .nb-toc li a {
   font-family: var(--f-text);
   font-size: calc(16 * var(--u));
