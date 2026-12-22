@@ -162,11 +162,13 @@ export const collection = (schema) => {
       data = fresh;
       editing = null;
       message = `저장했어요. 1–2분 뒤 사이트에 반영돼요. <button type="button" class="ad-link" data-act="undo">되돌리기</button>`;
-    } catch (e) {
-      errEl.textContent = e.message;
-    } finally {
       busy = false;
       rerender();
+    } catch (e) {
+      // keep what was typed: show the error in place instead of re-rendering
+      busy = false;
+      errEl.textContent = e.message;
+      form.querySelector('[data-act="save"]').textContent = '저장하고 배포';
     }
   };
 

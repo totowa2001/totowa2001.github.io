@@ -8,6 +8,8 @@ import pretendard from 'pretendard/dist/web/variable/pretendardvariable-dynamic-
 import tokens from '../styles/tokens.css?inline';
 import newsCss from '../styles/pages/news.css?inline';
 import pubCss from '../styles/pages/publications.css?inline';
+import projectsCss from '../styles/pages/projects.css?inline';
+import projectCss from '../styles/pages/project.css?inline';
 import adminCss from './admin.css?inline';
 
 import { esc } from './util.js';
@@ -16,14 +18,16 @@ import { takeCallback, session, login, logout } from './auth.js';
 import { undo } from './github.js';
 import { dashboard } from './views/dashboard.js';
 import { news, publications } from './views/schemas.js';
+import { projectsView } from './views/projects.js';
 
 const style = document.createElement('style');
-style.textContent = [geist, pretendard, tokens, newsCss, pubCss, adminCss].join('\n');
+style.textContent = [geist, pretendard, tokens, newsCss, pubCss, projectsCss, projectCss, adminCss].join('\n');
 document.head.appendChild(style);
 
 const app = document.getElementById('admin');
 const TABS = [
   { id: 'dashboard', label: '대시보드', view: dashboard },
+  { id: 'projects', label: 'Projects', view: projectsView },
   { id: 'news', label: 'News', view: news },
   { id: 'publications', label: 'Publications', view: publications },
 ];

@@ -37,6 +37,9 @@ export const readJson = async (path) => {
   return JSON.parse(b64ToText(f.content));
 };
 
+/** File names in a repo directory (branch head). */
+export const listDir = async (path) => (await api(`/contents/${path}?ref=${BRANCH}&t=${Date.now()}`)).filter((f) => f.type === 'file').map((f) => f.path);
+
 export const toJsonText = (data) => JSON.stringify(data, null, 2) + '\n';
 
 let last = null; // { parent, paths: [{ path, existed }] } — for "undo"

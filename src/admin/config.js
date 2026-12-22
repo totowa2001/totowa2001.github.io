@@ -11,6 +11,8 @@ export const PATHS = {
   publications: 'src/content/data/publications.json',
   newsImages: 'public/assets/images/news',
   pubImages: 'public/assets/images/publications',
+  projectsDir: 'src/content/data/projects',
+  projectFilters: 'src/content/data/project-filters.json',
 };
 
 /** Max sign-in length, even with valid refresh tokens. */
@@ -28,6 +30,12 @@ export const LIMITS = {
   pubAuthors: { rec: 100, max: 140, warn: '저자 줄이 두 줄로 늘어나요' },
   pubVenue: { rec: 60, max: 90, warn: '학술지 줄이 길어져요' },
   pubKeyword: { rec: 25, max: 40, warn: '키워드가 길어요' },
+  projTitle: { rec: 28, max: 40, warn: '목록 카드에서 제목이 작아져요 (28자 초과)' },
+  projSubtitle: { rec: 80, max: 110, warn: '목록 카드 부제가 세 줄로 늘어나요' },
+  projSummary: { rec: 90, max: 130, warn: '요약이 두 줄을 넘어요' },
+  projDesc: { rec: 320, max: 450, warn: '설명이 길어요 — 상세 레이아웃(Figma)에 넣는 걸 권장' },
+  projInfo: { rec: 60, max: 90, warn: 'Info 줄이 두 줄로 늘어나요' },
+  projPeriod: { rec: 25, max: 40, warn: '기간이 길어요' },
 };
 export const KO_RATIO = 0.6;
 
@@ -35,4 +43,6 @@ export const KO_RATIO = 0.6;
 export const IMAGES = {
   news: { ratio: 4 / 5, w: 800, h: 1000, label: '4:5' },
   publication: { ratio: 4 / 5, w: 630, h: 788, label: '4:5' },
+  projectGrid: { ratio: 16 / 9, w: 1066, h: 600, label: '16:9 목록 카드' },
+  projectHero: { ratio: 16 / 9, w: 2400, h: 1350, label: '16:9 상세 히어로' },
 };

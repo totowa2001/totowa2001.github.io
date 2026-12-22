@@ -15,10 +15,18 @@ import { projectPager } from '../components/projectPager.js';
 const slug = param('slug') || projects[0]?.slug;
 const project = getProject(slug);
 
+const img = (file) => () => `<img src="${asset(`images/common/social/${file}`)}" alt="" />`;
 const linkDefs = [
-  { key: 'youtube', label: 'YouTube', icon: () => `<img src="${asset('images/common/social/youtube.svg')}" alt="" />` },
+  { key: 'youtube', label: 'YouTube', icon: img('youtube.svg') },
   { key: 'github', label: 'GitHub', icon: () => icons.github },
-  { key: 'website', label: 'Website', icon: () => icons.globe },
+  { key: 'behance', label: 'Behance', icon: img('behance.png') },
+  { key: 'reddot', label: 'Red Dot', icon: img('reddot.svg') },
+  { key: 'website', label: 'Website', icon: img('website.png') },
+];
+/** Fixed link types first, then free links: links.external = [{ label, url }] (website icon). */
+const linksOf = (p) => [
+  ...linkDefs.filter((l) => p.links?.[l.key]).map((l) => ({ ...l, url: p.links[l.key] })),
+  ...(p.links?.external || []).filter((x) => x?.url).map((x, n) => ({ key: `external-${n}`, label: t(x.label) || 'Link', url: x.url, icon: img('website.png') })),
 ];
 
 const block = (b) => {
@@ -103,7 +111,7 @@ const renderInProgress = (p) => {
   const nav = p.nav || { title: t(p.title), items: ['Overview'] };
   const heroSrc = p.hero || p.thumbnail?.src || p.card;
   const { summary, description } = introParts(p);
-  const links = linkDefs.filter((l) => p.links?.[l.key]);
+  const links = linksOf(p);
   const vt = `view-transition-name:proj-${esc(p.slug)};view-transition-class:proj`;
   return `
     <div class="top-grad" aria-hidden="true"></div>
@@ -130,7 +138,7 @@ const renderInProgress = (p) => {
             ${when(
               links.length,
               () => `<ul class="psoon__links">${links
-                .map((l) => `<li><a class="psoon__link psoon__link--${l.key}" href="${esc(p.links[l.key])}" target="_blank" rel="noopener" aria-label="${l.label}">${l.icon()}</a></li>`)
+                .map((l) => `<li><a class="psoon__link psoon__link--${l.key}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.label)}" title="${esc(l.label)}">${l.icon()}</a></li>`)
                 .join('')}</ul>`,
             )}
           </div>
@@ -152,7 +160,7 @@ const render = () => {
   if (inProgress) return renderInProgress(project);
   const p = project;
   const heroSrc = p.hero || p.thumbnail?.src;
-  const links = linkDefs.filter((l) => p.links?.[l.key]);
+  const links = linksOf(p);
   const secs = sections();
   return `
     <article class="project">
@@ -168,7 +176,7 @@ const render = () => {
               () => `<ul class="project__links">${links
                 .map(
                   (l) =>
-                    `<li><a href="${esc(p.links[l.key])}" target="_blank" rel="noopener"><span class="project__link-icon">${l.icon()}</span>${l.label}</a></li>`,
+                    `<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><span class="project__link-icon">${l.icon()}</span>${esc(l.label)}</a></li>`,
                 )
                 .join('')}</ul>`,
             )}

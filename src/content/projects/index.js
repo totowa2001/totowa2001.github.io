@@ -7,7 +7,7 @@
  *
  * Project fields: slug · order (ascending) · year · title · subtitle · category (filter ids) · tags (Topic filter)
  *   · keywords (hashtags) · grid (Projects grid image, 533×300) · hero (detail hero, 16:9) · info { info, role, period, events }
- *   · intro (summary '\n' description) · links { youtube, github, website … } · layout ('nabla' = custom long-form page) · hidden
+ *   · intro (summary '\n' description) · links { youtube, github, behance, reddot, website, external: [{ label, url }] } · layout ('nabla' = custom long-form page) · hidden
  */
 import filters from '../data/project-filters.json';
 

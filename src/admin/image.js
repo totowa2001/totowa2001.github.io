@@ -50,7 +50,7 @@ const cropDialog = (img, spec) =>
     let cx = iw / 2;
     let cy = ih / 2;
 
-    const VIEW_W = 360;
+    const VIEW_W = spec.ratio > 1 ? 560 : 360;
     const VIEW_H = Math.round(VIEW_W / spec.ratio);
     const dlg = document.createElement('div');
     dlg.className = 'ad-modal';
