@@ -3,8 +3,8 @@
   "items": [
     {
       "date": "2026.11.25",
-      "title": "My design project <Nabla> was presented at \nSeoul Design Festival 2026.",
-      "sub": "I took part in Seoul Design Festival at COEX as part of Hongik University\nIndustrial Design, exhibiting a mockup, project film, and app UI.",
+      "title": "My design project <Nabla> was presented at Seoul Design Festival 2026 at COEX.",
+      "sub": "I took part in Seoul Design Festival as part of Hongik University Industrial Design, exhibiting a style mockup, project film, and application UI.",
       "images": [
         "images/news/sdf-1.webp",
         "images/news/sdf-2.webp"
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "date": "2026.08.31",
+      "date": "2026.08.30",
       "title": "My co-authored paper was published in Design Convergence.",
       "sub": "“3D Modeling Generation for Automotive Design: Multi-View Image Input and Part-Level Variation”, from my cooperative research with HYUNDAI Motors, was published.",
       "images": [
@@ -52,7 +52,7 @@
     },
     {
       "date": "2025.10.15",
-      "title": "Our project <Break> was featured at the Red Dot Museum in Singapore.",
+      "title": "Our project <break> was featured at the Red Dot Museum in Singapore.",
       "sub": "Break was shown in the Featured Winners’ Exhibition at the Red Dot Museum from October 2025 to October 2026.",
       "images": [
         "images/news/reddot-museum.webp"
@@ -60,7 +60,7 @@
     },
     {
       "date": "2025.06.09",
-      "title": "Our project <Break> won Red Dot Award 2025: Best of the Best.",
+      "title": "Our project <break> won Red Dot Award 2025: Best of the Best.",
       "sub": "Break, a burnout solution for desk workers developed with Samsung Life Insurance, received the Best of the Best in the Design Concept category.",
       "images": [
         "images/news/reddot-award.webp"
@@ -68,7 +68,7 @@
     },
     {
       "date": "2025.03.06",
-      "title": "Our project <Break> was exhibited at Lifenology Lab Pop-up store.",
+      "title": "Our project <break> was exhibited at Lifenology Lab Pop-up store.",
       "sub": "I showed Break at LECT Seongsu in Seoul.",
       "images": [
         "images/news/lifenology.webp"
