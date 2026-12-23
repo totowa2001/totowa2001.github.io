@@ -258,7 +258,7 @@
       "title": "Activities",
       "items": [
         {
-          "title": "Participant - International exchange program",
+          "title": "OECU International exchange program (Participant)",
           "lines": [
             "Development of musical instrument with Arduino & Sensors",
             "Osaka Electro-Communication University(OECU), Osaka, Japan"
@@ -266,7 +266,7 @@
           "date": "2027.01"
         },
         {
-          "title": "Facilitator/Lecturer - ComfyUI Workshop",
+          "title": "ComfyUI Workshop (Facilitator/Lecturer)",
           "lines": [
             "ComfyUI pipelines - focused on diffusion principles and extension modules",
             "Hongik University, Seoul, South Korea"
@@ -280,6 +280,14 @@
             "Hongik University, Seoul, South Korea"
           ],
           "date": "2025.06 - 2027.02"
+        },
+        {
+          "title": "IID Lab (Undergraduate Researcher)",
+          "lines": [
+            "Advisor: Prof. Jaeyeop Kim",
+            "Hongik University, Seoul, South Korea"
+          ],
+          "date": "2025.02 - 2025.12"
         }
       ]
     }

@@ -25,6 +25,7 @@ export const SESSION_DAYS = 7;
 export const LIMITS = {
   newsTitle: { rec: 85, max: 100, warn: 'Previous 카드에서 4줄 이상이 돼요' },
   newsSub: { rec: 180, max: 200, warn: '설명이 세 줄로 늘어나요' },
+  newsLocation: { rec: 28, max: 40, warn: '장소가 길어요 — 날짜 옆 한 줄에 맞춰 주세요' },
   pubTitle: { rec: 160, max: 190, warn: '제목이 세 줄로 늘어나요' },
   pubTitleKo: { rec: 120, max: 160, warn: '국문 제목이 세 줄로 늘어나요', ko: true },
   pubAuthors: { rec: 100, max: 140, warn: '저자 줄이 두 줄로 늘어나요' },

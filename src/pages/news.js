@@ -2,7 +2,7 @@
  * News page — Figma "Website" 90:3886.
  *
  *   News (title)
- *   Latest         newest item · two photos + text (date top, copy bottom-anchored)
+ *   Latest         newest item · two photos + text (date · location top, headline copy bottom-anchored)
  *   Recent News    the rest of the last RECENT_MONTHS months · 2-column grid of photo + text
  *   Every photo is one size — News_Thumbnail, 315 × 394 (.news-thumb).
  *   Previous News  older items · 5-column photo cards with a soft white top/bottom veil;
@@ -50,9 +50,23 @@ const photo = (src, cls, eager = false) =>
     ? `<div class="${cls}"><img src="${asset(src)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`
     : `<div class="${cls} is-empty" aria-hidden="true"></div>`;
 
-const copy = (n) => `
+/* Latest meta icons (Figma Icons: Calendar, Water Drop + dot) — stroke follows the text colour */
+const ICON = {
+  date: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4.625H7a4 4 0 0 0-4 4v8.75a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4v-8.75a4 4 0 0 0-4-4ZM3 10.625h18M17 2.625v4M7 2.625v4"/></svg>',
+  place:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.723c0 4.525 4.59 8.481 6.81 10.136a2 2 0 0 0 2.38 0C15.41 19.204 20 15.248 20 10.723 20 4.743 15 2.75 12 2.75S4 4.743 4 10.723Z"/><circle cx="12" cy="10.8" r="2.4"/></svg>',
+};
+
+/** Latest only: date (+ location) with icons; Recent / Previous show the plain date. */
+const meta = (n) => `
+  <div class="news-meta">
+    <span class="news-meta__item">${ICON.date}<time class="news-date" datetime="${iso(n.date)}">${esc(n.date)}</time></span>
+    ${when(n.location, () => `<span class="news-meta__item">${ICON.place}<span>${esc(t(n.location))}</span></span>`)}
+  </div>`;
+
+const copy = (n, withMeta = false) => `
   <div class="news-text">
-    <time class="news-date" datetime="${iso(n.date)}">${esc(n.date)}</time>
+    ${withMeta ? meta(n) : `<time class="news-date" datetime="${iso(n.date)}">${esc(n.date)}</time>`}
     <div class="news-copy">
       <h3 class="news-title">${lines(n.title)}</h3>
       ${when(n.sub, () => `<p class="news-sub">${lines(n.sub)}</p>`)}
@@ -73,7 +87,7 @@ const latestHtml = (n) =>
     'latest',
     `<article class="news-latest">
       <div class="news-latest__media">${photo(n.images?.[0], 'news-thumb', true)}${photo(n.images?.[1], 'news-thumb', true)}</div>
-      ${copy(n)}
+      ${copy(n, true)}
     </article>`,
   );
 

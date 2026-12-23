@@ -38,13 +38,15 @@ export const news = collection({
   form: (it) => `
     ${field({ label: '날짜', name: 'date', value: it.date, placeholder: 'YYYY.MM.DD', hint: '예: 2026.12.22', required: true })}
     ${field({ label: '제목', name: 'title', value: it.title, lim: LIMITS.newsTitle, multiline: true, required: true, hint: '줄바꿈(Enter)은 데스크톱에서만 적용돼요' })}
-    ${field({ label: '설명', name: 'sub', value: it.sub, lim: LIMITS.newsSub, multiline: true })}`,
+    ${field({ label: '설명', name: 'sub', value: it.sub, lim: LIMITS.newsSub, multiline: true })}
+    ${field({ label: '장소', name: 'location', value: it.location || '', lim: LIMITS.newsLocation, placeholder: 'COEX, Seoul', hint: '선택 · 가장 최신 뉴스(Latest)일 때만 날짜 옆에 보여요' })}`,
   read: (v, prev) => {
     const errors = [];
     if (!/^\d{4}\.\d{2}\.\d{2}$/.test(v.date)) errors.push('날짜는 YYYY.MM.DD 형식이어야 해요');
     if (!v.title) errors.push('제목을 입력해 주세요');
-    const item = { ...prev, date: v.date, title: v.title.replace(/\r/g, ''), sub: v.sub.replace(/\r/g, '') };
+    const item = { ...prev, date: v.date, title: v.title.replace(/\r/g, ''), sub: v.sub.replace(/\r/g, ''), location: v.location };
     if (!item.sub) delete item.sub;
+    if (!item.location) delete item.location;
     if (v.hidden) item.hidden = true;
     else delete item.hidden;
     return { item, errors };
@@ -53,7 +55,7 @@ export const news = collection({
     <p class="ad-preview__sub">Latest</p>
     <article class="news-latest">
       <div class="news-latest__media">${img(urls[0], 'news-thumb')}${img(urls[1], 'news-thumb')}</div>
-      <div class="news-text"><time class="news-date">${esc(it.date)}</time>
+      <div class="news-text"><div class="news-meta"><span class="news-meta__item"><time class="news-date">${esc(it.date)}</time></span>${it.location ? `<span class="news-meta__item">· ${esc(it.location)}</span>` : ''}</div>
         <div class="news-copy"><h3 class="news-title">${br(it.title)}</h3>${it.sub ? `<p class="news-sub">${br(it.sub)}</p>` : ''}</div></div>
     </article>
     <p class="ad-preview__sub">Recent</p>

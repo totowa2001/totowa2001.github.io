@@ -78,7 +78,7 @@
 .news-title {
   margin: 0;
   font-family: var(--f-display);
-  font-size: 1.625rem;                         /* 26 Medium, lh 120% */
+  font-size: 1.5rem;                           /* 24 Medium, lh 120% */
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -92,12 +92,35 @@
   color: var(--news-muted);
 }
 
-/* ----- Latest: 2 photos (gap 12) · 48 · text 930, inset 16 · title 30 / sub 20 ----- */
+/* ----- Latest: 2 photos (gap 12) · 48 · text 930, inset 16
+         meta 24 (icon 24 · 6 · text, items 20 apart) · headline 40 / sub 24 ----- */
 .news-latest { display: flex; gap: 3rem; }
 .news-latest__media { display: flex; gap: 0.75rem; flex: none; }
 .news-latest .news-text { width: 58.125rem; padding-block: 1rem; }
-.news-latest .news-title { font-size: 1.875rem; }
-.news-latest .news-sub { font-size: 1.25rem; }
+.news-latest .news-title { font-size: 2.5rem; }
+.news-latest .news-sub { font-size: 1.5rem; }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.news-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--news-muted);
+}
+.news-meta__item .news-date { font-size: inherit; }
+.news-meta svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* ----- Recent: 2 columns (800, gap 20 · rows 32 apart); each cell = line · 32 · photo · 48 · text 380, inset 16 ----- */
 .news-sec--recent .news-sec__head { padding-bottom: 0; border-bottom: 0; margin-bottom: 0.75rem; }
@@ -236,6 +259,10 @@ body[data-page='news'] .site-footer { padding-top: 10rem; }
   .news-sec__head { flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
   .news-sec__label { font-size: 1.25rem; }
   .news-title { font-size: 1.375rem; }
+  .news-latest .news-title { font-size: 1.75rem; }
+  .news-latest .news-sub { font-size: 1.125rem; }
+  .news-meta__item { font-size: 1.125rem; }
+  .news-meta svg { width: 1.25rem; height: 1.25rem; }
   .news-sub, .news-date { font-size: 1rem; }
   .news-title br, .news-sub br, .news-card__title br { display: none; }
   .news-row { gap: 1rem; }
