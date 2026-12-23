@@ -166,6 +166,14 @@ createPage({
         }
       });
     }
-    return reveal(main);
+    const stop = reveal(main);
+    // Recent News is part of the first view (it sits just under Latest), so it comes in with the
+    // page instead of waiting for the scroll threshold. Previous News keeps the scroll reveal.
+    const recent = main.querySelector('.news-sec--recent');
+    if (recent) {
+      recent.style.setProperty('--i', 2);
+      requestAnimationFrame(() => recent.classList.add('is-in'));
+    }
+    return stop;
   },
 });
