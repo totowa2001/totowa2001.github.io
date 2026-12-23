@@ -24,6 +24,7 @@ import { asset, href, prefersReducedMotion } from '../../lib/dom.js';
 import { onScrollFrame, progress } from '../../lib/motion.js';
 import { projectPager } from '../../components/projectPager.js';
 import { TEXT } from './nablaText.js';
+import { icons } from '../../components/icons.js';
 import './nablaPage.css';
 
 const IMG = 'images/projects/nabla/page';
@@ -31,7 +32,7 @@ const VID = 'videos/projects/nabla';
 const H = 29556;
 const SLICES = 14;
 /* bump when the exported images change: same file names, so browsers/CDN would keep the old ones */
-const V = '?v=20261222';
+const V = '?v=20261223';
 
 /* ---------- geometry (Figma px) ---------- */
 const TL_CARDS = [{"id": "16310", "x": 229, "y": 4212.3}, {"id": "16317", "x": 367.1, "y": 4269.5}, {"id": "16324", "x": 506.3, "y": 4326.8}, {"id": "16345", "x": 506.3, "y": 4384.0}, {"id": "16331", "x": 644.4, "y": 4441.3}, {"id": "16352", "x": 644.4, "y": 4498.5}, {"id": "16338", "x": 783.5, "y": 4555.8}, {"id": "16380", "x": 921.7, "y": 4613.0}, {"id": "16359", "x": 783.6, "y": 4670.2}, {"id": "16366", "x": 921.7, "y": 4727.5}, {"id": "16373", "x": 922.0, "y": 4784.9}];
@@ -178,8 +179,11 @@ const FAM = { G: 'var(--f-display)', P: 'var(--f-text)', B: "'Bricolage Grotesqu
 const escText = (v) => String(v).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const font = ([, fam, wt, size, lh, ls, col, ul]) =>
   `font-family:${FAM[fam]};font-weight:${wt};font-size:calc(${size} * var(--u));line-height:${lh || 'normal'};letter-spacing:${ls}em;color:${col}${ul ? ';text-decoration:underline' : ''}`;
+/* Header (title, summary/description, hashtags, links, Info) comes from data/projects/nabla.json,
+   so it can be edited in the admin. These Figma text layers are replaced by headerHtml(). */
+const isHeaderText = ([x, y]) => (y === 170 && x < 520) || (y >= 1226 && y <= 1334);
 const textLayer = () =>
-  TEXT.map(([x, y, w, h, [al, ar, va], tag, segs, grad, op]) => {
+  TEXT.filter((e) => !isHeaderText(e)).map(([x, y, w, h, [al, ar, va], tag, segs, grad, op]) => {
     const wrap = ar === 'H';
     const box = ar === 'N'; // fixed box: width & height from Figma, text pinned by its vertical alignment
     const left = wrap || box || al === 'L' ? x : al === 'C' ? x + w / 2 : x + w;
@@ -189,6 +193,45 @@ const textLayer = () =>
     return `<${tag} class="${cls}" style="--x:${left};--y:${y};--w:${w};--h:${h};${font(segs[0])}${g}${op ? `;opacity:${op}` : ''}">${body}</${tag}>`;
   }).join('');
 
+const tx = (v) => (v && typeof v === 'object' ? v.en || '' : v || '');
+const LEAD = ['', 'P', 400, 18, 1.1, -0.02, '#000000'];
+const TAG = ['', 'G', 400, 14, 1.25, -0.025, '#21233a73'];
+const LABEL = ['', 'P', 400, 16, 1.1, -0.025, '#00000059'];
+const VALUE = ['', 'P', 300, 16, 1.1, -0.025, '#000000bf'];
+const LINK_ICONS = [
+  ['youtube', 'YouTube', 'youtube.svg', 38],
+  ['github', 'GitHub', null, 28],
+  ['behance', 'Behance', 'behance.png', 28],
+  ['reddot', 'Red Dot', 'reddot.svg', 28],
+];
+const headerHtml = (p) => {
+  const intro = String(tx(p.intro)).split('\n');
+  const summary = p.summary ? tx(p.summary) : intro[0] || '';
+  const description = p.description ? tx(p.description) : intro.slice(1).join('\n');
+  const i = p.info || {};
+  const role = (Array.isArray(i.role) ? i.role : i.role ? [i.role] : []).map((r) => (Array.isArray(r) ? r.filter(Boolean).map(tx).join(' ') : tx(r)));
+  const events = (Array.isArray(i.events) ? i.events : i.events ? [i.events] : []).map(tx);
+  const rows = [['Info', [tx(i.info)]], ['Role', role], ['Period', [tx(i.period)]], ['Events', events]].filter(([, v]) => v.filter(Boolean).length);
+  const links = [
+    ...LINK_ICONS.filter(([k]) => p.links?.[k] && p.links[k] !== '#').map(([k, label, file, size]) => ({ url: p.links[k], label, size, icon: file ? `<img src="${asset(`images/common/social/${file}`)}" alt="" />` : icons.github })),
+    ...(p.links?.external || []).filter((x) => x?.url).map((x) => ({ url: x.url, label: tx(x.label) || 'Link', size: 28, icon: `<img src="${asset('images/common/social/website.png')}" alt="" />` })),
+  ];
+  return `
+    <div class="nb-head nb-head--title" style="--x:246;--y:170">
+      <h1 class="nb-head__title" style="${font(['', 'B', 500, 72, 1.1, -0.05, '#1e2e44'])}">${escText(tx(p.title))}</h1>
+      ${p.year ? `<p class="nb-head__year" style="${font(['', 'P', 400, 26, 1.1, -0.025, '#1e2e44'])}">(${escText(p.year)})</p>` : ''}
+    </div>
+    <div class="nb-head nb-head--lead" style="--x:246;--y:1226;--w:864">
+      ${summary ? `<p style="${font(LEAD)}">${escText(summary)}</p>` : ''}
+      ${description ? `<p class="nb-head__desc" style="${font(LEAD)}">${escText(description)}</p>` : ''}
+      ${p.keywords?.length ? `<ul class="nb-head__tags">${p.keywords.map((k) => `<li style="${font(TAG)}">${escText(k)}</li>`).join('')}</ul>` : ''}
+      ${links.length ? `<ul class="nb-head__links">${links.map((l) => `<li><a class="nb-link" style="--s:${l.size}" href="${escText(l.url)}" target="_blank" rel="noopener" aria-label="${escText(l.label)}" title="${escText(l.label)}">${l.icon}</a></li>`).join('')}</ul>` : ''}
+    </div>
+    <dl class="nb-head nb-head--info" style="--x:1479;--y:1226;--w:377">
+      ${rows.map(([k, v]) => `<dt style="${font(LABEL)}">${k}</dt><dd style="${font(VALUE)}">${v.filter(Boolean).map(escText).join('<br />')}</dd>`).join('')}
+    </dl>`;
+};
+
 const toc = () => `
   <nav class="nb-toc" aria-label="Sections">
     <div class="nb-toc__inner">
@@ -197,17 +240,15 @@ const toc = () => `
     </div>
   </nav>`;
 
-export const renderNabla = () => `
+export const renderNabla = (project = {}) => `
   <article class="nb" aria-label="Nabla — Fine-Tuning System for Personalized Physical AI">
     <div class="nb-canvas">
       <div class="nb-slices">${slices()}</div>
-      <div class="nb-text">${textLayer()}</div>
+      <div class="nb-text">${textLayer()}${headerHtml(project)}</div>
       ${SECTIONS.map(([id, label, y]) => `<span class="nb-anchor" id="nb-${id}" style="--y:${Math.max(0, y - 40)}" aria-label="${label}"></span>`).join('')}
       ${toc()}
 
-      <img class="nb-abs nb-hero" style="${box(236, 278, 1620, 911)};view-transition-name:proj-nabla;view-transition-class:proj" src="${asset('images/projects/nabla/hero-detail.webp')}" alt="" fetchpriority="high" decoding="async" />
-      <a class="nb-abs nb-link" style="${box(249, 1370, 38, 38)}" href="https://www.youtube.com/watch?v=IeIf773SQT4" target="_blank" rel="noopener" aria-label="YouTube"></a>
-      <a class="nb-abs nb-link" style="${box(299, 1375, 28, 28)}" href="https://github.com/totowa2001/Nabla" target="_blank" rel="noopener" aria-label="GitHub"></a>
+      <img class="nb-abs nb-hero" style="${box(236, 278, 1620, 911)};view-transition-name:proj-nabla;view-transition-class:proj" src="${asset(project.hero || 'images/projects/nabla/hero-detail.webp')}" alt="" fetchpriority="high" decoding="async" />
 
       <div class="nb-abs nb-yt" style="${box(236, 1552, 1620, 911.25)}">
         <iframe src="https://www.youtube-nocookie.com/embed/IeIf773SQT4?rel=0" title="Nabla — project film" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>

@@ -156,7 +156,7 @@ const renderInProgress = (p) => {
 
 const render = () => {
   if (!project) return notFound();
-  if (custom) return renderNabla();
+  if (custom) return renderNabla(project);
   if (inProgress) return renderInProgress(project);
   const p = project;
   const heroSrc = p.hero || p.thumbnail?.src;

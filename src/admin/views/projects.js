@@ -129,7 +129,7 @@ const editorHtml = () => {
   </header>
   <div class="ad-editor">
     <form class="ad-form" autocomplete="off" onsubmit="return false">
-      ${p.layout ? '<p class="ad-flash ad-flash--info">이 프로젝트의 상세 페이지는 커스텀 레이아웃(Figma)이라, 여기서 바꾸는 내용은 목록·검색·링크 정보에만 적용돼요.</p>' : ''}
+      ${p.layout ? '<p class="ad-flash ad-flash--info">이 프로젝트의 상세 페이지는 커스텀 레이아웃(Figma)이에요. 여기서 바꾸는 제목·요약·설명·해시태그·링크·Info는 히어로 이미지와 함께 상세 페이지 상단에도 반영되고, 그 아래 본문은 Figma 작업으로만 바뀌어요.</p>' : ''}
       <h3 class="ad-sec">기본 정보</h3>
       ${field({ label: '제목', name: 'title', value: str(p.title), lim: LIMITS.projTitle, required: true })}
       ${field({ label: '부제', name: 'subtitle', value: str(p.subtitle), lim: LIMITS.projSubtitle, multiline: true })}

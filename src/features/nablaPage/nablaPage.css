@@ -330,3 +330,26 @@
 @media (prefers-reduced-motion: reduce) {
   .nb-float { animation: none; }
 }
+
+/* ---- header block from the project data (title · lead · hashtags · links · Info) ---- */
+.nb-head {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  margin: 0;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+.nb-head p, .nb-head ul, .nb-head dd { margin: 0; padding: 0; }
+.nb-head--title { display: flex; align-items: flex-start; gap: calc(12 * var(--u)); white-space: nowrap; }
+.nb-head__title { margin: 0; }
+.nb-head__year { margin-top: calc(37.4 * var(--u)) !important; }
+.nb-head--lead { width: calc(var(--w) * var(--u) * 1.002); display: flex; flex-direction: column; align-items: flex-start; }
+.nb-head__desc { margin-top: calc(8.2 * var(--u)) !important; white-space: pre-line; }
+.nb-head__tags { list-style: none; display: flex; flex-wrap: wrap; gap: calc(16 * var(--u)); margin-top: calc(40.4 * var(--u)) !important; }
+.nb-head__links { list-style: none; display: flex; gap: calc(7 * var(--u)); margin: calc(18.5 * var(--u)) 0 0 calc(3 * var(--u)) !important; }
+.nb-head__links .nb-link { display: grid; place-items: center; width: calc(38 * var(--u)); height: calc(38 * var(--u)); color: #1e2e44; }
+.nb-head__links .nb-link img, .nb-head__links .nb-link svg { width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); object-fit: contain; display: block; }
+.nb-head--info { width: calc(var(--w) * var(--u)); display: grid; grid-template-columns: calc(62 * var(--u)) minmax(0, 1fr); row-gap: calc(12.4 * var(--u)); }
+.nb-head--info dt { white-space: nowrap; }

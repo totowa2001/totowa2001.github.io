@@ -26,7 +26,8 @@
   "card": "images/projects/nabla/card.webp",
   "grid": "images/projects/nabla/grid.webp",
   "layout": "nabla",
-  "hero": "images/projects/nabla/hero.webp",
+  "hero": "images/projects/nabla/hero-detail.webp",
+  "intro": "Nabla is a concept design of desktop app for fine-tuning personal Physical AI.\nI propose the experience of ‘Fine-Tuning’ turned into easy, everyday task, which is now available for professional developers, set in the 2030s when personal robots are part of daily life and needs of personalizing robots arise.",
   "info": {
     "info": "Graduation Project of Industrial Design",
     "role": "Solo",

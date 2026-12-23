@@ -1,9 +1,10 @@
 /**
- * News page — Figma "Website" 9:473 (rebuilt).
+ * News page — Figma "Website" 90:3886.
  *
  *   News (title)
- *   Latest         newest item · two 400 × 500 photos + text (date top, copy bottom-anchored)
- *   Recent News    the rest of the last RECENT_MONTHS months · 315 × 394 photo + text rows
+ *   Latest         newest item · two photos + text (date top, copy bottom-anchored)
+ *   Recent News    the rest of the last RECENT_MONTHS months · 2-column grid of photo + text
+ *   Every photo is one size — News_Thumbnail, 315 × 394 (.news-thumb).
  *   Previous News  older items · 5-column photo cards with a soft white top/bottom veil;
  *                  first row shown, "Show all (n)" opens the rest in place. Year filter on the
  *                  right of the section header.
@@ -71,7 +72,7 @@ const latestHtml = (n) =>
   section(
     'latest',
     `<article class="news-latest">
-      <div class="news-latest__media">${photo(n.images?.[0], 'news-img', true)}${photo(n.images?.[1], 'news-img', true)}</div>
+      <div class="news-latest__media">${photo(n.images?.[0], 'news-thumb', true)}${photo(n.images?.[1], 'news-thumb', true)}</div>
       ${copy(n)}
     </article>`,
   );
@@ -79,7 +80,7 @@ const latestHtml = (n) =>
 const recentHtml = (list) =>
   section(
     'recent',
-    `<div class="news-rows">${list.map((n) => `<article class="news-row">${photo(n.images?.[0], 'news-img')}${copy(n)}</article>`).join('')}</div>`,
+    `<div class="news-rows">${list.map((n) => `<article class="news-row">${photo(n.images?.[0], 'news-thumb')}${copy(n)}</article>`).join('')}</div>`,
   );
 
 /* ---------- Previous News: year filter + collapsible grid ---------- */

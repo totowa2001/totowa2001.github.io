@@ -41,7 +41,7 @@ export const KO_RATIO = 0.6;
 
 /** Image specs: ratio = w / h, output size in px. */
 export const IMAGES = {
-  news: { ratio: 4 / 5, w: 800, h: 1000, label: '4:5' },
+  news: { ratio: 315 / 394, w: 630, h: 788, label: '4:5' }, // News_Thumbnail 315 × 394 @2x
   publication: { ratio: 4 / 5, w: 630, h: 788, label: '4:5' },
   projectGrid: { ratio: 16 / 9, w: 1066, h: 600, label: '16:9 목록 카드' },
   projectHero: { ratio: 16 / 9, w: 2400, h: 1350, label: '16:9 상세 히어로' },

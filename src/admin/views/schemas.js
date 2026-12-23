@@ -52,12 +52,12 @@ export const news = collection({
   preview: (it, urls) => `
     <p class="ad-preview__sub">Latest</p>
     <article class="news-latest">
-      <div class="news-latest__media">${img(urls[0], 'news-img')}${img(urls[1], 'news-img')}</div>
+      <div class="news-latest__media">${img(urls[0], 'news-thumb')}${img(urls[1], 'news-thumb')}</div>
       <div class="news-text"><time class="news-date">${esc(it.date)}</time>
         <div class="news-copy"><h3 class="news-title">${br(it.title)}</h3>${it.sub ? `<p class="news-sub">${br(it.sub)}</p>` : ''}</div></div>
     </article>
     <p class="ad-preview__sub">Recent</p>
-    <div class="news-rows"><article class="news-row">${img(urls[0], 'news-img')}
+    <div class="news-rows"><article class="news-row">${img(urls[0], 'news-thumb')}
       <div class="news-text"><time class="news-date">${esc(it.date)}</time>
         <div class="news-copy"><h3 class="news-title">${br(it.title)}</h3>${it.sub ? `<p class="news-sub">${br(it.sub)}</p>` : ''}</div></div>
     </article></div>
